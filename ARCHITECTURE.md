@@ -45,6 +45,7 @@ designvault/
 │   ├── taxonomies.json        # categorias, estilos visuais, tipos de aplicação
 │   └── roadmap/roadmap.json   # versões, features, status, changelog (fonte da página Roadmap)
 ├── public/previews/<slug>/{landing,dashboard}.html, theme.css (gerado), thumb.webp   # demos isoladas
+├── public/previews/_lib/{charts,effects}.{js,css}   # gráficos (DVCharts) e efeitos (DVFx) próprios usados pelos previews
 ├── src/
 │   ├── app/                   # rotas (App Router)
 │   │   ├── (app)/explore, templates/[slug], builder, roadmap, components, playground, collection, projects

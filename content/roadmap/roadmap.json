@@ -131,6 +131,36 @@
           "module": "components",
           "title": "Exportação de componentes",
           "status": "backlog"
+        },
+        {
+          "id": "v2-08",
+          "module": "templates",
+          "title": "Padrão visual premium (Q1–Q10) nos templates",
+          "status": "in_progress"
+        },
+        {
+          "id": "v2-09",
+          "module": "components",
+          "title": "Base de gráficos e efeitos próprios (DVCharts, DVFx)",
+          "status": "in_progress"
+        },
+        {
+          "id": "v2-10",
+          "module": "components",
+          "title": "Component Registry com preview, código, prompt e variantes",
+          "status": "backlog"
+        },
+        {
+          "id": "v2-11",
+          "module": "components",
+          "title": "Categoria Visual Effects",
+          "status": "backlog"
+        },
+        {
+          "id": "v2-12",
+          "module": "builder",
+          "title": "Escolher componentes e efeitos no Builder",
+          "status": "backlog"
         }
       ]
     },
@@ -332,6 +362,12 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-06",
+      "version": "v2",
+      "title": "Upgrade visual: prova de conceito",
+      "body": "Refined Dark SaaS, Fintech e Bento Grid reescritos no novo padrão de qualidade, com gráficos interativos e efeitos próprios. Auditoria completa em VISUAL_AUDIT.md."
+    },
     {
       "date": "2026-12-06",
       "version": "v1",

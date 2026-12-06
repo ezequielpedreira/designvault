@@ -2,6 +2,12 @@
 
 Formato: data, fase e o que entrou. A versão de produto (V1–V6) está no PRODUCT_ROADMAP.md.
 
+## 2026-12-06 — Upgrade visual (prova de conceito)
+- VISUAL_AUDIT.md: notas dos 17 templates, problemas, licenças das referências e padrão de qualidade Q1–Q10.
+- `public/previews/_lib`: gráficos (área, barras, sparkline, donut, medidor, heatmap, candles, cascata, bullet) e efeitos (contador, sequência, spotlight, magnético, inclinação, tooltip, skeleton, borda animada) próprios, sem dependências, lendo as variáveis do tema e respeitando movimento reduzido.
+- Refined Dark SaaS, Fintech e Bento Grid reescritos no novo padrão; guias, DESIGN.md, PROMPT.md e miniaturas atualizados.
+- Roadmap: itens v2-08 a v2-12.
+
 ## 2026-12-06 — V1 no ar
 - Projeto `designvault` na Vercel (time Projetos, plano gratuito), ligado ao `main`. Endereço: https://designvault-gray.vercel.app
 

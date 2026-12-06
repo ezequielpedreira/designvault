@@ -5,38 +5,107 @@
 <title>Bento Grid · preview</title>
 <script>(function(){var t=new URLSearchParams(location.search).get('theme');if(t)document.documentElement.dataset.theme=t})()</script>
 <link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="../_lib/charts.css">
+<link rel="stylesheet" href="../_lib/effects.css">
 <style>
-*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--color-bg);color:var(--color-ink);font:500 var(--text-body)/var(--leading-body) var(--font-body)}
-:focus-visible{outline:2px solid var(--color-accent);outline-offset:3px}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--color-bg);color:var(--color-ink);font:500 var(--text-body)/var(--leading-body) var(--font-body);overflow-x:clip;transition:background .3s,color .3s;
+ --dvc-grid:var(--color-line);--dvc-axis:var(--color-text-2);--dvc-text:var(--color-ink);--dvc-tip-bg:var(--color-ink);--dvc-tip-fg:var(--color-bg);--fx-spot:color-mix(in srgb,var(--color-accent) 10%,transparent)}
+:focus-visible{outline:2px solid var(--color-accent);outline-offset:3px;border-radius:10px}button{font:inherit;color:inherit}a{color:inherit;text-decoration:none}
 .w{max-width:var(--container);margin:0 auto;padding:0 20px}
-nav .w{display:flex;justify-content:space-between;align-items:center;height:72px}nav b{font-weight:800;font-size:20px;letter-spacing:-.03em}
-.btn{display:inline-flex;align-items:center;height:48px;padding:0 22px;border-radius:var(--radius-pill);background:var(--color-ink);color:var(--color-bg);font-weight:700;text-decoration:none;transition:background var(--duration-fast)}.btn:hover{background:var(--color-accent);color:#141414}
-.hero{text-align:center;padding:48px 0 40px}.hero h1{font:800 clamp(40px,6.5vw,var(--text-display))/var(--leading-display) var(--font-display);letter-spacing:var(--tracking-display);margin:0 auto 14px;max-width:15ch}
+nav .w{display:flex;justify-content:space-between;align-items:center;height:72px}nav b{font-weight:800;font-size:20px;letter-spacing:-.03em;display:flex;align-items:center;gap:8px}
+nav b i{display:grid;grid-template-columns:1fr 1fr;gap:2px;width:20px;height:20px}nav b i span{border-radius:3px;background:var(--color-ink)}nav b i span:first-child{background:var(--color-accent);grid-row:span 2}
+.btn{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 22px;border-radius:var(--radius-pill);background:var(--color-ink);color:var(--color-bg);font-weight:700;border:0;cursor:pointer;transition:background var(--duration-fast),color var(--duration-fast),transform .15s}
+.btn:hover{background:var(--color-accent);color:#141414}.btn:active{transform:scale(.97)}
+.hero{position:relative;text-align:center;padding:56px 0 44px;isolation:isolate}
+.mesh{position:absolute;inset:-40px 0 0;z-index:-1;filter:blur(60px);opacity:.55;pointer-events:none}
+.mesh i{position:absolute;border-radius:50%}.mesh i:nth-child(1){width:34%;height:70%;left:12%;top:10%;background:var(--color-accent);opacity:.35}
+.mesh i:nth-child(2){width:28%;height:60%;right:16%;top:0;background:var(--color-lime);opacity:.45}.mesh i:nth-child(3){width:30%;height:60%;left:40%;top:30%;background:var(--color-blue);opacity:.25}
+.hero h1{font:800 clamp(40px,6.5vw,var(--text-display))/var(--leading-display) var(--font-display);letter-spacing:var(--tracking-display);margin:0 auto 14px;max-width:15ch}
+.hero h1 em{font-style:normal;background:var(--color-lime);color:#141414;border-radius:14px;padding:0 .18em}
 .hero p{color:var(--color-text-2);font-size:18px;margin:0 auto 24px;max-width:46ch}
-.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:220px;gap:var(--grid-gutter);grid-auto-flow:dense;padding-bottom:72px}
-.t{background:var(--color-tile);border:1px solid var(--color-line);border-radius:var(--radius-tile);padding:24px;display:flex;flex-direction:column;gap:8px;overflow:hidden;position:relative;transition:transform var(--duration-base) var(--ease),box-shadow var(--duration-base) var(--ease)}
-.t:hover{transform:translateY(-2px);box-shadow:var(--shadow-lift)}
-.c2{grid-column:span 2}.r2{grid-row:span 2}.t h3{margin:0;font:800 var(--text-h2)/var(--leading-h2) var(--font-display);letter-spacing:var(--tracking-h2)}
-.t p{margin:0;color:var(--color-text-2);font-size:var(--text-small)}.big{font:800 var(--text-h1)/1 var(--font-display);letter-spacing:var(--tracking-h1)}
-.orange{background:var(--color-accent);border-color:transparent;color:#141414}.orange p{color:#141414cc}.lime{background:var(--color-lime);border-color:transparent;color:#141414}.lime p{color:#141414bb}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}.chip{height:28px;padding:0 12px;border:1px solid var(--color-line);border-radius:var(--radius-pill);display:inline-flex;align-items:center;font-size:13px}
-.barsv{display:flex;align-items:flex-end;gap:8px;height:100px;margin-top:auto}.barsv i{flex:1;background:var(--color-blue);border-radius:8px}
-.phone{position:absolute;right:24px;bottom:-40px;width:46%;height:78%;border-radius:28px;border:6px solid var(--color-ink);background:var(--color-bg);padding:14px;display:grid;gap:8px;align-content:start}
-.phone i{display:block;height:14px;border-radius:7px;background:var(--color-line)}.phone i:nth-child(2){width:60%}.phone .pill{height:44px;border-radius:14px;background:var(--color-accent)}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(220px,auto);gap:var(--grid-gutter);padding-bottom:80px}
+.t{position:relative;background:var(--color-tile);border:1px solid var(--color-line);border-radius:var(--radius-tile);padding:24px;display:flex;flex-direction:column;gap:8px;overflow:hidden;
+ transition:transform var(--duration-base) var(--ease),box-shadow var(--duration-base) var(--ease),background .3s,border-color .3s}
+.t:hover{transform:translateY(-3px);box-shadow:var(--shadow-lift)}.c2{grid-column:span 2}.r2{grid-row:span 2}
+.t h3{margin:0;font:800 var(--text-h2)/var(--leading-h2) var(--font-display);letter-spacing:var(--tracking-h2)}.t p{margin:0;color:var(--color-text-2);font-size:var(--text-small)}
+.lab{font-size:12px;font-weight:700;color:var(--color-text-2);text-transform:uppercase;letter-spacing:.06em}
+.big{font:800 var(--text-h1)/1 var(--font-display);letter-spacing:var(--tracking-h1);font-variant-numeric:tabular-nums}
+.orange{background:var(--color-accent);border-color:transparent;color:#141414}.orange p,.orange .lab{color:#141414c0}
+.lime{background:var(--color-lime);border-color:transparent;color:#141414}.lime p,.lime .lab{color:#141414b0}
+.dark{background:var(--color-ink);color:var(--color-bg);border-color:transparent}.dark p,.dark .lab{color:color-mix(in srgb,var(--color-bg) 70%,transparent)}
+.split{margin-top:auto;display:grid;gap:14px}.split .amt{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.split .amt small{color:var(--color-text-2)}
+.people{display:flex;height:40px}.people span{width:40px;height:40px;border-radius:50%;border:3px solid var(--color-tile);margin-left:-10px;display:grid;place-items:center;font-size:13px;font-weight:800;color:#141414;transition:transform .3s var(--ease),opacity .3s,width .3s,margin .3s}
+.people span:first-child{margin-left:0}.people span.off{transform:scale(.4);opacity:0;width:0;margin-left:0;border-width:0}
+.stepper{display:inline-flex;align-items:center;gap:4px;background:var(--color-bg);border-radius:999px;padding:4px;justify-self:start}
+.stepper button{all:unset;cursor:pointer;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:18px;font-weight:700;background:var(--color-tile)}
+.stepper button:hover{background:var(--color-accent);color:#141414}.stepper button:focus-visible{outline:2px solid var(--color-accent)}.stepper button:disabled{opacity:.35;cursor:default}.stepper output{min-width:96px;text-align:center;font-weight:700}
+.rows{display:grid;gap:6px}.rows div{display:flex;justify-content:space-between;font-size:14px;padding:8px 12px;border-radius:12px;background:var(--color-bg)}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--color-line)}.sw:first-of-type{border-top:0}
+.switch{all:unset;cursor:pointer;width:46px;height:28px;border-radius:999px;background:var(--color-line);position:relative;transition:background .2s;flex:none}
+.switch::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+.switch[aria-checked=true]{background:var(--color-accent)}.switch[aria-checked=true]::after{transform:translateX(18px)}.switch:focus-visible{outline:2px solid var(--color-accent);outline-offset:2px}
+.themebtn{all:unset;cursor:pointer;margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 18px 0 6px;border-radius:999px;background:var(--color-bg);font-weight:700}
+.themebtn:focus-visible{outline:2px solid var(--color-accent)}.orb{width:36px;height:36px;border-radius:50%;background:var(--color-accent);position:relative;overflow:hidden;transition:background .4s}
+.orb::after{content:"";position:absolute;width:30px;height:30px;border-radius:50%;background:var(--color-bg);top:-34px;right:-34px;transition:top .45s var(--ease),right .45s var(--ease)}
+:root[data-theme=dark] .orb{background:#E9E4D6}:root[data-theme=dark] .orb::after{top:-6px;right:-8px}
+.stars{display:flex;gap:4px;font-size:22px;margin-top:auto}.stars span{color:#14141433;transition:color .3s}.stars span.on{color:#141414}
+.bills{display:grid;gap:8px;margin-top:auto}.bill{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--color-bg)}
+.bill i{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-style:normal;font-weight:800;color:#141414}.bill small{display:block;color:var(--color-text-2);font-size:12px}
+.due{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--color-line)}.due.soon{background:var(--color-accent);color:#141414}
+.cta{justify-content:space-between}.cta .btn{align-self:flex-start;background:var(--color-bg);color:var(--color-ink)}.cta .btn:hover{background:var(--color-lime);color:#141414}
 @media(max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.r2{grid-row:span 1}}
-@media(max-width:560px){.bento{grid-template-columns:1fr;grid-auto-rows:auto}.c2{grid-column:auto}.t{min-height:180px;border-radius:20px}.phone{display:none}}
+@media(max-width:560px){.bento{grid-template-columns:1fr}.c2{grid-column:auto}.t{border-radius:20px;min-height:180px}}
 </style>
 </head>
 <body>
-<nav><div class="w"><b>marmita</b><a class="btn" href="#">Baixar app</a></div></nav>
-<section class="w hero"><h1>Suas finanças da casa, num lugar só</h1><p>Contas, mercado e metas divididos com quem mora com você. Conteúdo fictício de demonstração.</p><a class="btn" href="#">Começar grátis</a></section>
-<section class="w bento">
- <article class="t c2 r2"><h3>Divida qualquer conta em dois toques</h3><p>Luz, aluguel, mercado: cada um vê o que deve e quando vence.</p><div class="phone" aria-hidden="true"><i></i><i></i><i></i><div class="pill"></div><i></i><i></i></div></article>
- <article class="t orange"><span class="big">R$ 412</span><p>economia média no primeiro mês</p></article>
- <article class="t"><h3>Metas</h3><p>Viagem, sofá novo, reserva.</p><div class="chips"><span class="chip">Viagem</span><span class="chip">Sofá</span></div></article>
- <article class="t"><h3>Gastos da semana</h3><div class="barsv" aria-hidden="true"><i style="height:40%"></i><i style="height:70%"></i><i style="height:55%"></i><i style="height:90%"></i><i style="height:35%"></i></div></article>
- <article class="t lime"><span class="big">4,8 ★</span><p>nota nas lojas de apps</p></article>
- <article class="t c2"><h3>Lembretes que não enchem o saco</h3><p>Um aviso por conta, no dia certo, e só para quem precisa pagar.</p></article>
+<nav><div class="w"><b><i aria-hidden="true"><span></span><span></span><span></span></i>marmita</b><a class="btn" href="#">Baixar app</a></div></nav>
+<header class="w hero" data-stagger><div class="mesh" aria-hidden="true"><i></i><i></i><i></i></div>
+ <h1 data-reveal>As contas da casa, <em>divididas</em> sem briga</h1>
+ <p data-reveal>Luz, aluguel, mercado e metas num lugar só, com quem mora com você. Toque nos blocos: eles funcionam. Conteúdo fictício de demonstração.</p>
+ <a class="btn" href="#" data-reveal data-magnetic="0.25">Começar grátis</a></header>
+
+<section class="w bento" data-stagger aria-label="Funcionalidades">
+ <article class="t c2 r2" data-spotlight data-reveal>
+  <span class="lab">Dividir conta</span><h3>Aluguel de dezembro</h3><p>Escolha quantas pessoas dividem e veja na hora quanto cada uma paga.</p>
+  <div class="split">
+   <div class="amt"><span class="big" id="per">R$ 725</span><small>por pessoa · total R$ 1.450</small></div>
+   <div class="people" id="people" aria-hidden="true"></div>
+   <div class="stepper" role="group" aria-label="Pessoas dividindo"><button id="minus" aria-label="Menos uma pessoa">−</button><output id="cnt" aria-live="polite">2 pessoas</output><button id="plus" aria-label="Mais uma pessoa">+</button></div>
+   <div class="rows" id="rows"></div>
+  </div></article>
+ <article class="t orange" data-reveal><span class="lab">Economia</span><span class="big" data-count="412" data-format="brl">R$ 412</span><p>a menos de gasto no primeiro mês, em média (fictício)</p><span id="spk" style="margin-top:auto"></span></article>
+ <article class="t" data-spotlight data-reveal><span class="lab">Meta: viagem</span><div id="gauge" style="margin:auto"></div><p style="text-align:center">R$ 3.400 de R$ 5.000</p></article>
+ <article class="t" data-spotlight data-reveal><span class="lab">Aparência</span><h3>Claro ou escuro?</h3><p>O mosaico inteiro troca de tema.</p><button class="themebtn" id="themeBtn" aria-pressed="false"><span class="orb" aria-hidden="true"></span><span id="themeTxt">Modo escuro</span></button></article>
+ <article class="t lime" data-reveal><span class="lab">Nas lojas</span><span class="big"><span data-count="4.8" data-format="dec1">4,8</span></span><p>nota média (fictício)</p><div class="stars" id="stars" role="img" aria-label="4,8 de 5 estrelas"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div></article>
+ <article class="t c2" data-spotlight data-reveal><span class="lab">Gastos da semana</span><h3>Onde foi o dinheiro</h3><div id="week" style="margin-top:auto"></div></article>
+ <article class="t c2" data-spotlight data-reveal><span class="lab">Lembretes</span><h3>Avisos só do que importa</h3>
+  <div style="margin-top:auto"><div class="sw"><span>Conta vencendo amanhã</span><button class="switch" role="switch" aria-checked="true" aria-label="Conta vencendo amanhã"></button></div>
+  <div class="sw"><span>Alguém pagou a parte dele</span><button class="switch" role="switch" aria-checked="true" aria-label="Alguém pagou a parte dele"></button></div>
+  <div class="sw"><span>Resumo do mês</span><button class="switch" role="switch" aria-checked="false" aria-label="Resumo do mês"></button></div></div></article>
+ <article class="t c2" data-spotlight data-reveal><span class="lab">Próximas contas</span><h3>O que vence nos próximos dias</h3>
+  <div class="bills"><div class="bill"><i style="background:var(--color-lime)">⚡</i><span>Luz<small>dividida em 3</small></span><span class="due soon">amanhã</span></div>
+  <div class="bill"><i style="background:var(--color-accent)">⌂</i><span>Aluguel<small>dividido em 2</small></span><span class="due">em 4 dias</span></div></div></article>
+ <article class="t c2 dark cta" data-reveal><span class="lab">Convite</span><h3 style="font-size:clamp(24px,3vw,36px)">Traga quem mora com você. A primeira divisão é por nossa conta.</h3><a class="btn" href="#">Enviar convite</a></article>
 </section>
+<script src="../_lib/charts.js"></script>
+<script src="../_lib/effects.js"></script>
+<script>
+(function(){
+var total=1450,n=2,names=["Você","Léo","Bia","Rafa","Duda","Caio"],cols=["var(--color-accent)","var(--color-lime)","var(--color-blue)","#F2A6C4","#9ED8C9","#FFD166"],brl=DVCharts.format("brl"),brl2=DVCharts.format("brl2");
+var ppl=document.getElementById("people");ppl.innerHTML=names.map(function(x,i){return'<span style="background:'+cols[i]+'">'+x[0]+'</span>'}).join("");
+function upd(){var each=total/n;document.getElementById("per").textContent=brl(Math.round(each));document.getElementById("cnt").textContent=n+(n>1?" pessoas":" pessoa");
+ ppl.querySelectorAll("span").forEach(function(s,i){s.classList.toggle("off",i>=n)});
+ document.getElementById("rows").innerHTML=names.slice(0,n).map(function(x){return'<div><span>'+x+'</span><b>'+brl2(each)+'</b></div>'}).join("");
+ document.getElementById("minus").disabled=n<=1;document.getElementById("plus").disabled=n>=6}
+document.getElementById("minus").onclick=function(){if(n>1){n--;upd()}};document.getElementById("plus").onclick=function(){if(n<6){n++;upd()}};upd();
+DVCharts.sparkline(document.getElementById("spk"),[320,360,340,390,370,412],{color:"#141414",width:160,height:36});
+DVCharts.gauge(document.getElementById("gauge"),{value:68,max:100,format:"pct",color:"var(--color-accent)",size:150,thickness:14,caption:"da meta",label:"Meta da viagem"});
+DVCharts.bars(document.getElementById("week"),{labels:["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"],format:"brl",height:170,label:"Gastos por dia na semana",stacked:true,series:[{name:"Mercado",values:[42,0,86,12,64,120,30],color:"var(--color-blue)"},{name:"Lazer",values:[0,18,0,25,40,95,60],color:"var(--color-accent)"}]});
+document.querySelectorAll(".switch").forEach(function(s){s.onclick=function(){s.setAttribute("aria-checked",String(s.getAttribute("aria-checked")!=="true"))}});
+var tb=document.getElementById("themeBtn");function syncTheme(){var d=document.documentElement.dataset.theme==="dark";tb.setAttribute("aria-pressed",String(d));document.getElementById("themeTxt").textContent=d?"Modo claro":"Modo escuro"}
+tb.onclick=function(){var r=document.documentElement;r.dataset.theme=r.dataset.theme==="dark"?"light":"dark";syncTheme()};syncTheme();
+var st=document.querySelectorAll("#stars span"),i=0;(function step(){if(i<5){st[i].classList.add("on");i++;setTimeout(step,DVFx.reducedMotion?0:140)}})();
+})();
+</script>
 </body>
 </html>

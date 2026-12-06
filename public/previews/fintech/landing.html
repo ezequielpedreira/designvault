@@ -2,48 +2,98 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fintech · preview</title>
+<title>Fintech · landing</title>
 <script>(function(){var t=new URLSearchParams(location.search).get('theme');if(t)document.documentElement.dataset.theme=t})()</script>
 <link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="../_lib/charts.css">
+<link rel="stylesheet" href="../_lib/effects.css">
 <style>
-*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--color-bg);color:var(--color-ink);font:400 var(--text-body)/var(--leading-body) var(--font-body)}
-:focus-visible{outline:2px solid var(--color-primary);outline-offset:3px;border-radius:8px}a{color:inherit;text-decoration:none}
-.w{max-width:var(--container);margin:0 auto;padding:0 24px}.n{font-variant-numeric:tabular-nums}
-nav .w{display:flex;align-items:center;justify-content:space-between;height:68px}nav b{font:700 20px var(--font-display);letter-spacing:-.02em;color:var(--color-primary)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--color-bg);color:var(--color-ink);font:400 var(--text-body)/var(--leading-body) var(--font-body);overflow-x:clip;
+ --dvc-grid:var(--color-border);--dvc-axis:var(--color-text-2);--dvc-text:var(--color-ink);--dvc-bg:var(--color-surface);--dvc-tip-bg:var(--color-ink);--dvc-tip-fg:var(--color-bg)}
+:focus-visible{outline:2px solid var(--color-primary);outline-offset:3px;border-radius:8px}a{color:inherit;text-decoration:none}.n{font-variant-numeric:tabular-nums}
+.w{max-width:var(--container);margin:0 auto;padding:0 24px}
+nav .w{display:flex;align-items:center;justify-content:space-between;height:72px}nav b{font:700 22px var(--font-display);letter-spacing:-.02em;color:var(--color-primary)}
 nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;color:var(--color-text-2);font-size:14px}
-.btn{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 20px;border-radius:var(--radius-control);background:var(--color-primary);color:#fff;font-weight:600;font-size:15px;transition:filter var(--duration-fast)}.btn:hover{filter:brightness(.92)}
-:root[data-theme=dark] .btn{color:var(--color-bg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 22px;border-radius:var(--radius-control);background:var(--color-primary);color:#fff;font-weight:600;font-size:15px;border:0;cursor:pointer;transition:filter .12s,transform .12s}
+.btn:hover{filter:brightness(.93)}.btn:active{transform:translateY(1px)}:root[data-theme=dark] .btn:not(.o){color:var(--color-bg)}
 .btn.o{background:transparent;color:var(--color-ink);border:1px solid var(--color-border)}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:56px;align-items:center;padding:56px 0 80px}
-.hero h1{font:600 clamp(38px,5.4vw,var(--text-display))/var(--leading-display) var(--font-display);letter-spacing:var(--tracking-display);margin:0 0 16px}.hero p{color:var(--color-text-2);font-size:18px;margin:0 0 26px;max-width:42ch}
-.phone{width:min(320px,100%);margin-left:auto;border-radius:40px;background:var(--color-surface);border:1px solid var(--color-border);box-shadow:var(--shadow-card);padding:22px 18px}
-.bal small{color:var(--color-text-2)}.bal b{display:block;font:600 34px var(--font-display);letter-spacing:-.02em;margin:4px 0}.bal b span{font-size:20px}
-.acts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0}.acts span{display:grid;justify-items:center;gap:6px;font-size:11px;color:var(--color-text-2)}.acts i{width:44px;height:44px;border-radius:50%;background:var(--color-bg);display:grid;place-items:center;font-style:normal;color:var(--color-primary);font-weight:700}
-.tx{display:grid;gap:0}.tx div{display:grid;grid-template-columns:36px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--color-border);font-size:14px}
-.tx .ic{width:36px;height:36px;border-radius:50%;background:var(--color-bg);display:grid;place-items:center;font-size:13px;font-weight:700}.tx small{display:block;color:var(--color-text-2);font-size:12px}
-.v{font-family:var(--font-mono);font-weight:500;white-space:nowrap}.pos{color:var(--color-positive)}.neg{color:var(--color-negative)}
-.card3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding-bottom:88px}.card3 div{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-card);padding:24px;box-shadow:var(--shadow-card)}
-.card3 b{font:600 var(--text-amount) var(--font-display)}.card3 h3{margin:10px 0 4px;font-size:var(--text-h2)}.card3 p{margin:0;color:var(--color-text-2)}
-@media(max-width:860px){.hero,.card3{grid-template-columns:1fr}.phone{margin:0 auto}nav ul{display:none}}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:56px;align-items:center;padding:48px 0 72px}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--color-primary);background:color-mix(in srgb,var(--color-primary) 10%,transparent);border-radius:999px;padding:4px 12px}
+.hero h1{font:600 clamp(40px,5.6vw,var(--text-display))/var(--leading-display) var(--font-display);letter-spacing:var(--tracking-display);margin:16px 0}.hero p{color:var(--color-text-2);font-size:18px;margin:0 0 26px;max-width:44ch}
+.stage{position:relative;height:420px;perspective:1200px}
+.cardx{position:absolute;width:min(380px,90%);aspect-ratio:1.586;border-radius:20px;padding:24px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;font-family:var(--font-mono)}
+.c1{right:4%;top:10px;background:radial-gradient(120% 80% at 100% 0%,#2FC4A2 0%,transparent 55%),linear-gradient(135deg,var(--color-primary),#0B1220 75%);box-shadow:0 40px 60px -30px #0B1220aa;z-index:2}
+.c2{right:18%;top:150px;background:linear-gradient(135deg,#1E2A44,#0B1220);transform:rotate(-8deg);box-shadow:0 30px 50px -30px #0B1220aa;opacity:.9}
+.cardx .chip{width:40px;height:30px;border-radius:6px;background:linear-gradient(135deg,#E9D8A6,#B79B52)}.cardx .num{font-size:18px;letter-spacing:.12em}.cardx .row{display:flex;justify-content:space-between;font-size:12px;opacity:.9}
+.notif{position:absolute;left:0;bottom:24px;z-index:3;background:var(--color-surface);border:1px solid var(--color-border);border-radius:16px;padding:12px 14px;display:flex;gap:12px;align-items:center;box-shadow:var(--shadow-card);font-size:14px;animation:float 5s ease-in-out infinite alternate}
+.notif i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--color-positive) 14%,transparent);color:var(--color-positive);font-style:normal;font-weight:700}
+.notif small{display:block;color:var(--color-text-2);font-size:12px}@keyframes float{to{transform:translateY(-8px)}}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;border-block:1px solid var(--color-border);padding:28px 0}
+.stats b{display:block;font:600 36px var(--font-display);letter-spacing:-.02em}.stats>div>span{color:var(--color-text-2);font-size:14px}
+section.w{padding-top:96px}h2{font:600 clamp(30px,4vw,44px)/1.08 var(--font-display);letter-spacing:-.02em;margin:0 0 12px;max-width:20ch}.lead{color:var(--color-text-2);margin:0;max-width:56ch}
+.sim{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;margin-top:32px;background:var(--color-surface);border:1px solid var(--color-border);border-radius:24px;padding:28px;box-shadow:var(--shadow-card)}
+.field{display:grid;gap:8px;margin-bottom:22px}.field label{display:flex;justify-content:space-between;font-weight:500}.field output{font-family:var(--font-mono);color:var(--color-primary)}
+input[type=range]{width:100%;accent-color:var(--color-primary);height:28px}
+.res{border-radius:16px;background:var(--color-bg);padding:18px}.res small{color:var(--color-text-2)}.res b{display:block;font:600 40px/1.1 var(--font-display);letter-spacing:-.02em;margin:6px 0}
+.res .gain{color:var(--color-positive);font-weight:500}.note{font-size:12px;color:var(--color-text-2);margin-top:12px}
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px}
+.f{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-card);padding:24px;transition:transform .2s,box-shadow .2s}.f:hover{transform:translateY(-3px);box-shadow:var(--shadow-card)}
+.f .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--color-primary) 12%,transparent);color:var(--color-primary);font-size:20px;margin-bottom:14px}
+.f h3{margin:0 0 6px;font:600 var(--text-h2) var(--font-display)}.f p{margin:0;color:var(--color-text-2)}
+footer{margin-top:96px;padding:28px 24px;border-top:1px solid var(--color-border);color:var(--color-text-2);font-size:13px;text-align:center}
+@media(max-width:900px){.hero,.sim,.feats{grid-template-columns:1fr}.stage{height:340px}nav ul{display:none}.stats{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.notif{animation:none}}
 </style>
 </head>
 <body>
-<nav><div class="w"><b>Ponte</b><ul><li>Conta</li><li>Cartão</li><li>Investimentos</li></ul><a class="btn" href="#">Abrir conta</a></div></nav>
-<section class="w hero">
- <div><h1>Seu dinheiro, explicado em uma tela.</h1><p>Conta digital sem tarifa, Pix ilimitado e um extrato que você entende de primeira. Banco fictício de demonstração.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#">Abrir conta grátis</a><a class="btn o" href="#">Ver tarifas</a></div></div>
- <div class="phone" aria-label="Exemplo de tela do app">
-  <div class="bal"><small>Saldo disponível</small><b class="n">R$ 4.218<span>,90</span></b><small class="pos">▲ R$ 612,00 em entradas este mês</small></div>
-  <div class="acts"><span><i>⇄</i>Pix</span><span><i>▤</i>Pagar</span><span><i>↓</i>Depositar</span><span><i>◔</i>Investir</span></div>
-  <div class="tx">
-   <div><span class="ic">M</span><span>Mercado Bom Preço<small>Hoje · débito</small></span><span class="v neg">− R$ 186,40</span></div>
-   <div><span class="ic">S</span><span>Salário<small>Ontem · TED</small></span><span class="v pos">+ R$ 3.900,00</span></div>
-   <div><span class="ic">L</span><span>Conta de luz<small>02/12 · boleto</small></span><span class="v neg">− R$ 142,17</span></div>
-  </div></div>
+<nav><div class="w"><b>Ponte</b><ul><li>Conta</li><li>Cartão</li><li>Investimentos</li></ul><a class="btn" href="#" data-magnetic="0.2">Abrir conta</a></div></nav>
+<header class="w hero" data-stagger>
+ <div><span class="badge" data-reveal>● Pix ilimitado e sem tarifa</span><h1 data-reveal>Seu dinheiro, explicado em uma tela.</h1>
+  <p data-reveal>Conta digital com extrato que você entende de primeira, metas que se enchem sozinhas e um cartão que você bloqueia em um toque.</p>
+  <div data-reveal style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#">Abrir conta grátis</a><a class="btn o" href="dashboard.html">Ver o app por dentro</a></div></div>
+ <div class="stage" data-reveal aria-label="Cartões Ponte" role="img">
+  <div class="cardx c2"><span class="chip"></span><span class="num">•••• 9021</span></div>
+  <div class="cardx c1 fx-glare" data-tilt="14"><span style="display:flex;justify-content:space-between;align-items:center"><span>Ponte</span><span class="chip"></span></span><span class="num">•••• •••• •••• 4417</span><span class="row"><span>MARINA SOUZA</span><span>12/29</span></span></div>
+  <div class="notif"><i>+</i><div>Pix recebido<small>Ana Souza · agora</small></div><b class="n" style="margin-left:12px;color:var(--color-positive)">+ R$ 80,00</b></div>
+ </div>
+</header>
+<div class="w"><div class="stats" data-stagger>
+ <div data-reveal><b class="n"><span data-count="0" data-format="brl">R$ 0</span></b><span>de tarifa de manutenção</span></div>
+ <div data-reveal><b class="n"><span data-count="2.4" data-format="dec1">2,4</span> mi</b><span>de contas abertas (fictício)</span></div>
+ <div data-reveal><b class="n"><span data-count="4.8" data-format="dec1">4,8</span> ★</b><span>nota média nas lojas (fictício)</span></div>
+</div></div>
+<section class="w" id="sim">
+ <h2>Quanto sua reserva vira?</h2><p class="lead">Mexa nos valores e veja a projeção mudar na hora.</p>
+ <div class="sim">
+  <div>
+   <div class="field"><label for="dep">Depósito por mês <output id="depo" for="dep">R$ 500</output></label><input id="dep" type="range" min="50" max="3000" step="50" value="500"></div>
+   <div class="field"><label for="mes">Por quanto tempo <output id="meso" for="mes">24 meses</output></label><input id="mes" type="range" min="6" max="60" step="6" value="24"></div>
+   <div class="res" aria-live="polite"><small>Você teria</small><b class="n" id="tot">R$ 0</b><span class="gain" id="gain"></span></div>
+   <p class="note">Simulação ilustrativa com rendimento de 10% ao ano, sem impostos. Não é promessa de retorno.</p>
+  </div>
+  <div id="proj"></div>
+ </div>
 </section>
-<section class="w card3">
- <div><b class="n">R$ 0</b><h3>de tarifa de manutenção</h3><p>Nem TED, nem saque, nem segunda via.</p></div>
- <div><b class="n">102%</b><h3>do CDI na conta</h3><p>Rende desde o primeiro dia, com resgate na hora.</p></div>
- <div><b class="n">24h</b><h3>de atendimento</h3><p>Gente de verdade no chat, todo dia.</p></div>
-</section>
+<section class="w"><h2>Feito para o dia a dia</h2>
+ <div class="feats" data-stagger>
+  <article class="f" data-reveal><span class="ic">⇄</span><h3>Pix agendado</h3><p>Programe o aluguel uma vez e esqueça.</p></article>
+  <article class="f" data-reveal><span class="ic">◔</span><h3>Metas automáticas</h3><p>Arredonde cada compra e guarde o troco.</p></article>
+  <article class="f" data-reveal><span class="ic">⛨</span><h3>Cartão sob controle</h3><p>Bloqueie, mude o limite e crie cartões virtuais.</p></article>
+ </div></section>
+<footer>Ponte · banco fictício de demonstração</footer>
+<script src="../_lib/charts.js"></script>
+<script src="../_lib/effects.js"></script>
+<script>
+(function(){
+var dep=document.getElementById("dep"),mes=document.getElementById("mes"),brl=DVCharts.format("brl"),chart;
+function calc(){var d=+dep.value,m=+mes.value,r=Math.pow(1.10,1/12)-1,b=0,inv=0,vals=[],base=[],lab=[];
+ for(var i=1;i<=m;i++){b=b*(1+r)+d;inv+=d;if(i%Math.max(1,Math.round(m/12))===0||i===m){vals.push(Math.round(b));base.push(inv);lab.push(i+"m")}}
+ document.getElementById("depo").textContent=brl(d);document.getElementById("meso").textContent=m+" meses";
+ var tot=document.getElementById("tot");tot.textContent=brl(b);document.getElementById("gain").textContent="+ "+brl(b-inv)+" de rendimento sobre "+brl(inv)+" depositados";
+ var data={labels:lab,series:[{name:"Com rendimento",values:vals,color:"var(--color-primary)"},{name:"Só depósitos",values:base,color:"var(--color-text-2)",dashed:true,fill:false,width:1.5}]};
+ if(chart)chart.update(data);else chart=DVCharts.area(document.getElementById("proj"),Object.assign({height:300,format:"brl",label:"Projeção da reserva"},data))}
+dep.addEventListener("input",calc);mes.addEventListener("input",calc);calc();
+})();
+</script>
 </body>
 </html>

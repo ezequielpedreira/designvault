@@ -1,0 +1,61 @@
+/* DesignVault Effects — classes base. Cores vêm das variáveis do template (--fx-*). */
+
+/* Entrada em sequência */
+[data-stagger] [data-reveal] { opacity: 0; transform: translateY(12px); transition: opacity .6s cubic-bezier(.2,.7,.2,1) var(--dv-delay, 0ms), transform .6s cubic-bezier(.2,.7,.2,1) var(--dv-delay, 0ms); }
+[data-stagger].is-in [data-reveal] { opacity: 1; transform: none; }
+
+/* Spotlight: brilho radial que segue o cursor */
+[data-spotlight] { position: relative; isolation: isolate; }
+[data-spotlight]::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), var(--fx-spot, #ffffff14), transparent 60%);
+}
+[data-spotlight]:hover::before { opacity: 1; }
+/* Borda iluminada que acompanha o spotlight */
+[data-spotlight].fx-edge::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; padding: 1px; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), var(--fx-edge, #ffffff66), transparent 60%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+}
+[data-spotlight].fx-edge:hover::after { opacity: 1; }
+
+/* Borda animada (feixe girando) */
+@property --fx-angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+.fx-beam { position: relative; isolation: isolate; }
+.fx-beam::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: conic-gradient(from var(--fx-angle), transparent 0 70%, var(--fx-beam, #5E9EFF) 85%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: fx-spin 4s linear infinite;
+}
+@keyframes fx-spin { to { --fx-angle: 360deg; } }
+
+/* Ímã e inclinação: transições suaves */
+[data-magnetic] { transition: transform .25s cubic-bezier(.2,.7,.2,1); will-change: transform; }
+[data-tilt] { transition: transform .2s ease-out; will-change: transform; }
+[data-tilt].fx-glare { position: relative; overflow: hidden; }
+[data-tilt].fx-glare::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), #ffffff30, transparent 55%); opacity: 0; transition: opacity .2s; }
+[data-tilt].fx-glare:hover::after { opacity: 1; }
+
+/* Skeleton com brilho */
+.fx-skeleton { position: relative; overflow: hidden; background: var(--fx-skel, #8882); border-radius: 6px; }
+.fx-skeleton::after { content: ""; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, var(--fx-skel-hi, #fff2), transparent); animation: fx-shimmer 1.4s infinite; }
+@keyframes fx-shimmer { to { transform: translateX(100%); } }
+
+/* Tooltip */
+.dv-tooltip {
+  position: absolute; z-index: 100; transform: translate(-50%, -100%) translateY(4px); opacity: 0; pointer-events: none;
+  padding: 6px 9px; border-radius: 6px; font-size: 12px; line-height: 1.3; max-width: 240px; text-align: center;
+  background: var(--fx-tip-bg, #111); color: var(--fx-tip-fg, #fff); box-shadow: 0 8px 20px -8px #0008; transition: opacity .12s, transform .12s;
+}
+.dv-tooltip.on { opacity: 1; transform: translate(-50%, -100%); }
+
+/* Ponto "ao vivo" */
+.fx-live { position: relative; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--fx-live, #3DD68C); }
+.fx-live::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: inherit; animation: fx-ping 1.6s cubic-bezier(0,0,.2,1) infinite; }
+@keyframes fx-ping { 75%, 100% { transform: scale(2.4); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-stagger] [data-reveal] { opacity: 1; transform: none; transition: none; }
+  .fx-beam::after, .fx-skeleton::after, .fx-live::after { animation: none; }
+}

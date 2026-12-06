@@ -18,6 +18,7 @@ Instruções para o Claude Code neste repositório. Leia também AGENTS.md (regr
 - Componentes base em `src/components/ui` no padrão shadcn (Radix + CVA + `cn`).
 - Server Components por padrão; `"use client"` só onde há estado ou evento.
 - Previews sempre em `<iframe sandbox="allow-scripts">` com `title`, carregados sob demanda.
+- Gráficos e efeitos dos previews vêm de `public/previews/_lib` (DVCharts, DVFx). Template novo ou refeito segue o padrão Q1–Q10 do VISUAL_AUDIT.md.
 - Acessibilidade: foco visível, navegação por teclado, `aria-live` em ações de copiar, `prefers-reduced-motion`.
 - Nada simulado sem aviso na interface. Nada pago sem aprovação do dono. Nenhuma chave secreta no cliente.
 

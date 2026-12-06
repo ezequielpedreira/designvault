@@ -63,7 +63,12 @@ Base de 4px. Escala: 4px, 8px, 12px, 16px, 24px, 32px, 48px, 64px.
 - **Linha de extrato**: Ícone 36 px em círculo, descrição, data em text-2 e valor em mono alinhado à direita (positive ou negative com sinal).
 - **Botão**: Primary com texto branco, 44 px, raio control. Estados: hover escurece 8%; foco anel 2 px primary com offset.
 - **Cartão virtual**: Retângulo 1,586:1, gradiente primary → ink, número final e bandeira em texto.
-- **Gráfico**: Barras arredondadas: entradas positive, saídas negative; legenda com valor.
+- **Gráfico de saldo**: Área em primary com crosshair, tooltip em moeda e período 1M/6M/12M.
+- **Cascata do mês**: Saldo inicial, entradas em positive, saídas em negative e saldo final; tooltip por barra.
+- **Candles**: Velas com alta em positive e baixa em negative, tooltip com abertura, máxima, mínima e fechamento.
+- **Calendário de contas**: Mês em grade com pontos nos dias de vencimento e anel no dia de hoje. Estados: dia selecionado com aria-pressed mostra as contas.
+- **Barra de meta**: Bullet chart com faixas, valor e marcador de alvo.
+- **Simulador**: Sliders de depósito e prazo que redesenham a projeção e o total, com aviso de simulação ilustrativa.
 
 ### 10. Bordas e sombras
 Raios: `control` 10px, `card` 16px, `pill` 999px.
@@ -73,7 +78,9 @@ Sombras:
 ### 11. Animações
 Durações: `fast` 120ms, `count` 600ms. Curva: `cubic-bezier(.2,.7,.2,1)`.
 - Saldo conta de 0 ao valor em 600 ms na primeira carga
-- Troca de mês com fade de 120 ms
+- Troca de período com transição dos pontos do gráfico
+- Cartão virtual inclina com o cursor e reflexo de luz (só com mouse)
+- Sem animação com prefers-reduced-motion
 - Com `prefers-reduced-motion: reduce`, troque animações por mudanças instantâneas.
 
 ### 12. Responsividade
@@ -94,6 +101,7 @@ Durações: `fast` 120ms, `count` 600ms. Curva: `cubic-bezier(.2,.7,.2,1)`.
 ### 15. Instruções de implementação
 - font-variant-numeric: tabular-nums em todos os valores
 - Tema escuro via [data-theme=dark] trocando só as variáveis de cor
+- Gráficos e efeitos do preview usam public/previews/_lib (DVCharts e DVFx); fundos e ativos no preview são fictícios
 - Declare os tokens como variáveis CSS (`--color-*`, `--font-*`, `--text-*`, `--space-*`, `--radius-*`, `--shadow-*`) e use só elas.
 
 ## Build from scratch
@@ -161,7 +169,12 @@ Base de 4px. Escala: 4px, 8px, 12px, 16px, 24px, 32px, 48px, 64px.
 - **Linha de extrato**: Ícone 36 px em círculo, descrição, data em text-2 e valor em mono alinhado à direita (positive ou negative com sinal).
 - **Botão**: Primary com texto branco, 44 px, raio control. Estados: hover escurece 8%; foco anel 2 px primary com offset.
 - **Cartão virtual**: Retângulo 1,586:1, gradiente primary → ink, número final e bandeira em texto.
-- **Gráfico**: Barras arredondadas: entradas positive, saídas negative; legenda com valor.
+- **Gráfico de saldo**: Área em primary com crosshair, tooltip em moeda e período 1M/6M/12M.
+- **Cascata do mês**: Saldo inicial, entradas em positive, saídas em negative e saldo final; tooltip por barra.
+- **Candles**: Velas com alta em positive e baixa em negative, tooltip com abertura, máxima, mínima e fechamento.
+- **Calendário de contas**: Mês em grade com pontos nos dias de vencimento e anel no dia de hoje. Estados: dia selecionado com aria-pressed mostra as contas.
+- **Barra de meta**: Bullet chart com faixas, valor e marcador de alvo.
+- **Simulador**: Sliders de depósito e prazo que redesenham a projeção e o total, com aviso de simulação ilustrativa.
 
 ### 10. Bordas e sombras
 Raios: `control` 10px, `card` 16px, `pill` 999px.
@@ -171,7 +184,9 @@ Sombras:
 ### 11. Animações
 Durações: `fast` 120ms, `count` 600ms. Curva: `cubic-bezier(.2,.7,.2,1)`.
 - Saldo conta de 0 ao valor em 600 ms na primeira carga
-- Troca de mês com fade de 120 ms
+- Troca de período com transição dos pontos do gráfico
+- Cartão virtual inclina com o cursor e reflexo de luz (só com mouse)
+- Sem animação com prefers-reduced-motion
 - Com `prefers-reduced-motion: reduce`, troque animações por mudanças instantâneas.
 
 ### 12. Responsividade
@@ -192,6 +207,7 @@ Durações: `fast` 120ms, `count` 600ms. Curva: `cubic-bezier(.2,.7,.2,1)`.
 ### 15. Instruções de implementação
 - font-variant-numeric: tabular-nums em todos os valores
 - Tema escuro via [data-theme=dark] trocando só as variáveis de cor
+- Gráficos e efeitos do preview usam public/previews/_lib (DVCharts e DVFx); fundos e ativos no preview são fictícios
 - Declare os tokens como variáveis CSS (`--color-*`, `--font-*`, `--text-*`, `--space-*`, `--radius-*`, `--shadow-*`) e use só elas.
 
 ## Restyle existing project
@@ -261,7 +277,12 @@ Base de 4px. Escala: 4px, 8px, 12px, 16px, 24px, 32px, 48px, 64px.
 - **Linha de extrato**: Ícone 36 px em círculo, descrição, data em text-2 e valor em mono alinhado à direita (positive ou negative com sinal).
 - **Botão**: Primary com texto branco, 44 px, raio control. Estados: hover escurece 8%; foco anel 2 px primary com offset.
 - **Cartão virtual**: Retângulo 1,586:1, gradiente primary → ink, número final e bandeira em texto.
-- **Gráfico**: Barras arredondadas: entradas positive, saídas negative; legenda com valor.
+- **Gráfico de saldo**: Área em primary com crosshair, tooltip em moeda e período 1M/6M/12M.
+- **Cascata do mês**: Saldo inicial, entradas em positive, saídas em negative e saldo final; tooltip por barra.
+- **Candles**: Velas com alta em positive e baixa em negative, tooltip com abertura, máxima, mínima e fechamento.
+- **Calendário de contas**: Mês em grade com pontos nos dias de vencimento e anel no dia de hoje. Estados: dia selecionado com aria-pressed mostra as contas.
+- **Barra de meta**: Bullet chart com faixas, valor e marcador de alvo.
+- **Simulador**: Sliders de depósito e prazo que redesenham a projeção e o total, com aviso de simulação ilustrativa.
 
 ### 10. Bordas e sombras
 Raios: `control` 10px, `card` 16px, `pill` 999px.
@@ -271,7 +292,9 @@ Sombras:
 ### 11. Animações
 Durações: `fast` 120ms, `count` 600ms. Curva: `cubic-bezier(.2,.7,.2,1)`.
 - Saldo conta de 0 ao valor em 600 ms na primeira carga
-- Troca de mês com fade de 120 ms
+- Troca de período com transição dos pontos do gráfico
+- Cartão virtual inclina com o cursor e reflexo de luz (só com mouse)
+- Sem animação com prefers-reduced-motion
 - Com `prefers-reduced-motion: reduce`, troque animações por mudanças instantâneas.
 
 ### 12. Responsividade
@@ -292,4 +315,5 @@ Durações: `fast` 120ms, `count` 600ms. Curva: `cubic-bezier(.2,.7,.2,1)`.
 ### 15. Instruções de implementação
 - font-variant-numeric: tabular-nums em todos os valores
 - Tema escuro via [data-theme=dark] trocando só as variáveis de cor
+- Gráficos e efeitos do preview usam public/previews/_lib (DVCharts e DVFx); fundos e ativos no preview são fictícios
 - Declare os tokens como variáveis CSS (`--color-*`, `--font-*`, `--text-*`, `--space-*`, `--radius-*`, `--shadow-*`) e use só elas.

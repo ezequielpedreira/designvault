@@ -24,13 +24,18 @@ write("fintech",
                  {"name": "Linha de extrato", "spec": "Ícone 36 px em círculo, descrição, data em text-2 e valor em mono alinhado à direita (positive ou negative com sinal)."},
                  {"name": "Botão", "spec": "Primary com texto branco, 44 px, raio control.", "states": "hover escurece 8%; foco anel 2 px primary com offset."},
                  {"name": "Cartão virtual", "spec": "Retângulo 1,586:1, gradiente primary → ink, número final e bandeira em texto."},
-                 {"name": "Gráfico", "spec": "Barras arredondadas: entradas positive, saídas negative; legenda com valor."}],
-  "motion": ["Saldo conta de 0 ao valor em 600 ms na primeira carga", "Troca de mês com fade de 120 ms"],
+                 {"name": "Gráfico de saldo", "spec": "Área em primary com crosshair, tooltip em moeda e período 1M/6M/12M."},
+                 {"name": "Cascata do mês", "spec": "Saldo inicial, entradas em positive, saídas em negative e saldo final; tooltip por barra."},
+                 {"name": "Candles", "spec": "Velas com alta em positive e baixa em negative, tooltip com abertura, máxima, mínima e fechamento."},
+                 {"name": "Calendário de contas", "spec": "Mês em grade com pontos nos dias de vencimento e anel no dia de hoje.", "states": "dia selecionado com aria-pressed mostra as contas."},
+                 {"name": "Barra de meta", "spec": "Bullet chart com faixas, valor e marcador de alvo."},
+                 {"name": "Simulador", "spec": "Sliders de depósito e prazo que redesenham a projeção e o total, com aviso de simulação ilustrativa."}],
+  "motion": ["Saldo conta de 0 ao valor em 600 ms na primeira carga", "Troca de período com transição dos pontos do gráfico", "Cartão virtual inclina com o cursor e reflexo de luz (só com mouse)", "Sem animação com prefers-reduced-motion"],
   "responsive": ["Abaixo de 1024 px a lateral desce para baixo do saldo", "No mobile as ações rápidas viram carrossel horizontal", "Extrato com valores sem quebra de linha"],
   "accessibility": ["Positivo/negativo com sinal + e − além da cor", "text-2 sobre surface acima de 6:1 nos dois temas", "Valores lidos por leitor de tela como moeda"],
   "dos": ["Formatar moeda com Intl.NumberFormat", "Agrupar extrato por data"],
   "donts": ["Vermelho e verde sem sinal", "Gradientes no fundo", "Números em fonte proporcional em tabelas"],
-  "implementation": ["font-variant-numeric: tabular-nums em todos os valores", "Tema escuro via [data-theme=dark] trocando só as variáveis de cor"]})
+  "implementation": ["font-variant-numeric: tabular-nums em todos os valores", "Tema escuro via [data-theme=dark] trocando só as variáveis de cor", "Gráficos e efeitos do preview usam public/previews/_lib (DVCharts e DVFx); fundos e ativos no preview são fictícios"]})
 
 # ---------------------------------------------------------------- 11. Healthcare
 write("healthcare",

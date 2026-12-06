@@ -116,13 +116,17 @@ write("refined-dark-saas",
                  {"name": "Card KPI", "spec": "Surface, borda, raio card; rótulo, valor grande e variação com seta em success ou danger."},
                  {"name": "Tabela", "spec": "Linhas de 44 px, fio border entre linhas, hover surface-2, números à direita."},
                  {"name": "Sidebar", "spec": "Fundo bg, itens de 32 px, item ativo com surface-2 e ícone accent."},
-                 {"name": "Gráfico", "spec": "Linha de 2 px accent com área em accent a 12%, grade horizontal em border, sem grade vertical."}],
-  "motion": ["Painéis abrem com fade + 4 px de deslocamento em 200 ms", "Nenhuma animação em loop"],
+                 {"name": "Gráfico de área", "spec": "Linha de 2 px accent com área em accent a 12%, meta tracejada sem preenchimento, grade horizontal em border; crosshair, tooltip com todas as séries, legenda que liga e desliga séries e seletor de período 7/30/90 dias.", "states": "troca de período com skeleton curto e transição dos pontos."},
+                 {"name": "Heatmap de atividade", "spec": "Células dia × hora em accent com opacidade proporcional; cada célula é botão com tooltip e foco."},
+                 {"name": "Paleta de comandos", "spec": "Diálogo ⌘K com campo, lista filtrável e atalhos em mono.", "states": "setas navegam, Enter executa, Esc fecha e devolve o foco."},
+                 {"name": "Menu de linha", "spec": "Dropdown em surface-2 com borda e sombra pop, itens de 32 px.", "states": "setas, Esc e foco de volta ao gatilho."},
+                 {"name": "Estado vazio e toast", "spec": "Busca sem resultado mostra mensagem e botão de limpar; ações confirmam com toast em aria-live."}],
+  "motion": ["Painéis abrem com fade + 4 px de deslocamento em 200 ms", "KPIs contam até o valor em 600 ms", "Borda iluminada segue o cursor em cards (só com mouse)", "Feixe de luz girando na borda só no plano em destaque", "Sem animação com prefers-reduced-motion"],
   "responsive": ["Abaixo de 1024 px a sidebar vira drawer", "KPIs de 4 para 2 colunas, e 1 abaixo de 560 px", "Tabelas largas rolam na horizontal dentro do card"],
   "accessibility": ["text-2 sobre surface com 6,6:1", "Variação positiva/negativa sempre com seta e sinal, não só cor", "Foco visível em todo controle"],
   "dos": ["Alinhar números à direita", "Usar bordas de 1 px para separar", "Manter o azul raro"],
   "donts": ["Preto puro #000 no fundo", "Gradientes coloridos", "Sombras grandes em cards", "Mais de uma cor de ação"],
-  "implementation": ["Defina font-variant-numeric: tabular-nums em tabelas e KPIs", "Crie os três níveis de superfície como variáveis e nunca invente um quarto"]})
+  "implementation": ["Defina font-variant-numeric: tabular-nums em tabelas e KPIs", "Crie os três níveis de superfície como variáveis e nunca invente um quarto", "Gráficos e efeitos do preview usam public/previews/_lib (DVCharts e DVFx, código próprio sem dependências); em produção, troque por uma biblioteca de gráficos acessível mantendo os mesmos estados"]})
 
 # ---------------------------------------------------------------- 5. Bento Grid
 write("bento-grid",
@@ -147,13 +151,15 @@ write("bento-grid",
                  {"name": "Bloco de destaque", "spec": "Fundo accent ou lime, texto ink, número display."},
                  {"name": "Botão", "spec": "Pílula com fundo ink e texto bg, 48 px.", "states": "hover troca fundo para accent."},
                  {"name": "Chip", "spec": "Pílula de 28 px com borda line e texto small."},
-                 {"name": "Mini gráfico", "spec": "Barras arredondadas em blue dentro do bloco, sem eixos."}],
-  "motion": ["Blocos entram em sequência com 40 ms de atraso entre si", "Hover levanta o bloco 2 px"],
+                 {"name": "Mini gráfico", "spec": "Barras empilhadas arredondadas em blue e accent, tooltip por barra e legenda clicável."},
+                 {"name": "Bloco interativo", "spec": "Bloco que faz algo de verdade: dividir conta com stepper, medidor de meta, troca de tema.", "states": "botões desabilitados nos limites; resultado anunciado em aria-live."},
+                 {"name": "Switch", "spec": "Trilho de 46×28 px em line, ligado em accent, botão com mola.", "states": "role=switch com aria-checked; foco com anel accent."}],
+  "motion": ["Blocos entram em sequência com 40 ms de atraso entre si", "Hover levanta o bloco 3 px; luz suave segue o cursor", "Números contam até o valor; avatares entram e saem com escala", "Sem animação com prefers-reduced-motion"],
   "responsive": ["Abaixo de 900 px vira grid de 2 colunas; blocos 2x2 viram 2x1", "Abaixo de 560 px uma coluna, ordem pela importância", "Raio cai para 20 px"],
   "accessibility": ["Ink sobre lime e sobre accent acima de 4,5:1 (texto 16 px ou mais)", "Ordem do DOM segue a ordem de leitura, não a posição visual"],
   "dos": ["Manter o mosaico sem buracos", "Variar o conteúdo dos blocos (número, gráfico, foto, frase)"],
   "donts": ["Todos os blocos do mesmo tamanho", "Texto longo dentro de bloco", "Mais de dois blocos coloridos lado a lado"],
-  "implementation": ["CSS Grid com grid-auto-flow: dense e classes span-2/row-2", "Variáveis de tema trocadas por [data-theme=dark]"]})
+  "implementation": ["CSS Grid com grid-auto-flow: dense e classes span-2/row-2", "Variáveis de tema trocadas por [data-theme=dark]", "Gráficos e efeitos do preview usam public/previews/_lib (DVCharts e DVFx)"]})
 
 # ---------------------------------------------------------------- 6. Developer Dashboard
 write("developer-dashboard",

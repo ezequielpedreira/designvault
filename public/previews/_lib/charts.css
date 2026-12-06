@@ -1,0 +1,36 @@
+/* DesignVault Charts — estilos base. Personalize com as variáveis --dvc-* no template. */
+.dvc { position: relative; font-variant-numeric: tabular-nums; }
+.dvc svg { display: block; max-width: 100%; overflow: visible; }
+.dvc-plot { width: 100%; }
+.dvc-tip {
+  position: absolute; left: 0; top: 0; z-index: 5; pointer-events: none; opacity: 0; min-width: 140px;
+  padding: 8px 10px; border-radius: var(--dvc-tip-radius, 8px); font-size: 12px; line-height: 1.5;
+  background: var(--dvc-tip-bg, #111); color: var(--dvc-tip-fg, #fff); border: 1px solid var(--dvc-tip-border, transparent);
+  box-shadow: 0 8px 24px -8px #0008; transition: opacity .12s, transform .08s linear;
+}
+.dvc-tip div { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.dvc-tip i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+.dvc-tip b { margin-left: auto; padding-left: 12px; font-weight: 600; }
+.dvc-tip-h { display: block; opacity: .7; margin-bottom: 2px; }
+.dvc-legend { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.dvc-legend button {
+  all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 10px;
+  border-radius: 999px; font-size: 12px; color: var(--dvc-text, inherit); border: 1px solid var(--dvc-grid, #8884); transition: opacity .15s;
+}
+.dvc-legend button[aria-pressed="false"] { opacity: .45; text-decoration: line-through; }
+.dvc-legend button:focus-visible { outline: 2px solid var(--dvc-focus, currentColor); outline-offset: 2px; }
+.dvc-legend i { width: 8px; height: 8px; border-radius: 2px; }
+.dvc-heat-grid { display: grid; gap: 3px; font-size: 11px; color: var(--dvc-axis, #888); align-items: center; }
+.dvc-heat-col { text-align: center; }
+.dvc-heat-row { padding-right: 6px; white-space: nowrap; }
+.dvc-heat-cell { all: unset; height: var(--dvc-cell-h, 22px); border-radius: 3px; cursor: pointer; animation: dvc-pop .4s both cubic-bezier(.2,.7,.2,1); }
+.dvc-heat-cell:hover, .dvc-heat-cell:focus-visible { outline: 2px solid var(--dvc-focus, currentColor); outline-offset: 1px; }
+.dvc-bullet-track { position: relative; height: 14px; border-radius: 4px; background: var(--dvc-grid, #8883); overflow: visible; }
+.dvc-bullet-range { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: var(--dvc-text, #888); }
+.dvc-bullet-bar { position: absolute; left: 0; top: 4px; bottom: 4px; border-radius: 3px; width: 0; }
+.dvc-bullet-target { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--dvc-text, #111); }
+.dvc-enter rect, .dvc-enter line { animation: dvc-fade .5s both; }
+@keyframes dvc-pop { from { opacity: 0; transform: scale(.6); } }
+@keyframes dvc-fade { from { opacity: 0; } }
+@keyframes dvc-grow { from { transform: scaleY(0); } }
+@media (prefers-reduced-motion: reduce) { .dvc * { animation: none !important; transition: none !important; } }

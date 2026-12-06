@@ -38,12 +38,24 @@
     },
     {
       "name": "Mini gráfico",
-      "spec": "Barras arredondadas em blue dentro do bloco, sem eixos."
+      "spec": "Barras empilhadas arredondadas em blue e accent, tooltip por barra e legenda clicável."
+    },
+    {
+      "name": "Bloco interativo",
+      "spec": "Bloco que faz algo de verdade: dividir conta com stepper, medidor de meta, troca de tema.",
+      "states": "botões desabilitados nos limites; resultado anunciado em aria-live."
+    },
+    {
+      "name": "Switch",
+      "spec": "Trilho de 46×28 px em line, ligado em accent, botão com mola.",
+      "states": "role=switch com aria-checked; foco com anel accent."
     }
   ],
   "motion": [
     "Blocos entram em sequência com 40 ms de atraso entre si",
-    "Hover levanta o bloco 2 px"
+    "Hover levanta o bloco 3 px; luz suave segue o cursor",
+    "Números contam até o valor; avatares entram e saem com escala",
+    "Sem animação com prefers-reduced-motion"
   ],
   "responsive": [
     "Abaixo de 900 px vira grid de 2 colunas; blocos 2x2 viram 2x1",
@@ -65,6 +77,7 @@
   ],
   "implementation": [
     "CSS Grid com grid-auto-flow: dense e classes span-2/row-2",
-    "Variáveis de tema trocadas por [data-theme=dark]"
+    "Variáveis de tema trocadas por [data-theme=dark]",
+    "Gráficos e efeitos do preview usam public/previews/_lib (DVCharts e DVFx)"
   ]
 }

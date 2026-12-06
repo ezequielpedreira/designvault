@@ -2,51 +2,114 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Refined Dark SaaS · preview</title>
+<title>Refined Dark SaaS · landing</title>
 <link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="../_lib/charts.css">
+<link rel="stylesheet" href="../_lib/effects.css">
 <style>
-*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--color-bg);color:var(--color-text);font:400 var(--text-body)/var(--leading-body) var(--font-body);-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}:focus-visible{outline:2px solid var(--color-accent);outline-offset:2px;border-radius:6px}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--color-bg);color:var(--color-text);font:400 var(--text-body)/var(--leading-body) var(--font-body);-webkit-font-smoothing:antialiased;overflow-x:clip;
+ --dvc-grid:var(--color-border);--dvc-axis:var(--color-text-2);--dvc-text:var(--color-text);--dvc-bg:var(--color-surface);--dvc-tip-bg:var(--color-surface-2);--dvc-tip-fg:var(--color-text);--dvc-tip-border:var(--color-border);
+ --fx-spot:#5E9EFF14;--fx-edge:#5E9EFF99;--fx-beam:#5E9EFF;--fx-live:var(--color-success)}
+a{color:inherit;text-decoration:none}:focus-visible{outline:2px solid var(--color-accent);outline-offset:2px;border-radius:6px}button{font:inherit;color:inherit}
 .w{max-width:var(--container);margin:0 auto;padding:0 24px}
-nav .w{display:flex;align-items:center;gap:28px;height:64px}nav b{font-weight:600;display:flex;gap:8px;align-items:center}nav b i{width:18px;height:18px;border-radius:5px;background:var(--color-accent)}
-nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;color:var(--color-text-2);font-size:14px}nav .r{margin-left:auto;display:flex;gap:8px}
-.btn{display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:var(--radius-control);font-size:14px;font-weight:500;border:1px solid var(--color-border);background:var(--color-surface-2);transition:filter var(--duration-fast)}
-.btn.p{background:var(--color-accent);color:var(--color-bg);border-color:transparent}.btn:hover{filter:brightness(1.08)}
-.hero{text-align:center;padding:96px 0 48px}.pill{display:inline-flex;gap:8px;align-items:center;font-size:13px;color:var(--color-text-2);border:1px solid var(--color-border);border-radius:999px;padding:4px 12px}
-.pill b{color:var(--color-success);font-weight:500}
-.hero h1{font:600 clamp(40px,6vw,var(--text-display))/var(--leading-display) var(--font-display);letter-spacing:var(--tracking-display);margin:22px auto 18px;max-width:16ch}
-.hero p{color:var(--color-text-2);font-size:18px;max-width:52ch;margin:0 auto 28px}.hero .acts{display:flex;gap:10px;justify-content:center}
-.shot{margin:56px auto 0;max-width:1040px;border:1px solid var(--color-border);border-radius:var(--radius-panel);background:var(--color-surface);padding:12px;box-shadow:var(--shadow-pop)}
-.shot .in{border:1px solid var(--color-border);border-radius:var(--radius-card);display:grid;grid-template-columns:180px 1fr;min-height:340px;overflow:hidden;text-align:left}
-.sb{border-right:1px solid var(--color-border);padding:14px;display:grid;gap:4px;align-content:start;font-size:13px;color:var(--color-text-2)}.sb span{padding:6px 8px;border-radius:6px}.sb .on{background:var(--color-surface-2);color:var(--color-text)}
-.main{padding:18px;display:grid;gap:14px;align-content:start}.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.k{border:1px solid var(--color-border);border-radius:10px;padding:12px}.k small{color:var(--color-text-2);font-size:12px}.k b{display:block;font-size:24px;font-weight:600;font-variant-numeric:tabular-nums;margin-top:4px}
-.up{color:var(--color-success);font-size:12px}.ch{border:1px solid var(--color-border);border-radius:10px;height:150px;padding:10px}
-.logos{display:flex;flex-wrap:wrap;gap:40px;justify-content:center;color:var(--color-text-2);font-weight:600;letter-spacing:-.01em;padding:56px 0;opacity:.8}
-.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--color-border);border:1px solid var(--color-border);border-radius:var(--radius-panel);overflow:hidden;margin-bottom:96px}
-.feat div{background:var(--color-bg);padding:28px}.feat h3{margin:0 0 6px;font-size:var(--text-h2);font-weight:600;letter-spacing:var(--tracking-h2)}.feat p{margin:0;color:var(--color-text-2)}
-.ic{width:32px;height:32px;border-radius:8px;border:1px solid var(--color-border);display:grid;place-items:center;margin-bottom:16px;color:var(--color-accent)}
-@media(max-width:820px){.shot .in{grid-template-columns:1fr}.sb{display:none}.feat{grid-template-columns:1fr}nav ul{display:none}.kpis{grid-template-columns:1fr 1fr}}
+/* fundo: grade fina que some nas bordas + luz azul atrás do hero */
+.bg{position:absolute;inset:0 0 auto;height:900px;pointer-events:none;z-index:-1;
+ background:radial-gradient(600px 300px at 50% 0%,#5E9EFF22,transparent 70%),linear-gradient(var(--color-border) 1px,transparent 1px) 0 0/64px 64px,linear-gradient(90deg,var(--color-border) 1px,transparent 1px) 0 0/64px 64px;
+ -webkit-mask:radial-gradient(ellipse 70% 60% at 50% 20%,#000 30%,transparent 75%);mask:radial-gradient(ellipse 70% 60% at 50% 20%,#000 30%,transparent 75%);opacity:.6}
+nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(12px);background:color-mix(in srgb,var(--color-bg) 70%,transparent);border-bottom:1px solid transparent;transition:border-color .2s}
+nav.scrolled{border-color:var(--color-border)}nav .w{display:flex;align-items:center;gap:28px;height:60px}
+.logo{display:flex;gap:8px;align-items:center;font-weight:600}.logo i{width:18px;height:18px;border-radius:5px;background:linear-gradient(135deg,var(--color-accent),#8B7BFF)}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;color:var(--color-text-2);font-size:14px}nav ul a:hover{color:var(--color-text)}
+.r{margin-left:auto;display:flex;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 14px;border-radius:var(--radius-control);font-size:14px;font-weight:500;border:1px solid var(--color-border);background:var(--color-surface-2);cursor:pointer;transition:border-color var(--duration-fast),filter var(--duration-fast)}
+.btn:hover{border-color:#3a3d44}.btn.p{background:var(--color-accent);color:var(--color-bg);border-color:transparent}.btn.p:hover{filter:brightness(1.08)}.btn.lg{height:44px;padding:0 20px;font-size:15px}
+.btn .arr{transition:transform .2s}.btn:hover .arr{transform:translateX(3px)}
+.hero{text-align:center;padding:88px 0 40px}
+.pill{display:inline-flex;gap:8px;align-items:center;font-size:13px;color:var(--color-text-2);border:1px solid var(--color-border);border-radius:999px;padding:4px 12px 4px 8px;background:var(--color-surface);transition:border-color .2s}.pill:hover{border-color:#3a3d44}
+.pill b{color:var(--color-text);font-weight:500}
+.hero h1{font:600 clamp(40px,6.4vw,var(--text-display))/var(--leading-display) var(--font-display);letter-spacing:var(--tracking-display);margin:22px auto 18px;max-width:15ch;
+ background:linear-gradient(180deg,var(--color-text) 30%,#9A9CA3);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:var(--color-text-2);font-size:18px;max-width:52ch;margin:0 auto 28px}.acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.hero .hint{margin:14px auto 0;font-size:13px;color:var(--color-text-2)}
+/* screenshot com borda animada */
+.shot{position:relative;margin:56px auto 0;max-width:1060px;border-radius:var(--radius-panel);background:var(--color-surface);padding:10px;box-shadow:0 40px 120px -40px #5E9EFF40,var(--shadow-pop)}
+.shot .in{border:1px solid var(--color-border);border-radius:var(--radius-card);display:grid;grid-template-columns:170px minmax(0,1fr);overflow:hidden;text-align:left;background:var(--color-bg)}
+.sb{border-right:1px solid var(--color-border);padding:12px;display:grid;gap:2px;align-content:start;font-size:13px;color:var(--color-text-2)}.sb span{padding:6px 8px;border-radius:6px}.sb .on{background:var(--color-surface-2);color:var(--color-text)}
+.main{padding:16px;display:grid;gap:12px}.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.k{border:1px solid var(--color-border);border-radius:10px;padding:12px;background:var(--color-surface)}.k small{color:var(--color-text-2);font-size:12px}.k b{display:block;font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;margin:2px 0}
+.up{color:var(--color-success);font-size:12px}.ch{border:1px solid var(--color-border);border-radius:10px;padding:12px;background:var(--color-surface)}
+/* features com spotlight */
+section.w{padding-top:112px}.eyebrow{color:var(--color-accent);font-size:13px;font-weight:500}
+h2{font:600 clamp(28px,3.6vw,var(--text-h1))/1.1 var(--font-display);letter-spacing:var(--tracking-h1);margin:8px 0 12px;max-width:22ch}.lead{color:var(--color-text-2);max-width:56ch;margin:0}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:36px}
+.f{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-panel);padding:24px;min-height:240px;display:flex;flex-direction:column;gap:8px}
+.f.wide{grid-column:span 2}.f h3{margin:auto 0 0;font-size:var(--text-h2);font-weight:600;letter-spacing:var(--tracking-h2)}.f p{margin:0;color:var(--color-text-2)}
+.ic{width:36px;height:36px;border-radius:9px;border:1px solid var(--color-border);display:grid;place-items:center;color:var(--color-accent);background:var(--color-bg)}
+.alerts{display:grid;gap:8px;margin-bottom:12px}.alert{display:flex;align-items:center;gap:10px;font-size:13px;border:1px solid var(--color-border);border-radius:10px;padding:8px 10px;background:var(--color-bg);transform:translateY(8px);opacity:0;transition:all .5s cubic-bezier(.2,.7,.2,1)}
+.is-in .alert{transform:none;opacity:1}.alert:nth-child(2){transition-delay:.15s}.alert:nth-child(3){transition-delay:.3s}.alert b{margin-left:auto;font-weight:500}
+.dot{width:8px;height:8px;border-radius:50%}
+/* preços */
+.toggle{display:inline-flex;border:1px solid var(--color-border);border-radius:999px;padding:3px;margin-top:20px}.toggle button{all:unset;cursor:pointer;padding:6px 14px;border-radius:999px;font-size:13px;color:var(--color-text-2)}
+.toggle button[aria-pressed=true]{background:var(--color-surface-2);color:var(--color-text)}.toggle button:focus-visible{outline:2px solid var(--color-accent)}.toggle em{font-style:normal;color:var(--color-success);margin-left:6px}
+.prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.pr{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-panel);padding:24px;display:grid;gap:14px;align-content:start}
+.pr.best{border-color:transparent}.pr .v{font-size:40px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.pr .v small{font-size:14px;color:var(--color-text-2);font-weight:400}
+.pr ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;color:var(--color-text-2);font-size:14px}.pr li::before{content:"✓";color:var(--color-accent);margin-right:8px}
+.tag{font-size:12px;color:var(--color-accent);border:1px solid color-mix(in srgb,var(--color-accent) 40%,transparent);border-radius:999px;padding:2px 8px;justify-self:start}
+footer{margin-top:96px;border-top:1px solid var(--color-border);padding:28px 0;color:var(--color-text-2);font-size:13px}
+@media(max-width:900px){.shot .in{grid-template-columns:1fr}.sb{display:none}.feat,.prices{grid-template-columns:1fr}.f.wide{grid-column:auto}nav ul{display:none}.kpis{grid-template-columns:1fr 1fr}.kpis .k:last-child{display:none}}
 </style>
 </head>
 <body>
-<nav><div class="w"><b><i></i>Lumen</b><ul><li>Produto</li><li>Preços</li><li>Docs</li><li>Changelog</li></ul><div class="r"><a class="btn" href="#">Entrar</a><a class="btn p" href="#">Começar</a></div></div></nav>
-<section class="w hero">
- <span class="pill"><b>Novo</b> Alertas por anomalia →</span>
- <h1>Métricas de produto sem planilha no meio</h1>
- <p>Conecte o banco, escolha os eventos e tenha retenção, receita e funil em um painel só, atualizado a cada minuto.</p>
- <div class="acts"><a class="btn p" href="#" style="height:42px;padding:0 18px">Testar 14 dias</a><a class="btn" href="#" style="height:42px;padding:0 18px">Ver demo</a></div>
- <div class="shot"><div class="in">
-  <div class="sb"><span class="on">Visão geral</span><span>Receita</span><span>Retenção</span><span>Funis</span><span>Alertas</span></div>
-  <div class="main"><div class="kpis"><div class="k"><small>MRR</small><b>R$ 84.210</b><span class="up">▲ 6,2%</span></div><div class="k"><small>Ativos (7d)</small><b>12.408</b><span class="up">▲ 3,1%</span></div><div class="k"><small>Churn</small><b>1,8%</b><span class="up">▼ 0,4 pp</span></div></div>
-   <div class="ch"><svg viewBox="0 0 400 120" width="100%" height="100%" preserveAspectRatio="none" aria-hidden="true"><path d="M0 95 C40 90 60 70 100 72 S160 60 200 52 S280 40 320 30 S380 20 400 14 L400 120 L0 120Z" fill="#5E9EFF1f"/><path d="M0 95 C40 90 60 70 100 72 S160 60 200 52 S280 40 320 30 S380 20 400 14" fill="none" stroke="#5E9EFF" stroke-width="2"/></svg></div></div>
+<div class="bg" aria-hidden="true"></div>
+<nav id="nav"><div class="w"><span class="logo"><i></i>Lumen</span><ul><li><a href="#produto">Produto</a></li><li><a href="#precos">Preços</a></li><li><a href="#">Docs</a></li><li><a href="#">Changelog</a></li></ul><div class="r"><a class="btn" href="#">Entrar</a><a class="btn p" href="#" data-magnetic="0.2">Começar</a></div></div></nav>
+<header class="w hero" data-stagger>
+ <a class="pill" href="#" data-reveal><span class="fx-live" aria-hidden="true"></span><b>Novo</b> Alertas por anomalia <span aria-hidden="true">→</span></a>
+ <h1 data-reveal>Métricas de produto sem planilha no meio</h1>
+ <p data-reveal>Conecte o banco, escolha os eventos e tenha retenção, receita e funil num painel só, atualizado a cada minuto.</p>
+ <div class="acts" data-reveal><a class="btn p lg" href="#" data-magnetic="0.25">Testar 14 dias grátis <span class="arr" aria-hidden="true">→</span></a><a class="btn lg" href="dashboard.html">Ver o painel</a></div>
+ <p class="hint" data-reveal>Sem cartão. Conecta Postgres, BigQuery e Segment.</p>
+ <div class="shot fx-beam" data-reveal><div class="in">
+  <div class="sb" aria-hidden="true"><span class="on">Visão geral</span><span>Receita</span><span>Retenção</span><span>Funis</span><span>Alertas</span></div>
+  <div class="main"><div class="kpis">
+   <div class="k"><small>MRR</small><b data-count="84210" data-format="brl">R$ 84.210</b><span class="up">▲ 6,2%</span></div>
+   <div class="k"><small>Ativos (7d)</small><b data-count="12408">12.408</b><span class="up">▲ 3,1%</span></div>
+   <div class="k"><small>Churn</small><b data-count="1.8" data-format="pct">1,8%</b><span class="up">▼ 0,4 pp</span></div></div>
+   <div class="ch"><div id="heroChart"></div></div></div>
  </div></div>
+</header>
+<section class="w" id="produto">
+ <span class="eyebrow">Produto</span><h2>Tudo o que você olha toda segunda, já pronto</h2><p class="lead">Passe o mouse nos blocos: cada superfície responde, e nenhuma pisca sem motivo.</p>
+ <div class="feat" data-stagger>
+  <article class="f wide fx-edge" data-spotlight data-reveal><div class="alerts"><div class="alert"><span class="dot" style="background:var(--color-danger)"></span>Churn acima do normal em Starter<b>+2,1 pp</b></div><div class="alert"><span class="dot" style="background:var(--color-success)"></span>Conversão do trial voltou ao padrão<b>18,4%</b></div><div class="alert"><span class="dot" style="background:var(--color-accent)"></span>Novo recorde de eventos em uma hora<b>41 mil</b></div></div>
+   <h3>Alertas que entendem a sua semana</h3><p>Comparamos cada métrica com o mesmo dia das últimas 8 semanas e só avisamos quando foge do padrão.</p></article>
+  <article class="f fx-edge" data-spotlight data-reveal><span class="ic">◎</span><h3>Tempo real</h3><p>Ingestão por SDK ou direto do banco, sem amostragem.</p></article>
+  <article class="f fx-edge" data-spotlight data-reveal><span class="ic">⌘</span><h3>Tudo pelo teclado</h3><p>⌘K abre qualquer painel, conta ou ação em menos de um segundo.</p></article>
+  <article class="f wide fx-edge" data-spotlight data-reveal><div id="cohort" style="margin-bottom:12px"></div><h3>Retenção por coorte</h3><p>Veja em que semana cada turma de clientes para de usar o produto.</p></article>
+ </div>
 </section>
-<div class="w logos" aria-label="Clientes fictícios"><span>Norte&amp;Co</span><span>Pipa</span><span>Quadro</span><span>Bússola</span><span>Ferro</span></div>
-<section class="w feat">
- <div><span class="ic">◎</span><h3>Eventos em tempo real</h3><p>Ingestão por SDK ou direto do banco, sem amostragem.</p></div>
- <div><span class="ic">⌁</span><h3>Alertas inteligentes</h3><p>Avisamos quando uma métrica foge do padrão da semana.</p></div>
- <div><span class="ic">▦</span><h3>Painéis compartilháveis</h3><p>Um link para o time todo, com permissão por pessoa.</p></div>
+<section class="w" id="precos">
+ <span class="eyebrow">Preços</span><h2>Simples, por eventos</h2>
+ <div class="toggle" role="group" aria-label="Cobrança"><button aria-pressed="true" data-m="1">Mensal</button><button aria-pressed="false" data-m="0.8">Anual<em>−20%</em></button></div>
+ <div class="prices" data-stagger>
+  <article class="pr" data-reveal><b>Starter</b><span class="v"><span data-price="190">R$ 190</span><small>/mês</small></span><ul><li>1 mi de eventos</li><li>3 painéis</li><li>Alertas por e-mail</li></ul><a class="btn" href="#">Começar</a></article>
+  <article class="pr best fx-beam" data-reveal><span class="tag">Mais escolhido</span><b>Growth</b><span class="v"><span data-price="690">R$ 690</span><small>/mês</small></span><ul><li>10 mi de eventos</li><li>Painéis ilimitados</li><li>Alertas por anomalia</li><li>Slack e webhooks</li></ul><a class="btn p" href="#">Testar 14 dias</a></article>
+  <article class="pr" data-reveal><b>Scale</b><span class="v"><span data-price="2400">R$ 2.400</span><small>/mês</small></span><ul><li>Eventos ilimitados</li><li>SSO e auditoria</li><li>Suporte dedicado</li></ul><a class="btn" href="#">Falar com vendas</a></article>
+ </div>
 </section>
+<footer class="w">Lumen · marca e números fictícios de demonstração</footer>
+<script src="../_lib/charts.js"></script>
+<script src="../_lib/effects.js"></script>
+<script>
+(function(){
+var v=[61,62,64,63,66,68,67,70,72,71,74,76,78,77,80,82,84];
+DVCharts.area(document.getElementById("heroChart"),{labels:v.map(function(_,i){return "S"+(i+1)}),height:170,format:"compact",zero:false,legend:false,label:"MRR por semana",series:[{name:"MRR (mil)",values:v,color:"var(--color-accent)"}]});
+var weeks=["S0","S1","S2","S3","S4","S5","S6"],coh=["Set","Out","Nov","Dez"];
+DVCharts.heatmap(document.getElementById("cohort"),{rows:coh,cols:weeks,color:"var(--color-accent)",format:"pct",values:coh.map(function(_,r){return weeks.map(function(_,c){return c>6-r*1.5?0:Math.round(100*Math.pow(.86,c)*(1-r*.02))})})});
+var nav=document.getElementById("nav");addEventListener("scroll",function(){nav.classList.toggle("scrolled",scrollY>8)},{passive:true});
+document.querySelector(".toggle").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;this.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});
+ var m=+b.dataset.m;document.querySelectorAll("[data-price]").forEach(function(el){var to=Math.round(+el.dataset.price*m);el.setAttribute("data-count",to);el.setAttribute("data-format","brl");el.setAttribute("data-duration","500");DVFx.countUp(el)})});
+})();
+</script>
 </body>
 </html>

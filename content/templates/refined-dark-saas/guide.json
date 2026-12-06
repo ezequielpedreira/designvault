@@ -36,13 +36,35 @@
       "spec": "Fundo bg, itens de 32 px, item ativo com surface-2 e ícone accent."
     },
     {
-      "name": "Gráfico",
-      "spec": "Linha de 2 px accent com área em accent a 12%, grade horizontal em border, sem grade vertical."
+      "name": "Gráfico de área",
+      "spec": "Linha de 2 px accent com área em accent a 12%, meta tracejada sem preenchimento, grade horizontal em border; crosshair, tooltip com todas as séries, legenda que liga e desliga séries e seletor de período 7/30/90 dias.",
+      "states": "troca de período com skeleton curto e transição dos pontos."
+    },
+    {
+      "name": "Heatmap de atividade",
+      "spec": "Células dia × hora em accent com opacidade proporcional; cada célula é botão com tooltip e foco."
+    },
+    {
+      "name": "Paleta de comandos",
+      "spec": "Diálogo ⌘K com campo, lista filtrável e atalhos em mono.",
+      "states": "setas navegam, Enter executa, Esc fecha e devolve o foco."
+    },
+    {
+      "name": "Menu de linha",
+      "spec": "Dropdown em surface-2 com borda e sombra pop, itens de 32 px.",
+      "states": "setas, Esc e foco de volta ao gatilho."
+    },
+    {
+      "name": "Estado vazio e toast",
+      "spec": "Busca sem resultado mostra mensagem e botão de limpar; ações confirmam com toast em aria-live."
     }
   ],
   "motion": [
     "Painéis abrem com fade + 4 px de deslocamento em 200 ms",
-    "Nenhuma animação em loop"
+    "KPIs contam até o valor em 600 ms",
+    "Borda iluminada segue o cursor em cards (só com mouse)",
+    "Feixe de luz girando na borda só no plano em destaque",
+    "Sem animação com prefers-reduced-motion"
   ],
   "responsive": [
     "Abaixo de 1024 px a sidebar vira drawer",
@@ -67,6 +89,7 @@
   ],
   "implementation": [
     "Defina font-variant-numeric: tabular-nums em tabelas e KPIs",
-    "Crie os três níveis de superfície como variáveis e nunca invente um quarto"
+    "Crie os três níveis de superfície como variáveis e nunca invente um quarto",
+    "Gráficos e efeitos do preview usam public/previews/_lib (DVCharts e DVFx, código próprio sem dependências); em produção, troque por uma biblioteca de gráficos acessível mantendo os mesmos estados"
   ]
 }

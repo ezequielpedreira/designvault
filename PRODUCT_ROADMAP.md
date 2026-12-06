@@ -31,7 +31,7 @@ Progresso: 13 de 13 entregas lançadas.
 
 Objetivo: Disponibilizar componentes reutilizáveis.
 
-Progresso: 0 de 7 entregas lançadas.
+Progresso: 0 de 12 entregas lançadas.
 
 | Entrega | Módulo | Status |
 |---|---|---|
@@ -42,6 +42,11 @@ Progresso: 0 de 7 entregas lançadas.
 | Categorias e pesquisa | components | Backlog |
 | Integração com os templates | components | Backlog |
 | Exportação de componentes | components | Backlog |
+| Padrão visual premium (Q1–Q10) nos templates | templates | In Progress |
+| Base de gráficos e efeitos próprios (DVCharts, DVFx) | components | In Progress |
+| Component Registry com preview, código, prompt e variantes | components | Backlog |
+| Categoria Visual Effects | components | Backlog |
+| Escolher componentes e efeitos no Builder | builder | Backlog |
 
 ## V3 — Design Playground
 
@@ -109,6 +114,7 @@ Progresso: 0 de 6 entregas lançadas.
 
 ## Changelog
 
+- **2026-12-06** (V2) — Upgrade visual: prova de conceito: Refined Dark SaaS, Fintech e Bento Grid reescritos no novo padrão de qualidade, com gráficos interativos e efeitos próprios. Auditoria completa em VISUAL_AUDIT.md.
 - **2026-12-06** (V1) — V1 no ar: Deploy na Vercel (plano gratuito) ligado ao repositório: cada envio ao main atualiza o site.
 - **2026-12-06** (V1) — Catálogo e Prompt Builder: 17 templates publicados com preview real, DESIGN.md, PROMPT.md e tokens; Explore com busca, filtros e favoritos locais; página do template com 6 abas; Prompt Builder básico sem IA; exportação de DESIGN.md, JSON, CSS e Tailwind.
 - **2026-12-06** (V1) — Fundação do projeto: Documentação central (PRD, DESIGN, ARCHITECTURE, DATABASE, roadmaps), projeto Next.js, tokens da plataforma, shell de navegação e componentes base.

@@ -64,7 +64,11 @@ Base de 4px. Escala: 4px, 8px, 12px, 16px, 24px, 32px, 48px, 64px.
 - **Card KPI**: Surface, borda, raio card; rótulo, valor grande e variação com seta em success ou danger.
 - **Tabela**: Linhas de 44 px, fio border entre linhas, hover surface-2, números à direita.
 - **Sidebar**: Fundo bg, itens de 32 px, item ativo com surface-2 e ícone accent.
-- **Gráfico**: Linha de 2 px accent com área em accent a 12%, grade horizontal em border, sem grade vertical.
+- **Gráfico de área**: Linha de 2 px accent com área em accent a 12%, meta tracejada sem preenchimento, grade horizontal em border; crosshair, tooltip com todas as séries, legenda que liga e desliga séries e seletor de período 7/30/90 dias. Estados: troca de período com skeleton curto e transição dos pontos.
+- **Heatmap de atividade**: Células dia × hora em accent com opacidade proporcional; cada célula é botão com tooltip e foco.
+- **Paleta de comandos**: Diálogo ⌘K com campo, lista filtrável e atalhos em mono. Estados: setas navegam, Enter executa, Esc fecha e devolve o foco.
+- **Menu de linha**: Dropdown em surface-2 com borda e sombra pop, itens de 32 px. Estados: setas, Esc e foco de volta ao gatilho.
+- **Estado vazio e toast**: Busca sem resultado mostra mensagem e botão de limpar; ações confirmam com toast em aria-live.
 
 ### 10. Bordas e sombras
 Raios: `control` 8px, `card` 12px, `panel` 16px.
@@ -75,7 +79,10 @@ Sombras:
 ### 11. Animações
 Durações: `fast` 120ms, `base` 200ms. Curva: `cubic-bezier(.2,.7,.2,1)`.
 - Painéis abrem com fade + 4 px de deslocamento em 200 ms
-- Nenhuma animação em loop
+- KPIs contam até o valor em 600 ms
+- Borda iluminada segue o cursor em cards (só com mouse)
+- Feixe de luz girando na borda só no plano em destaque
+- Sem animação com prefers-reduced-motion
 - Com `prefers-reduced-motion: reduce`, troque animações por mudanças instantâneas.
 
 ### 12. Responsividade
@@ -97,6 +104,7 @@ Durações: `fast` 120ms, `base` 200ms. Curva: `cubic-bezier(.2,.7,.2,1)`.
 ### 15. Instruções de implementação
 - Defina font-variant-numeric: tabular-nums em tabelas e KPIs
 - Crie os três níveis de superfície como variáveis e nunca invente um quarto
+- Gráficos e efeitos do preview usam public/previews/_lib (DVCharts e DVFx, código próprio sem dependências); em produção, troque por uma biblioteca de gráficos acessível mantendo os mesmos estados
 - Declare os tokens como variáveis CSS (`--color-*`, `--font-*`, `--text-*`, `--space-*`, `--radius-*`, `--shadow-*`) e use só elas.
 
 ## Build from scratch
@@ -165,7 +173,11 @@ Base de 4px. Escala: 4px, 8px, 12px, 16px, 24px, 32px, 48px, 64px.
 - **Card KPI**: Surface, borda, raio card; rótulo, valor grande e variação com seta em success ou danger.
 - **Tabela**: Linhas de 44 px, fio border entre linhas, hover surface-2, números à direita.
 - **Sidebar**: Fundo bg, itens de 32 px, item ativo com surface-2 e ícone accent.
-- **Gráfico**: Linha de 2 px accent com área em accent a 12%, grade horizontal em border, sem grade vertical.
+- **Gráfico de área**: Linha de 2 px accent com área em accent a 12%, meta tracejada sem preenchimento, grade horizontal em border; crosshair, tooltip com todas as séries, legenda que liga e desliga séries e seletor de período 7/30/90 dias. Estados: troca de período com skeleton curto e transição dos pontos.
+- **Heatmap de atividade**: Células dia × hora em accent com opacidade proporcional; cada célula é botão com tooltip e foco.
+- **Paleta de comandos**: Diálogo ⌘K com campo, lista filtrável e atalhos em mono. Estados: setas navegam, Enter executa, Esc fecha e devolve o foco.
+- **Menu de linha**: Dropdown em surface-2 com borda e sombra pop, itens de 32 px. Estados: setas, Esc e foco de volta ao gatilho.
+- **Estado vazio e toast**: Busca sem resultado mostra mensagem e botão de limpar; ações confirmam com toast em aria-live.
 
 ### 10. Bordas e sombras
 Raios: `control` 8px, `card` 12px, `panel` 16px.
@@ -176,7 +188,10 @@ Sombras:
 ### 11. Animações
 Durações: `fast` 120ms, `base` 200ms. Curva: `cubic-bezier(.2,.7,.2,1)`.
 - Painéis abrem com fade + 4 px de deslocamento em 200 ms
-- Nenhuma animação em loop
+- KPIs contam até o valor em 600 ms
+- Borda iluminada segue o cursor em cards (só com mouse)
+- Feixe de luz girando na borda só no plano em destaque
+- Sem animação com prefers-reduced-motion
 - Com `prefers-reduced-motion: reduce`, troque animações por mudanças instantâneas.
 
 ### 12. Responsividade
@@ -198,6 +213,7 @@ Durações: `fast` 120ms, `base` 200ms. Curva: `cubic-bezier(.2,.7,.2,1)`.
 ### 15. Instruções de implementação
 - Defina font-variant-numeric: tabular-nums em tabelas e KPIs
 - Crie os três níveis de superfície como variáveis e nunca invente um quarto
+- Gráficos e efeitos do preview usam public/previews/_lib (DVCharts e DVFx, código próprio sem dependências); em produção, troque por uma biblioteca de gráficos acessível mantendo os mesmos estados
 - Declare os tokens como variáveis CSS (`--color-*`, `--font-*`, `--text-*`, `--space-*`, `--radius-*`, `--shadow-*`) e use só elas.
 
 ## Restyle existing project
@@ -268,7 +284,11 @@ Base de 4px. Escala: 4px, 8px, 12px, 16px, 24px, 32px, 48px, 64px.
 - **Card KPI**: Surface, borda, raio card; rótulo, valor grande e variação com seta em success ou danger.
 - **Tabela**: Linhas de 44 px, fio border entre linhas, hover surface-2, números à direita.
 - **Sidebar**: Fundo bg, itens de 32 px, item ativo com surface-2 e ícone accent.
-- **Gráfico**: Linha de 2 px accent com área em accent a 12%, grade horizontal em border, sem grade vertical.
+- **Gráfico de área**: Linha de 2 px accent com área em accent a 12%, meta tracejada sem preenchimento, grade horizontal em border; crosshair, tooltip com todas as séries, legenda que liga e desliga séries e seletor de período 7/30/90 dias. Estados: troca de período com skeleton curto e transição dos pontos.
+- **Heatmap de atividade**: Células dia × hora em accent com opacidade proporcional; cada célula é botão com tooltip e foco.
+- **Paleta de comandos**: Diálogo ⌘K com campo, lista filtrável e atalhos em mono. Estados: setas navegam, Enter executa, Esc fecha e devolve o foco.
+- **Menu de linha**: Dropdown em surface-2 com borda e sombra pop, itens de 32 px. Estados: setas, Esc e foco de volta ao gatilho.
+- **Estado vazio e toast**: Busca sem resultado mostra mensagem e botão de limpar; ações confirmam com toast em aria-live.
 
 ### 10. Bordas e sombras
 Raios: `control` 8px, `card` 12px, `panel` 16px.
@@ -279,7 +299,10 @@ Sombras:
 ### 11. Animações
 Durações: `fast` 120ms, `base` 200ms. Curva: `cubic-bezier(.2,.7,.2,1)`.
 - Painéis abrem com fade + 4 px de deslocamento em 200 ms
-- Nenhuma animação em loop
+- KPIs contam até o valor em 600 ms
+- Borda iluminada segue o cursor em cards (só com mouse)
+- Feixe de luz girando na borda só no plano em destaque
+- Sem animação com prefers-reduced-motion
 - Com `prefers-reduced-motion: reduce`, troque animações por mudanças instantâneas.
 
 ### 12. Responsividade
@@ -301,4 +324,5 @@ Durações: `fast` 120ms, `base` 200ms. Curva: `cubic-bezier(.2,.7,.2,1)`.
 ### 15. Instruções de implementação
 - Defina font-variant-numeric: tabular-nums em tabelas e KPIs
 - Crie os três níveis de superfície como variáveis e nunca invente um quarto
+- Gráficos e efeitos do preview usam public/previews/_lib (DVCharts e DVFx, código próprio sem dependências); em produção, troque por uma biblioteca de gráficos acessível mantendo os mesmos estados
 - Declare os tokens como variáveis CSS (`--color-*`, `--font-*`, `--text-*`, `--space-*`, `--radius-*`, `--shadow-*`) e use só elas.

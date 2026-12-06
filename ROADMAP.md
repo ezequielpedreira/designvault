@@ -7,7 +7,7 @@ Ao fim de cada fase: `npm run lint && npm run typecheck && npm test && npm run b
 |---|---|---|
 | 1 — Fundação | base da V1 | Concluída em 2026-12-06 |
 | 2 — Catálogo + Builder básico | fecha a V1 | Concluída em 2026-12-06; V1 no ar |
-| 3 — Componentes | V2 | Próxima |
+| 3 — Componentes | V2 | Em andamento (upgrade visual: prova de conceito pronta) |
 | 4 — Personalização | V3 | Backlog |
 | 5 — Persistência | V4 | Backlog |
 | 6 — Qualidade e deploy | contínua, fechamento por versão | Backlog |
@@ -45,7 +45,16 @@ Ao fim de cada fase: `npm run lint && npm run typecheck && npm test && npm run b
 - O preview do Floating Diorama usa uma marca fictícia (Ponto Obra) no lugar da marca real do cliente.
 
 ## Fase 3 — Componentes (V2)
-- [ ] Ler licenças de React Bits, Magic UI, Aceternity, 21st.dev antes de qualquer uso
+- [x] Auditoria visual dos 17 templates e padrão de qualidade Q1–Q10 (VISUAL_AUDIT.md)
+- [x] Licenças de Magic UI, Motion Primitives, Uiverse, React Bits e Aceternity lidas; nenhum código copiado
+- [x] Base própria de gráficos e efeitos em `public/previews/_lib` (DVCharts, DVFx), sem dependências
+- [x] Prova de conceito: Refined Dark SaaS, Fintech e Bento Grid no novo padrão, testados em 3 tamanhos e com movimento reduzido
+- [ ] Onda 2: Gamification, Developer Dashboard, Glassmorphism
+- [ ] Onda 3: Healthcare, Swiss, Claymorphism; depois os demais
+- [ ] Ler a licença do 21st.dev antes de qualquer uso
+- [ ] Component Registry (preview, código, prompt, variantes, dependências, tokens, licença, instalação, animação, responsivo)
+- [ ] Categoria Visual Effects com subcategorias
+- [ ] Escolher componentes e efeitos no Builder
 - [ ] Biblioteca com 16 categorias, preview, documentação, código e prompt
 
 ## Fase 4 — Personalização (V3)
