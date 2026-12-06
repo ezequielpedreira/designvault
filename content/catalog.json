@@ -1,0 +1,345 @@
+{
+  "categories": [
+    {
+      "slug": "minimal-editorial",
+      "name": "Minimalistas e editoriais"
+    },
+    {
+      "slug": "saas-produtividade",
+      "name": "SaaS e produtividade"
+    },
+    {
+      "slug": "moderno-criativo",
+      "name": "Modernos e criativos"
+    },
+    {
+      "slug": "segmentos",
+      "name": "Segmentos de negócio"
+    },
+    {
+      "slug": "aplicacoes",
+      "name": "Aplicações e experiências"
+    },
+    {
+      "slug": "3d-camadas",
+      "name": "3D e camadas"
+    }
+  ],
+  "styles": [
+    {
+      "n": 1,
+      "slug": "swiss-international",
+      "name": "Swiss International",
+      "category": "minimal-editorial",
+      "plan": "v1"
+    },
+    {
+      "n": 2,
+      "slug": "minimal-monochrome",
+      "name": "Minimal Monochrome",
+      "category": "minimal-editorial",
+      "plan": "backlog"
+    },
+    {
+      "n": 3,
+      "slug": "japanese-zen",
+      "name": "Japanese Zen",
+      "category": "minimal-editorial",
+      "plan": "backlog"
+    },
+    {
+      "n": 4,
+      "slug": "editorial-magazine",
+      "name": "Editorial Magazine",
+      "category": "minimal-editorial",
+      "plan": "v1"
+    },
+    {
+      "n": 5,
+      "slug": "scandinavian",
+      "name": "Scandinavian",
+      "category": "minimal-editorial",
+      "plan": "backlog"
+    },
+    {
+      "n": 6,
+      "slug": "neo-minimalism",
+      "name": "Neo Minimalism",
+      "category": "minimal-editorial",
+      "plan": "backlog"
+    },
+    {
+      "n": 7,
+      "slug": "paper-and-print",
+      "name": "Paper & Print",
+      "category": "minimal-editorial",
+      "plan": "backlog"
+    },
+    {
+      "n": 8,
+      "slug": "brutalism",
+      "name": "Brutalism",
+      "category": "minimal-editorial",
+      "plan": "v1"
+    },
+    {
+      "n": 9,
+      "slug": "refined-dark-saas",
+      "name": "Refined Dark SaaS",
+      "category": "saas-produtividade",
+      "plan": "v1"
+    },
+    {
+      "n": 10,
+      "slug": "linear-inspired",
+      "name": "Linear Inspired",
+      "category": "saas-produtividade",
+      "plan": "backlog"
+    },
+    {
+      "n": 11,
+      "slug": "bento-grid",
+      "name": "Bento Grid",
+      "category": "saas-produtividade",
+      "plan": "v1"
+    },
+    {
+      "n": 12,
+      "slug": "modern-enterprise",
+      "name": "Modern Enterprise",
+      "category": "saas-produtividade",
+      "plan": "backlog"
+    },
+    {
+      "n": 13,
+      "slug": "clean-productivity",
+      "name": "Clean Productivity",
+      "category": "saas-produtividade",
+      "plan": "backlog"
+    },
+    {
+      "n": 14,
+      "slug": "developer-dashboard",
+      "name": "Developer Dashboard",
+      "category": "saas-produtividade",
+      "plan": "v1"
+    },
+    {
+      "n": 15,
+      "slug": "ai-workspace",
+      "name": "AI Workspace",
+      "category": "saas-produtividade",
+      "plan": "backlog"
+    },
+    {
+      "n": 16,
+      "slug": "project-management",
+      "name": "Project Management",
+      "category": "saas-produtividade",
+      "plan": "backlog"
+    },
+    {
+      "n": 17,
+      "slug": "glassmorphism",
+      "name": "Glassmorphism",
+      "category": "moderno-criativo",
+      "plan": "v1"
+    },
+    {
+      "n": 18,
+      "slug": "neumorphism",
+      "name": "Neumorphism",
+      "category": "moderno-criativo",
+      "plan": "backlog"
+    },
+    {
+      "n": 19,
+      "slug": "claymorphism",
+      "name": "Claymorphism",
+      "category": "moderno-criativo",
+      "plan": "v1"
+    },
+    {
+      "n": 20,
+      "slug": "aurora-gradients",
+      "name": "Aurora Gradients",
+      "category": "moderno-criativo",
+      "plan": "backlog"
+    },
+    {
+      "n": 21,
+      "slug": "memphis-design",
+      "name": "Memphis Design",
+      "category": "moderno-criativo",
+      "plan": "backlog"
+    },
+    {
+      "n": 22,
+      "slug": "cyberpunk-neon",
+      "name": "Cyberpunk Neon",
+      "category": "moderno-criativo",
+      "plan": "backlog"
+    },
+    {
+      "n": 23,
+      "slug": "retro-futurism",
+      "name": "Retro Futurism",
+      "category": "moderno-criativo",
+      "plan": "v1"
+    },
+    {
+      "n": 24,
+      "slug": "y2k-digital",
+      "name": "Y2K Digital",
+      "category": "moderno-criativo",
+      "plan": "backlog"
+    },
+    {
+      "n": 25,
+      "slug": "fintech",
+      "name": "Fintech",
+      "category": "segmentos",
+      "plan": "v1"
+    },
+    {
+      "n": 26,
+      "slug": "e-commerce",
+      "name": "E-commerce",
+      "category": "segmentos",
+      "plan": "backlog"
+    },
+    {
+      "n": 27,
+      "slug": "marketplace",
+      "name": "Marketplace",
+      "category": "segmentos",
+      "plan": "backlog"
+    },
+    {
+      "n": 28,
+      "slug": "healthcare",
+      "name": "Healthcare",
+      "category": "segmentos",
+      "plan": "v1"
+    },
+    {
+      "n": 29,
+      "slug": "real-estate",
+      "name": "Real Estate",
+      "category": "segmentos",
+      "plan": "backlog"
+    },
+    {
+      "n": 30,
+      "slug": "education",
+      "name": "Education",
+      "category": "segmentos",
+      "plan": "backlog"
+    },
+    {
+      "n": 31,
+      "slug": "fitness",
+      "name": "Fitness",
+      "category": "segmentos",
+      "plan": "backlog"
+    },
+    {
+      "n": 32,
+      "slug": "creative-agency",
+      "name": "Creative Agency",
+      "category": "segmentos",
+      "plan": "backlog"
+    },
+    {
+      "n": 33,
+      "slug": "gamification",
+      "name": "Gamification",
+      "category": "aplicacoes",
+      "plan": "v1"
+    },
+    {
+      "n": 34,
+      "slug": "mobile-first",
+      "name": "Mobile First",
+      "category": "aplicacoes",
+      "plan": "backlog"
+    },
+    {
+      "n": 35,
+      "slug": "personal-finance",
+      "name": "Personal Finance",
+      "category": "aplicacoes",
+      "plan": "backlog"
+    },
+    {
+      "n": 36,
+      "slug": "habit-tracker",
+      "name": "Habit Tracker",
+      "category": "aplicacoes",
+      "plan": "backlog"
+    },
+    {
+      "n": 37,
+      "slug": "learning-platform",
+      "name": "Learning Platform",
+      "category": "aplicacoes",
+      "plan": "backlog"
+    },
+    {
+      "n": 38,
+      "slug": "analytics-dashboard",
+      "name": "Analytics Dashboard",
+      "category": "aplicacoes",
+      "plan": "backlog"
+    },
+    {
+      "n": 39,
+      "slug": "personal-portfolio",
+      "name": "Personal Portfolio",
+      "category": "aplicacoes",
+      "plan": "backlog"
+    },
+    {
+      "n": 40,
+      "slug": "luxury-editorial",
+      "name": "Luxury Editorial",
+      "category": "aplicacoes",
+      "plan": "backlog"
+    },
+    {
+      "n": 41,
+      "slug": "floating-diorama",
+      "name": "Floating Diorama",
+      "category": "3d-camadas",
+      "plan": "v1"
+    },
+    {
+      "n": 42,
+      "slug": "cinematic-flight",
+      "name": "Cinematic Flight",
+      "category": "3d-camadas",
+      "plan": "v1"
+    },
+    {
+      "n": 43,
+      "slug": "interactive-particle-object",
+      "name": "Interactive Particle Object",
+      "category": "3d-camadas",
+      "plan": "v1"
+    },
+    {
+      "n": 44,
+      "slug": "depth-gallery-tunnel",
+      "name": "Depth Gallery Tunnel",
+      "category": "3d-camadas",
+      "plan": "v1"
+    },
+    {
+      "n": 45,
+      "slug": "isometric-explainer",
+      "name": "Isometric Explainer",
+      "category": "3d-camadas",
+      "plan": "v1"
+    }
+  ]
+}

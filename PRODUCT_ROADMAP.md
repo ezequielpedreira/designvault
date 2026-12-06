@@ -1,0 +1,114 @@
+# PRODUCT_ROADMAP.md
+
+Roadmap estratégico do produto. **Arquivo gerado** a partir de `content/roadmap/roadmap.json` por `npm run roadmap`; edite o JSON, não este arquivo.
+O acompanhamento técnico (fases de implementação) fica no ROADMAP.md.
+
+Progresso = entregas com status Released ÷ total de entregas da versão.
+
+## V1 — Design Library
+
+Objetivo: Disponibilizar uma biblioteca funcional de estilos visuais.
+
+Progresso: 0 de 13 entregas lançadas.
+
+| Entrega | Módulo | Status |
+|---|---|---|
+| Catálogo de templates | explore | Planned |
+| Pesquisa instantânea | explore | Planned |
+| Categorias e filtros | explore | Planned |
+| 12 estilos iniciais completos | templates | Planned |
+| 5 estilos da categoria 3D e camadas | templates | Planned |
+| Live previews isolados | templates | Planned |
+| Páginas de detalhe com 6 abas | templates | Planned |
+| Copy Prompt | templates | Planned |
+| Exportação de DESIGN.md | templates | Planned |
+| Design tokens (JSON, CSS, Tailwind) | templates | Planned |
+| Documentação de estilos | templates | Planned |
+| Design Prompt Builder básico | builder | Planned |
+| Página Roadmap (leitura) | roadmap | Testing |
+
+## V2 — Component Library
+
+Objetivo: Disponibilizar componentes reutilizáveis.
+
+Progresso: 0 de 7 entregas lançadas.
+
+| Entrega | Módulo | Status |
+|---|---|---|
+| Biblioteca de componentes | components | Backlog |
+| Previews funcionais | components | Backlog |
+| Código-fonte | components | Backlog |
+| Prompts individuais | components | Backlog |
+| Categorias e pesquisa | components | Backlog |
+| Integração com os templates | components | Backlog |
+| Exportação de componentes | components | Backlog |
+
+## V3 — Design Playground
+
+Objetivo: Personalização visual sem programação.
+
+Progresso: 0 de 8 entregas lançadas.
+
+| Entrega | Módulo | Status |
+|---|---|---|
+| Editor de cores | playground | Backlog |
+| Editor de tipografia | playground | Backlog |
+| Editor de espaçamentos | playground | Backlog |
+| Editor de bordas e sombras | playground | Backlog |
+| Preview em tempo real | playground | Backlog |
+| Dark mode e light mode | playground | Backlog |
+| Exportação de tokens e CSS | playground | Backlog |
+| DESIGN.md personalizado | playground | Backlog |
+
+## V4 — Personal Workspace
+
+Objetivo: Centralizar recursos e projetos pessoais.
+
+Progresso: 0 de 7 entregas lançadas.
+
+| Entrega | Módulo | Status |
+|---|---|---|
+| Autenticação | workspace | Backlog |
+| Favoritos na conta | workspace | Backlog |
+| Coleções | workspace | Backlog |
+| My Projects | workspace | Backlog |
+| Histórico e versionamento | workspace | Backlog |
+| Persistência de configurações | workspace | Backlog |
+| Admin Studio | admin | Backlog |
+
+## V5 — AI Design Studio
+
+Objetivo: Transformar referências em instruções completas de desenvolvimento.
+
+Progresso: 0 de 7 entregas lançadas.
+
+| Entrega | Módulo | Status |
+|---|---|---|
+| Configuração completa de projetos | builder | Backlog |
+| Combinação de referências | builder | Backlog |
+| Quick, Detailed e Engineering Prompt | builder | Backlog |
+| Geração de documentação (CLAUDE.md, AGENTS.md, PRD.md, ROADMAP.md) | builder | Backlog |
+| Exportação em ZIP | builder | Backlog |
+| Histórico de prompts | builder | Backlog |
+| Integração opcional com IA | builder | Backlog |
+
+## V6 — Community Marketplace
+
+Objetivo: Ecossistema colaborativo de design e desenvolvimento.
+
+Progresso: 0 de 6 entregas lançadas.
+
+| Entrega | Módulo | Status |
+|---|---|---|
+| Perfis públicos | community | Backlog |
+| Publicação de templates e componentes | community | Backlog |
+| Avaliações e curtidas | community | Backlog |
+| Coleções públicas | community | Backlog |
+| Moderação | community | Backlog |
+| Versionamento comunitário | community | Backlog |
+
+## Changelog
+
+- **2026-12-06** (V1) — Fundação do projeto: Documentação central (PRD, DESIGN, ARCHITECTURE, DATABASE, roadmaps), projeto Next.js, tokens da plataforma, shell de navegação e componentes base.
+
+Pagamentos e monetização não entram antes da V6, e só com aprovação.

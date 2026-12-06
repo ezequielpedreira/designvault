@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DesignVault
 
-## Getting Started
+Biblioteca pessoal de estilos visuais, design systems, componentes e prompts para construir aplicações com IA (Claude Code, Cursor, Lovable, Bolt, Codex, v0).
 
-First, run the development server:
+**Estado atual:** Fase 1 (Fundação) concluída. Veja [ROADMAP.md](ROADMAP.md) e [PRODUCT_ROADMAP.md](PRODUCT_ROADMAP.md).
 
+## Rodar
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev          # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Scripts
+| Comando | O que faz |
+|---|---|
+| `npm run dev` | Servidor de desenvolvimento |
+| `npm run build` / `npm start` | Build e servidor de produção |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | TypeScript sem emitir |
+| `npm test` | Vitest |
+| `npm run roadmap` | Regera PRODUCT_ROADMAP.md a partir de `content/roadmap/roadmap.json` |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Documentos
+| Arquivo | Conteúdo |
+|---|---|
+| [PRD.md](PRD.md) | Requisitos, escopo da V1, conflitos e decisões |
+| [DESIGN.md](DESIGN.md) | Identidade visual da plataforma |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | Stack, pastas, rotas, decisões |
+| [DATABASE.md](DATABASE.md) | Modelo de dados e segurança (Supabase, V4) |
+| [ROADMAP.md](ROADMAP.md) | Fases técnicas |
+| [PRODUCT_ROADMAP.md](PRODUCT_ROADMAP.md) | Versões do produto (gerado) |
+| [CHANGELOG.md](CHANGELOG.md) | Histórico de entregas |
+| [CLAUDE.md](CLAUDE.md) / [AGENTS.md](AGENTS.md) | Instruções para agentes |
+| [docs/REFERENCES.md](docs/REFERENCES.md) | Análise das plataformas de referência |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Adicionar um template
+Crie `content/templates/<slug>/` com `metadata.json`, `tokens.json`, `DESIGN.md` e `PROMPT.md`, e o preview em `public/previews/<slug>/`. O build valida tudo; template incompleto não aparece no Explore.

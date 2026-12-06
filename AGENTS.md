@@ -15,3 +15,15 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+# DesignVault — instruções para agentes
+
+Valem para qualquer agente (Codex, Cursor, Claude Code e outros). O conteúdo é o mesmo do CLAUDE.md.
+
+1. **DESIGN.md** é a identidade visual da plataforma: use apenas os tokens dele.
+2. **PRD.md** define o escopo; **ROADMAP.md** diz a fase atual. Não adiante fases.
+3. **ARCHITECTURE.md** e **DATABASE.md** descrevem pastas, rotas, stack e o modelo de dados.
+4. Templates ficam em `content/templates/<slug>/`, validados pelo schema em `src/lib/content/schema.ts`; `tokens.json` é a fonte única de cada estilo.
+5. Previews só em iframe com `sandbox="allow-scripts"`, carregados sob demanda.
+6. Nada simulado sem aviso, nada pago sem aprovação, nenhuma chave secreta no cliente, nenhum conteúdo proprietário de terceiros.
+7. Antes de entregar: `npm run lint && npm run typecheck && npm test && npm run build`; atualize ROADMAP.md e CHANGELOG.md.

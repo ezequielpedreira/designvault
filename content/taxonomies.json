@@ -1,0 +1,33 @@
+{
+  "visualStyles": [
+    "minimal",
+    "editorial",
+    "dark",
+    "light",
+    "colorful",
+    "3d",
+    "retro",
+    "playful",
+    "corporate",
+    "luxury"
+  ],
+  "appTypes": [
+    "saas",
+    "dashboard",
+    "landing",
+    "ecommerce",
+    "marketplace",
+    "education",
+    "finance",
+    "portfolio",
+    "mobile",
+    "gamification",
+    "admin",
+    "local-business"
+  ],
+  "themes": [
+    "light",
+    "dark",
+    "both"
+  ]
+}

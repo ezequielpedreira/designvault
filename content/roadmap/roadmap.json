@@ -1,0 +1,342 @@
+{
+  "versions": [
+    {
+      "id": "v1",
+      "title": "Design Library",
+      "goal": "Disponibilizar uma biblioteca funcional de estilos visuais",
+      "features": [
+        {
+          "id": "v1-01",
+          "module": "explore",
+          "title": "Catálogo de templates",
+          "status": "planned"
+        },
+        {
+          "id": "v1-02",
+          "module": "explore",
+          "title": "Pesquisa instantânea",
+          "status": "planned"
+        },
+        {
+          "id": "v1-03",
+          "module": "explore",
+          "title": "Categorias e filtros",
+          "status": "planned"
+        },
+        {
+          "id": "v1-04",
+          "module": "templates",
+          "title": "12 estilos iniciais completos",
+          "status": "planned"
+        },
+        {
+          "id": "v1-05",
+          "module": "templates",
+          "title": "5 estilos da categoria 3D e camadas",
+          "status": "planned"
+        },
+        {
+          "id": "v1-06",
+          "module": "templates",
+          "title": "Live previews isolados",
+          "status": "planned"
+        },
+        {
+          "id": "v1-07",
+          "module": "templates",
+          "title": "Páginas de detalhe com 6 abas",
+          "status": "planned"
+        },
+        {
+          "id": "v1-08",
+          "module": "templates",
+          "title": "Copy Prompt",
+          "status": "planned"
+        },
+        {
+          "id": "v1-09",
+          "module": "templates",
+          "title": "Exportação de DESIGN.md",
+          "status": "planned"
+        },
+        {
+          "id": "v1-10",
+          "module": "templates",
+          "title": "Design tokens (JSON, CSS, Tailwind)",
+          "status": "planned"
+        },
+        {
+          "id": "v1-11",
+          "module": "templates",
+          "title": "Documentação de estilos",
+          "status": "planned"
+        },
+        {
+          "id": "v1-12",
+          "module": "builder",
+          "title": "Design Prompt Builder básico",
+          "status": "planned"
+        },
+        {
+          "id": "v1-13",
+          "module": "roadmap",
+          "title": "Página Roadmap (leitura)",
+          "status": "testing"
+        }
+      ]
+    },
+    {
+      "id": "v2",
+      "title": "Component Library",
+      "goal": "Disponibilizar componentes reutilizáveis",
+      "features": [
+        {
+          "id": "v2-01",
+          "module": "components",
+          "title": "Biblioteca de componentes",
+          "status": "backlog"
+        },
+        {
+          "id": "v2-02",
+          "module": "components",
+          "title": "Previews funcionais",
+          "status": "backlog"
+        },
+        {
+          "id": "v2-03",
+          "module": "components",
+          "title": "Código-fonte",
+          "status": "backlog"
+        },
+        {
+          "id": "v2-04",
+          "module": "components",
+          "title": "Prompts individuais",
+          "status": "backlog"
+        },
+        {
+          "id": "v2-05",
+          "module": "components",
+          "title": "Categorias e pesquisa",
+          "status": "backlog"
+        },
+        {
+          "id": "v2-06",
+          "module": "components",
+          "title": "Integração com os templates",
+          "status": "backlog"
+        },
+        {
+          "id": "v2-07",
+          "module": "components",
+          "title": "Exportação de componentes",
+          "status": "backlog"
+        }
+      ]
+    },
+    {
+      "id": "v3",
+      "title": "Design Playground",
+      "goal": "Personalização visual sem programação",
+      "features": [
+        {
+          "id": "v3-01",
+          "module": "playground",
+          "title": "Editor de cores",
+          "status": "backlog"
+        },
+        {
+          "id": "v3-02",
+          "module": "playground",
+          "title": "Editor de tipografia",
+          "status": "backlog"
+        },
+        {
+          "id": "v3-03",
+          "module": "playground",
+          "title": "Editor de espaçamentos",
+          "status": "backlog"
+        },
+        {
+          "id": "v3-04",
+          "module": "playground",
+          "title": "Editor de bordas e sombras",
+          "status": "backlog"
+        },
+        {
+          "id": "v3-05",
+          "module": "playground",
+          "title": "Preview em tempo real",
+          "status": "backlog"
+        },
+        {
+          "id": "v3-06",
+          "module": "playground",
+          "title": "Dark mode e light mode",
+          "status": "backlog"
+        },
+        {
+          "id": "v3-07",
+          "module": "playground",
+          "title": "Exportação de tokens e CSS",
+          "status": "backlog"
+        },
+        {
+          "id": "v3-08",
+          "module": "playground",
+          "title": "DESIGN.md personalizado",
+          "status": "backlog"
+        }
+      ]
+    },
+    {
+      "id": "v4",
+      "title": "Personal Workspace",
+      "goal": "Centralizar recursos e projetos pessoais",
+      "features": [
+        {
+          "id": "v4-01",
+          "module": "workspace",
+          "title": "Autenticação",
+          "status": "backlog"
+        },
+        {
+          "id": "v4-02",
+          "module": "workspace",
+          "title": "Favoritos na conta",
+          "status": "backlog"
+        },
+        {
+          "id": "v4-03",
+          "module": "workspace",
+          "title": "Coleções",
+          "status": "backlog"
+        },
+        {
+          "id": "v4-04",
+          "module": "workspace",
+          "title": "My Projects",
+          "status": "backlog"
+        },
+        {
+          "id": "v4-05",
+          "module": "workspace",
+          "title": "Histórico e versionamento",
+          "status": "backlog"
+        },
+        {
+          "id": "v4-06",
+          "module": "workspace",
+          "title": "Persistência de configurações",
+          "status": "backlog"
+        },
+        {
+          "id": "v4-07",
+          "module": "admin",
+          "title": "Admin Studio",
+          "status": "backlog"
+        }
+      ]
+    },
+    {
+      "id": "v5",
+      "title": "AI Design Studio",
+      "goal": "Transformar referências em instruções completas de desenvolvimento",
+      "features": [
+        {
+          "id": "v5-01",
+          "module": "builder",
+          "title": "Configuração completa de projetos",
+          "status": "backlog"
+        },
+        {
+          "id": "v5-02",
+          "module": "builder",
+          "title": "Combinação de referências",
+          "status": "backlog"
+        },
+        {
+          "id": "v5-03",
+          "module": "builder",
+          "title": "Quick, Detailed e Engineering Prompt",
+          "status": "backlog"
+        },
+        {
+          "id": "v5-04",
+          "module": "builder",
+          "title": "Geração de documentação (CLAUDE.md, AGENTS.md, PRD.md, ROADMAP.md)",
+          "status": "backlog"
+        },
+        {
+          "id": "v5-05",
+          "module": "builder",
+          "title": "Exportação em ZIP",
+          "status": "backlog"
+        },
+        {
+          "id": "v5-06",
+          "module": "builder",
+          "title": "Histórico de prompts",
+          "status": "backlog"
+        },
+        {
+          "id": "v5-07",
+          "module": "builder",
+          "title": "Integração opcional com IA",
+          "status": "backlog"
+        }
+      ]
+    },
+    {
+      "id": "v6",
+      "title": "Community Marketplace",
+      "goal": "Ecossistema colaborativo de design e desenvolvimento",
+      "features": [
+        {
+          "id": "v6-01",
+          "module": "community",
+          "title": "Perfis públicos",
+          "status": "backlog"
+        },
+        {
+          "id": "v6-02",
+          "module": "community",
+          "title": "Publicação de templates e componentes",
+          "status": "backlog"
+        },
+        {
+          "id": "v6-03",
+          "module": "community",
+          "title": "Avaliações e curtidas",
+          "status": "backlog"
+        },
+        {
+          "id": "v6-04",
+          "module": "community",
+          "title": "Coleções públicas",
+          "status": "backlog"
+        },
+        {
+          "id": "v6-05",
+          "module": "community",
+          "title": "Moderação",
+          "status": "backlog"
+        },
+        {
+          "id": "v6-06",
+          "module": "community",
+          "title": "Versionamento comunitário",
+          "status": "backlog"
+        }
+      ]
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-06",
+      "version": "v1",
+      "title": "Fundação do projeto",
+      "body": "Documentação central (PRD, DESIGN, ARCHITECTURE, DATABASE, roadmaps), projeto Next.js, tokens da plataforma, shell de navegação e componentes base."
+    }
+  ]
+}
