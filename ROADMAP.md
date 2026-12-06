@@ -6,8 +6,8 @@ Ao fim de cada fase: `npm run lint && npm run typecheck && npm test && npm run b
 | Fase | Entrega de produto | Status |
 |---|---|---|
 | 1 — Fundação | base da V1 | Concluída em 2026-12-06 |
-| 2 — Catálogo + Builder básico | fecha a V1 | Concluída em 2026-12-06 (falta só o deploy) |
-| 3 — Componentes | V2 | Backlog |
+| 2 — Catálogo + Builder básico | fecha a V1 | Concluída em 2026-12-06; V1 no ar |
+| 3 — Componentes | V2 | Próxima |
 | 4 — Personalização | V3 | Backlog |
 | 5 — Persistência | V4 | Backlog |
 | 6 — Qualidade e deploy | contínua, fechamento por versão | Backlog |
@@ -36,7 +36,7 @@ Ao fim de cada fase: `npm run lint && npm run typecheck && npm test && npm run b
 - [x] Página do template com 6 abas e viewport desktop/tablet/mobile, tema, tela cheia
 - [x] Motor de prompt determinístico + Builder básico (template, objetivo, tipo, modo, stack, ferramenta; Quick e Detailed)
 - [x] Testes do motor de prompt e dos exportadores
-- [ ] Deploy na Vercel (gratuito) — aguardando aprovação do dono
+- [x] Deploy na Vercel (gratuito): https://designvault-gray.vercel.app
 
 ### Notas da Fase 2
 - Cada template tem `guide.json` (regras de composição) além de `tokens.json`; DESIGN.md, PROMPT.md e theme.css são **gerados** por `npm run content` e um teste falha se estiverem desatualizados.

@@ -2,7 +2,7 @@
 
 Biblioteca pessoal de estilos visuais, design systems, componentes e prompts para construir aplicações com IA (Claude Code, Cursor, Lovable, Bolt, Codex, v0).
 
-**Estado atual:** Fase 1 (Fundação) concluída. Veja [ROADMAP.md](ROADMAP.md) e [PRODUCT_ROADMAP.md](PRODUCT_ROADMAP.md).
+**Estado atual:** V1 no ar em https://designvault-gray.vercel.app (Fases 1 e 2 concluídas). Veja [ROADMAP.md](ROADMAP.md) e [PRODUCT_ROADMAP.md](PRODUCT_ROADMAP.md).
 
 ## Rodar
 ```bash

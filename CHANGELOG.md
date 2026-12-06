@@ -2,6 +2,9 @@
 
 Formato: data, fase e o que entrou. A versão de produto (V1–V6) está no PRODUCT_ROADMAP.md.
 
+## 2026-12-06 — V1 no ar
+- Projeto `designvault` na Vercel (time Projetos, plano gratuito), ligado ao `main`. Endereço: https://designvault-gray.vercel.app
+
 ## 2026-12-06 — Fase 2: Catálogo e Prompt Builder
 ### Conteúdo
 - 17 templates publicados: Swiss International, Editorial Magazine, Brutalism, Refined Dark SaaS, Bento Grid, Developer Dashboard, Glassmorphism, Claymorphism, Retro Futurism, Fintech, Healthcare, Gamification, Floating Diorama, Cinematic Flight, Interactive Particle Object, Depth Gallery Tunnel e Isometric Explainer.

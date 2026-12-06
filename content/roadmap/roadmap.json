@@ -9,79 +9,79 @@
           "id": "v1-01",
           "module": "explore",
           "title": "Catálogo de templates",
-          "status": "testing"
+          "status": "released"
         },
         {
           "id": "v1-02",
           "module": "explore",
           "title": "Pesquisa instantânea",
-          "status": "testing"
+          "status": "released"
         },
         {
           "id": "v1-03",
           "module": "explore",
           "title": "Categorias e filtros",
-          "status": "testing"
+          "status": "released"
         },
         {
           "id": "v1-04",
           "module": "templates",
           "title": "12 estilos iniciais completos",
-          "status": "testing"
+          "status": "released"
         },
         {
           "id": "v1-05",
           "module": "templates",
           "title": "5 estilos da categoria 3D e camadas",
-          "status": "testing"
+          "status": "released"
         },
         {
           "id": "v1-06",
           "module": "templates",
           "title": "Live previews isolados",
-          "status": "testing"
+          "status": "released"
         },
         {
           "id": "v1-07",
           "module": "templates",
           "title": "Páginas de detalhe com 6 abas",
-          "status": "testing"
+          "status": "released"
         },
         {
           "id": "v1-08",
           "module": "templates",
           "title": "Copy Prompt",
-          "status": "testing"
+          "status": "released"
         },
         {
           "id": "v1-09",
           "module": "templates",
           "title": "Exportação de DESIGN.md",
-          "status": "testing"
+          "status": "released"
         },
         {
           "id": "v1-10",
           "module": "templates",
           "title": "Design tokens (JSON, CSS, Tailwind)",
-          "status": "testing"
+          "status": "released"
         },
         {
           "id": "v1-11",
           "module": "templates",
           "title": "Documentação de estilos",
-          "status": "testing"
+          "status": "released"
         },
         {
           "id": "v1-12",
           "module": "builder",
           "title": "Design Prompt Builder básico",
-          "status": "testing"
+          "status": "released"
         },
         {
           "id": "v1-13",
           "module": "roadmap",
           "title": "Página Roadmap (leitura)",
-          "status": "testing"
+          "status": "released"
         }
       ]
     },
@@ -332,6 +332,12 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-06",
+      "version": "v1",
+      "title": "V1 no ar",
+      "body": "Deploy na Vercel (plano gratuito) ligado ao repositório: cada envio ao main atualiza o site."
+    },
     {
       "date": "2026-12-06",
       "version": "v1",
