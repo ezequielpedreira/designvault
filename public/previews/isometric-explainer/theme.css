@@ -1,0 +1,51 @@
+/* Isometric Explainer — gerado de tokens.json pelo DesignVault */
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap");
+
+:root {
+  color-scheme: light;
+  --color-petrol: #0B4D4A;
+  --color-petrol-deep: #06302E;
+  --color-signal: #D7F25A;
+  --color-coral: #FF7A59;
+  --color-cream: #F4F1EA;
+  --color-ink: #0F2321;
+  --color-ink-2: #4B5F5C;
+  --font-display: Outfit, system-ui, sans-serif;
+  --font-body: Outfit, system-ui, sans-serif;
+  --text-display: 68px;
+  --leading-display: 1.05;
+  --weight-display: 600;
+  --tracking-display: -0.03em;
+  --text-h2: 52px;
+  --leading-h2: 1.05;
+  --weight-h2: 600;
+  --tracking-h2: -0.03em;
+  --text-body: 17px;
+  --leading-body: 1.55;
+  --weight-body: 400;
+  --text-small: 15px;
+  --leading-small: 1.45;
+  --weight-small: 500;
+  --space-1: 8px;
+  --space-2: 12px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 56px;
+  --space-7: 80px;
+  --space-8: 104px;
+  --radius-card: 24px;
+  --radius-control: 14px;
+  --radius-pill: 999px;
+  --shadow-glow: 0 0 10px #D7F25A66;
+  --duration-pulse: 1.6s;
+  --duration-step: 4.2s;
+  --ease: ease-in-out;
+  --grid-columns: 12;
+  --grid-gutter: 24px;
+  --container: 1240px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

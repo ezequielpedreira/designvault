@@ -1,0 +1,55 @@
+{
+  "id": "tpl_interactive_particle_object",
+  "slug": "interactive-particle-object",
+  "status": "published",
+  "version": "1.0.0",
+  "createdAt": "2026-12-06",
+  "updatedAt": "2026-12-06",
+  "license": "MIT — estilo original do DesignVault",
+  "popularity": 0,
+  "name": "Interactive Particle Object",
+  "category": "3d-camadas",
+  "description": "Uma nuvem de milhares de pontos que segue o cursor, gira quando arrastada e muda de forma a cada capítulo: esfera, anel, gráfico.",
+  "tags": [
+    "3d",
+    "partículas",
+    "shader",
+    "interativo"
+  ],
+  "appTypes": [
+    "saas",
+    "landing",
+    "finance",
+    "mobile"
+  ],
+  "visualStyles": [
+    "3d",
+    "colorful",
+    "playful"
+  ],
+  "theme": "light",
+  "features": [
+    "Partículas com shader próprio",
+    "Afasta os pontos perto do cursor",
+    "Arrastar para girar",
+    "Três formas que mudam com a rolagem",
+    "Planos e dúvidas depois da cena"
+  ],
+  "recommendedFor": [
+    "Apps e SaaS",
+    "Fintechs",
+    "Startups com produto digital"
+  ],
+  "references": [
+    {
+      "title": "Banco de templates 3D do próprio DesignVault",
+      "purpose": "Template original criado para o acervo"
+    }
+  ],
+  "previews": [
+    {
+      "variant": "landing",
+      "path": "/previews/interactive-particle-object/landing.html"
+    }
+  ]
+}

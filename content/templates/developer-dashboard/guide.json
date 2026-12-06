@@ -1,0 +1,73 @@
+{
+  "atmosphere": "Uma sala de operações às 3 da manhã: fundo quase preto esverdeado, painéis delimitados por fios, texto em mono, verde de sistema saudável e âmbar e vermelho só quando algo pede atenção.",
+  "objective": "Mostrar o estado de um sistema de relance e deixar a investigação (logs, métricas) a um clique.",
+  "principles": [
+    "Cor = status: verde OK, âmbar atenção, vermelho erro, ciano informação",
+    "Mono para dados, sans só para frases",
+    "Painéis encaixados sem espaço sobrando, como um tmux",
+    "Prompt $ e cursor piscando como assinatura"
+  ],
+  "hierarchy": [
+    "Status geral no topo em display",
+    "Métricas em painéis com título h2 em maiúsculas mono",
+    "Logs no rodapé em code"
+  ],
+  "layout": [
+    "Grid de 12 colunas, gutter de 12 px, sem margens grandes",
+    "Barra superior de 44 px com ambiente e versão",
+    "Painel de logs ocupa a largura total"
+  ],
+  "components": [
+    {
+      "name": "Painel",
+      "spec": "Fundo panel, borda 1 px border, raio panel, cabeçalho de 32 px com título e ação.",
+      "states": "painel com alerta ganha borda amber ou red."
+    },
+    {
+      "name": "Badge de status",
+      "spec": "Ponto de 8 px + texto em code; cor do status.",
+      "states": "erro pisca uma vez ao surgir."
+    },
+    {
+      "name": "Botão",
+      "spec": "Texto mono em green com borda 1 px green e fundo transparente, 32 px.",
+      "states": "hover preenche com green a 12%; foco com glow."
+    },
+    {
+      "name": "Log",
+      "spec": "Linhas em code com timestamp muted, nível colorido e mensagem text."
+    },
+    {
+      "name": "Gráfico",
+      "spec": "Linha de 1,5 px green, grade de pontos em border, eixo em code muted."
+    }
+  ],
+  "motion": [
+    "Cursor de bloco pisca a cada 1 s",
+    "Valores atualizam sem animação, só troca de número"
+  ],
+  "responsive": [
+    "Abaixo de 1024 px os painéis empilham em 6 colunas",
+    "Logs com rolagem horizontal",
+    "Abaixo de 560 px a barra superior esconde o ambiente"
+  ],
+  "accessibility": [
+    "Status sempre com texto além da cor",
+    "Muted sobre panel com 5,3:1",
+    "Cursor piscante desligado com movimento reduzido"
+  ],
+  "dos": [
+    "Mostrar timestamp em todo dado",
+    "Usar maiúsculas só em títulos de painel"
+  ],
+  "donts": [
+    "Cantos muito arredondados",
+    "Ilustrações",
+    "Fundo preto puro com verde puro #00FF00",
+    "Cor de status sem rótulo"
+  ],
+  "implementation": [
+    "Use font-feature-settings: 'zero' para zero cortado",
+    "Logs com white-space: pre e overflow-x: auto"
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "atmosphere": "Agência bancária sem fila: fundo claro arejado (ou azul-noite no escuro), cartões brancos com sombra mínima, um verde-petróleo que transmite segurança e números grandes e precisos no centro de tudo.",
+  "objective": "Fazer a pessoa entender o próprio dinheiro em segundos: saldo, entradas, saídas e próxima ação.",
+  "principles": [
+    "O saldo é o maior elemento da tela",
+    "Valores sempre com sinal, moeda e alinhamento à direita",
+    "Verde-petróleo para marca e ação; positivo e negativo têm cores próprias",
+    "Dados sensíveis com opção de ocultar"
+  ],
+  "hierarchy": [
+    "Saldo em display com centavos menores",
+    "Ações rápidas em ícones redondos com rótulo",
+    "Extrato agrupado por dia"
+  ],
+  "layout": [
+    "Dashboard: coluna principal de 8 e lateral de 4",
+    "Landing: hero com mockup de celular à direita",
+    "Cards com 24 px de padding"
+  ],
+  "components": [
+    {
+      "name": "Card de saldo",
+      "spec": "Surface, raio card, saldo em display, botão de olho para ocultar, variação do mês.",
+      "states": "oculto mostra •••• com aria-label."
+    },
+    {
+      "name": "Linha de extrato",
+      "spec": "Ícone 36 px em círculo, descrição, data em text-2 e valor em mono alinhado à direita (positive ou negative com sinal)."
+    },
+    {
+      "name": "Botão",
+      "spec": "Primary com texto branco, 44 px, raio control.",
+      "states": "hover escurece 8%; foco anel 2 px primary com offset."
+    },
+    {
+      "name": "Cartão virtual",
+      "spec": "Retângulo 1,586:1, gradiente primary → ink, número final e bandeira em texto."
+    },
+    {
+      "name": "Gráfico",
+      "spec": "Barras arredondadas: entradas positive, saídas negative; legenda com valor."
+    }
+  ],
+  "motion": [
+    "Saldo conta de 0 ao valor em 600 ms na primeira carga",
+    "Troca de mês com fade de 120 ms"
+  ],
+  "responsive": [
+    "Abaixo de 1024 px a lateral desce para baixo do saldo",
+    "No mobile as ações rápidas viram carrossel horizontal",
+    "Extrato com valores sem quebra de linha"
+  ],
+  "accessibility": [
+    "Positivo/negativo com sinal + e − além da cor",
+    "text-2 sobre surface acima de 6:1 nos dois temas",
+    "Valores lidos por leitor de tela como moeda"
+  ],
+  "dos": [
+    "Formatar moeda com Intl.NumberFormat",
+    "Agrupar extrato por data"
+  ],
+  "donts": [
+    "Vermelho e verde sem sinal",
+    "Gradientes no fundo",
+    "Números em fonte proporcional em tabelas"
+  ],
+  "implementation": [
+    "font-variant-numeric: tabular-nums em todos os valores",
+    "Tema escuro via [data-theme=dark] trocando só as variáveis de cor"
+  ]
+}

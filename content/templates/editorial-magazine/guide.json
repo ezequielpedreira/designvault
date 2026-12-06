@@ -1,0 +1,74 @@
+{
+  "atmosphere": "Uma revista de ensaios em papel creme. Títulos em serifa grande e elegante, texto corrido em serifa de leitura, um bordô usado como tinta de destaque. Muito ar entre os blocos.",
+  "objective": "Fazer o leitor ficar: textos longos confortáveis, com ritmo de revista e hierarquia clara entre chapéu, título, linha fina e corpo.",
+  "principles": [
+    "A leitura manda: coluna de texto de no máximo 62 caracteres",
+    "Cada artigo tem chapéu, título, linha fina e crédito",
+    "Imagens com legenda e crédito embaixo, nunca texto por cima",
+    "Ornamento só tipográfico: capitular, fio, versalete"
+  ],
+  "hierarchy": [
+    "Chapéu em caption + accent",
+    "Título em display ou h1",
+    "Linha fina em body itálico, cor muted",
+    "Corpo em body 19 px"
+  ],
+  "layout": [
+    "Grid de 6 colunas; texto em 4, notas laterais em 2",
+    "Abertura de artigo ocupa a tela inteira",
+    "Seções separadas por fio fino rule e 72 px de respiro"
+  ],
+  "components": [
+    {
+      "name": "Chapéu",
+      "spec": "Texto curto em caption, versalete, cor accent, acima do título."
+    },
+    {
+      "name": "Capitular",
+      "spec": "Primeira letra do artigo em display, 3 linhas de altura, float à esquerda, cor accent."
+    },
+    {
+      "name": "Citação",
+      "spec": "Bloco em h2 itálico com fio vertical de 2 px accent à esquerda."
+    },
+    {
+      "name": "Botão",
+      "spec": "Texto em caption com sublinhado de 1 px e seta; versão sólida com fundo ink e texto paper, raio subtle.",
+      "states": "hover troca sublinhado para accent."
+    },
+    {
+      "name": "Card de artigo",
+      "spec": "Imagem 3:2, chapéu, título h2, linha fina; sem borda, separado por fio."
+    }
+  ],
+  "motion": [
+    "Imagens surgem com fade de 300 ms ao entrar na tela",
+    "Sem parallax nem animação em texto"
+  ],
+  "responsive": [
+    "Abaixo de 768 px tudo vira uma coluna e as notas laterais vão para depois do parágrafo",
+    "Display cai para 48 px",
+    "Corpo nunca abaixo de 17 px"
+  ],
+  "accessibility": [
+    "Contraste ink/paper de 15:1",
+    "Links no corpo sempre sublinhados",
+    "Capitular com aria-hidden e texto completo preservado"
+  ],
+  "dos": [
+    "Usar itálico para linha fina e legendas",
+    "Alternar abertura grande e blocos de texto calmos",
+    "Creditar toda imagem"
+  ],
+  "donts": [
+    "Sans-serif nos títulos",
+    "Cards com sombra",
+    "Cores saturadas além do bordô",
+    "Texto justificado sem hifenização"
+  ],
+  "implementation": [
+    "Ative font-optical-sizing: auto para a Fraunces",
+    "Use hyphens: auto no corpo com lang definido",
+    "Capitular com ::first-letter"
+  ]
+}

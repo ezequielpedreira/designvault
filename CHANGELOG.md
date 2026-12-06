@@ -2,6 +2,22 @@
 
 Formato: data, fase e o que entrou. A versão de produto (V1–V6) está no PRODUCT_ROADMAP.md.
 
+## 2026-12-06 — Fase 2: Catálogo e Prompt Builder
+### Conteúdo
+- 17 templates publicados: Swiss International, Editorial Magazine, Brutalism, Refined Dark SaaS, Bento Grid, Developer Dashboard, Glassmorphism, Claymorphism, Retro Futurism, Fintech, Healthcare, Gamification, Floating Diorama, Cinematic Flight, Interactive Particle Object, Depth Gallery Tunnel e Isometric Explainer.
+- Cada um com metadata.json, tokens.json, guide.json, DESIGN.md e PROMPT.md gerados, theme.css, preview HTML real (3 com dashboard) e miniatura.
+- Contrastes citados nos guias conferidos por cálculo; claymorphism e gamification ajustados para passar AA.
+
+### Aplicação
+- `src/lib/design`: exportadores (CSS variables, Tailwind 4, JSON, exemplo React) e geradores de DESIGN.md e PROMPT.md (completo, resumido, build from scratch, restyle).
+- `src/lib/prompt-engine`: motor determinístico do Builder (Quick e Detailed, 6 modos, 10 stacks, 8 ferramentas).
+- Explore: busca instantânea com ⌘K, filtros por categoria, estilo, tipo e tema com contagem, ordenação, favoritos no navegador, Copy Prompt e View Demo no card.
+- Página do template: Overview, Live Preview (variantes, 4 tamanhos, claro/escuro, tela cheia, iframe isolado), Design Prompt, Design System, Components e Code, com downloads.
+- Prompt Builder: modo guiado e avançado, preview ao lado, rascunho salvo no navegador, três áreas acima de 1600 px e abas no celular.
+
+### Testes
+- 21 testes: loader, catálogo, exportadores, sincronia dos arquivos gerados, 15 seções do prompt, motor do Builder.
+
 ## 2026-12-06 — Fase 1: Fundação
 ### Documentação
 - PRD.md com requisitos consolidados do prompt principal e do complemento, 9 conflitos resolvidos e escopo final da V1.

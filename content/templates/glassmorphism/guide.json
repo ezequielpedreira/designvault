@@ -1,0 +1,71 @@
+{
+  "atmosphere": "Noite azul-profunda com três manchas de luz (violeta, rosa e ciano) desfocadas ao fundo. Na frente, painéis de vidro fosco com borda fina clara e um brilho na aresta de cima.",
+  "objective": "Dar sensação de profundidade e leveza a interfaces de consumo, sem perder legibilidade.",
+  "principles": [
+    "Vidro só sobre fundo com luz por trás; sem luz, o efeito some",
+    "No máximo duas camadas de vidro sobrepostas",
+    "Texto sempre em text ou text-2, nunca sobre a mancha sem painel",
+    "Borda stroke de 1 px e brilho inner em todo painel"
+  ],
+  "hierarchy": [
+    "Título display sobre o fundo, sem painel",
+    "Conteúdo em painéis glass",
+    "Ação principal em pílula accent sólida"
+  ],
+  "layout": [
+    "Manchas de luz posicionadas fora do centro, 40 a 60% da largura cada",
+    "Painéis com 24 px de padding",
+    "Hero com cartão de vidro principal e dois menores sobrepostos"
+  ],
+  "components": [
+    {
+      "name": "Painel de vidro",
+      "spec": "background: glass; backdrop-filter: blur(24px) saturate(140%); borda 1 px stroke; raio panel; sombras glass e inner.",
+      "states": "hover troca para glass-strong."
+    },
+    {
+      "name": "Botão",
+      "spec": "Pílula accent com texto bg, 48 px; secundário em glass com borda stroke.",
+      "states": "foco com anel 2 px accent e offset 3 px."
+    },
+    {
+      "name": "Input",
+      "spec": "Fundo glass, borda stroke, raio control, texto text."
+    },
+    {
+      "name": "Toggle",
+      "spec": "Trilho glass, bolinha branca com sombra glass; ligado em accent."
+    },
+    {
+      "name": "Card de métrica",
+      "spec": "Painel menor com ícone em círculo glass-strong e valor em h1."
+    }
+  ],
+  "motion": [
+    "Manchas de luz derivam lentamente (18 s, ida e volta)",
+    "Painéis surgem com fade e 8 px de subida"
+  ],
+  "responsive": [
+    "No mobile, uma mancha a menos e desfoque reduzido para 16 px (desempenho)",
+    "Painéis em uma coluna abaixo de 720 px"
+  ],
+  "accessibility": [
+    "Texto text sobre glass em bg acima de 13:1",
+    "Fallback sem backdrop-filter: fundo #1A2140 sólido",
+    "Deriva das manchas desligada com movimento reduzido"
+  ],
+  "dos": [
+    "Testar o painel sobre a área mais clara da mancha",
+    "Usar ícones de linha clara"
+  ],
+  "donts": [
+    "Vidro sobre fundo branco",
+    "Texto pequeno direto sobre a mancha",
+    "Mais de 3 manchas de luz",
+    "Desfoque acima de 40 px (pesa no celular)"
+  ],
+  "implementation": [
+    "Use @supports (backdrop-filter: blur(1px)) para o vidro e um fundo sólido fora dele",
+    "Manchas como divs com radial-gradient e filter: blur(80px), position fixed"
+  ]
+}

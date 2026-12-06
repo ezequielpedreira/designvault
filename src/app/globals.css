@@ -90,6 +90,7 @@
 
   --shadow-pop: var(--pop);
   --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --breakpoint-3xl: 100rem;
 }
 
 @layer base {
@@ -122,6 +123,11 @@
   ::selection {
     background: var(--accent-soft);
   }
+}
+
+/* O Builder usa a largura extra em telas grandes (três áreas lado a lado). */
+main:has(.builder-wide) {
+  max-width: 1760px;
 }
 
 @media (prefers-reduced-motion: reduce) {

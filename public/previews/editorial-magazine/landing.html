@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editorial Magazine · preview</title>
+<link rel="stylesheet" href="theme.css">
+<style>
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--color-paper);color:var(--color-ink);font:400 var(--text-body)/var(--leading-body) var(--font-body);font-optical-sizing:auto}
+a{color:inherit}:focus-visible{outline:2px solid var(--color-accent);outline-offset:3px}
+.w{max-width:var(--container);margin:0 auto;padding:0 32px}
+header{border-bottom:1px solid var(--color-rule)}header .w{display:flex;justify-content:space-between;align-items:baseline;padding-top:22px;padding-bottom:14px}
+.logo{font:500 34px var(--font-display);letter-spacing:-.02em}.meta{font:400 var(--text-caption)/1.4 var(--font-body);color:var(--color-muted);letter-spacing:var(--tracking-caption);font-variant:small-caps}
+.open{padding:72px 0 56px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:end}
+.kicker{font:600 var(--text-caption) var(--font-body);color:var(--color-accent);letter-spacing:.08em;text-transform:uppercase}
+.open h1{font:500 clamp(48px,7vw,var(--text-display))/var(--leading-display) var(--font-display);letter-spacing:var(--tracking-display);margin:14px 0 18px}
+.dek{font-style:italic;color:var(--color-muted);font-size:21px;margin:0}
+.by{margin-top:22px;font-size:var(--text-caption);color:var(--color-muted)}
+figure{margin:0}.ph{aspect-ratio:4/5;background:linear-gradient(160deg,#C9B79A,#8A6F4E 55%,#3C2F22);position:relative;overflow:hidden}
+.ph::after{content:"";position:absolute;left:18%;right:18%;bottom:0;height:62%;background:#2A221A;border-radius:48% 48% 0 0/30% 30% 0 0;opacity:.75}
+figcaption{font-size:var(--text-caption);color:var(--color-muted);margin-top:10px;font-style:italic}
+article{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--grid-gutter);padding:40px 0 72px;border-top:1px solid var(--color-rule)}
+.body{grid-column:2/6;max-width:62ch}.body p{margin:0 0 1.1em;hyphens:auto}
+.body p:first-child::first-letter{float:left;font:500 4.6em/0.82 var(--font-display);color:var(--color-accent);padding:6px 10px 0 0}
+blockquote{margin:1.4em 0;padding-left:22px;border-left:2px solid var(--color-accent);font:italic 400 var(--text-h2)/var(--leading-h2) var(--font-display)}
+.side{grid-column:6/7;font-size:var(--text-caption);color:var(--color-muted);border-top:1px solid var(--color-rule);padding-top:10px;align-self:start}
+.more{border-top:1px solid var(--color-rule);padding:40px 0 64px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.more h3{font:600 var(--text-h2)/var(--leading-h2) var(--font-display);margin:8px 0}.more p{margin:0;color:var(--color-muted);font-size:17px}
+.thumb{aspect-ratio:3/2;margin-bottom:12px}
+.btn{display:inline-block;margin-top:14px;font-size:var(--text-caption);text-decoration:underline;text-underline-offset:4px}.btn:hover{color:var(--color-accent)}
+@media(max-width:768px){.w{padding:0 18px}.open,.more{grid-template-columns:1fr}.body,.side{grid-column:1/-1}article{grid-template-columns:1fr}.meta{display:none}}
+</style>
+</head>
+<body>
+<header><div class="w"><span class="logo">Margem</span><span class="meta">Ensaios · Edição 41 · Outono</span></div></header>
+<main class="w">
+ <section class="open">
+  <div><span class="kicker">Cidades</span><h1>O último ofício da rua das Flores</h1>
+   <p class="dek">Quando a encadernadora fechar, a quadra perde mais que uma loja: perde a memória de quem guardava os livros dos outros.</p>
+   <p class="by">Por Helena Vaz · 12 min de leitura</p></div>
+  <figure><div class="ph" role="img" aria-label="Ilustração em tons de sépia de uma oficina"></div><figcaption>A oficina às seis da tarde. Ilustração de demonstração.</figcaption></figure>
+ </section>
+ <article>
+  <div class="body">
+   <p>Há quarenta anos a mesma luz atravessa a vitrine às seis da tarde. Dona Carmem acende a lâmpada da mesa de costura, ajeita os óculos e puxa a linha encerada pela lombada de um missal que alguém da paróquia deixou em março e ainda não veio buscar.</p>
+   <blockquote>“Livro velho não pede pressa. Pede que alguém lembre dele.”</blockquote>
+   <p>O ofício chegou à família pelo avô, tipógrafo, e ficou com ela quase por teimosia. Os clientes mudaram: menos teses, mais cadernos de receita, diários de viagem e um ou outro álbum de casamento que precisa voltar a fechar.</p>
+   <a class="btn" href="#">Continuar lendo →</a>
+  </div>
+  <aside class="side">Margem publica um ensaio por semana sobre cidades, ofícios e memória. Conteúdo fictício de demonstração.</aside>
+ </article>
+ <section class="more">
+  <div><div class="thumb ph" style="aspect-ratio:3/2"></div><span class="kicker">Memória</span><h3>Os relógios da estação</h3><p>Quem ainda dá corda no tempo da cidade.</p></div>
+  <div><div class="thumb ph" style="aspect-ratio:3/2;filter:hue-rotate(-20deg)"></div><span class="kicker">Ofícios</span><h3>Vidro soprado em Itu</h3><p>Três gerações e um forno que não apaga.</p></div>
+  <div><div class="thumb ph" style="aspect-ratio:3/2;filter:saturate(.6)"></div><span class="kicker">Cidades</span><h3>A feira que mudou de rua</h3><p>O que se perde quando o mercado anda duas quadras.</p></div>
+ </section>
+</main>
+</body>
+</html>

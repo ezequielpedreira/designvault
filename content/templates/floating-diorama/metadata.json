@@ -1,0 +1,55 @@
+{
+  "id": "tpl_floating_diorama",
+  "slug": "floating-diorama",
+  "status": "published",
+  "version": "1.0.0",
+  "createdAt": "2026-12-06",
+  "updatedAt": "2026-12-06",
+  "license": "MIT — estilo original do DesignVault",
+  "popularity": 0,
+  "name": "Floating Diorama",
+  "category": "3d-camadas",
+  "description": "A loja ou casa do cliente em miniatura, flutuando no céu da manhã entre nuvens em camadas que seguem o mouse; na rolagem, a câmera desce para dentro da nuvem.",
+  "tags": [
+    "3d",
+    "parallax",
+    "nuvens",
+    "miniatura",
+    "gsap"
+  ],
+  "appTypes": [
+    "landing",
+    "local-business",
+    "ecommerce"
+  ],
+  "visualStyles": [
+    "3d",
+    "colorful",
+    "light"
+  ],
+  "theme": "light",
+  "features": [
+    "Cena em 8 camadas com parallax do cursor",
+    "Nuvens derivando em loop sem emenda",
+    "Entrada animada com nome letra a letra",
+    "Saída na rolagem para dentro da nuvem",
+    "Grão de filme por cima de tudo"
+  ],
+  "recommendedFor": [
+    "Comércio de bairro",
+    "Construtoras, pousadas, oficinas",
+    "Qualquer negócio que caiba numa maquete"
+  ],
+  "references": [
+    {
+      "title": "Banco de templates 3D do próprio DesignVault",
+      "purpose": "Template original criado para o acervo"
+    }
+  ],
+  "previews": [
+    {
+      "variant": "landing",
+      "path": "/previews/floating-diorama/landing.html"
+    }
+  ]
+}

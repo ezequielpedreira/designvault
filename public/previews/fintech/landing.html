@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fintech · preview</title>
+<script>(function(){var t=new URLSearchParams(location.search).get('theme');if(t)document.documentElement.dataset.theme=t})()</script>
+<link rel="stylesheet" href="theme.css">
+<style>
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--color-bg);color:var(--color-ink);font:400 var(--text-body)/var(--leading-body) var(--font-body)}
+:focus-visible{outline:2px solid var(--color-primary);outline-offset:3px;border-radius:8px}a{color:inherit;text-decoration:none}
+.w{max-width:var(--container);margin:0 auto;padding:0 24px}.n{font-variant-numeric:tabular-nums}
+nav .w{display:flex;align-items:center;justify-content:space-between;height:68px}nav b{font:700 20px var(--font-display);letter-spacing:-.02em;color:var(--color-primary)}
+nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;color:var(--color-text-2);font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 20px;border-radius:var(--radius-control);background:var(--color-primary);color:#fff;font-weight:600;font-size:15px;transition:filter var(--duration-fast)}.btn:hover{filter:brightness(.92)}
+:root[data-theme=dark] .btn{color:var(--color-bg)}
+.btn.o{background:transparent;color:var(--color-ink);border:1px solid var(--color-border)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:56px;align-items:center;padding:56px 0 80px}
+.hero h1{font:600 clamp(38px,5.4vw,var(--text-display))/var(--leading-display) var(--font-display);letter-spacing:var(--tracking-display);margin:0 0 16px}.hero p{color:var(--color-text-2);font-size:18px;margin:0 0 26px;max-width:42ch}
+.phone{width:min(320px,100%);margin-left:auto;border-radius:40px;background:var(--color-surface);border:1px solid var(--color-border);box-shadow:var(--shadow-card);padding:22px 18px}
+.bal small{color:var(--color-text-2)}.bal b{display:block;font:600 34px var(--font-display);letter-spacing:-.02em;margin:4px 0}.bal b span{font-size:20px}
+.acts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0}.acts span{display:grid;justify-items:center;gap:6px;font-size:11px;color:var(--color-text-2)}.acts i{width:44px;height:44px;border-radius:50%;background:var(--color-bg);display:grid;place-items:center;font-style:normal;color:var(--color-primary);font-weight:700}
+.tx{display:grid;gap:0}.tx div{display:grid;grid-template-columns:36px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--color-border);font-size:14px}
+.tx .ic{width:36px;height:36px;border-radius:50%;background:var(--color-bg);display:grid;place-items:center;font-size:13px;font-weight:700}.tx small{display:block;color:var(--color-text-2);font-size:12px}
+.v{font-family:var(--font-mono);font-weight:500;white-space:nowrap}.pos{color:var(--color-positive)}.neg{color:var(--color-negative)}
+.card3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding-bottom:88px}.card3 div{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-card);padding:24px;box-shadow:var(--shadow-card)}
+.card3 b{font:600 var(--text-amount) var(--font-display)}.card3 h3{margin:10px 0 4px;font-size:var(--text-h2)}.card3 p{margin:0;color:var(--color-text-2)}
+@media(max-width:860px){.hero,.card3{grid-template-columns:1fr}.phone{margin:0 auto}nav ul{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="w"><b>Ponte</b><ul><li>Conta</li><li>Cartão</li><li>Investimentos</li></ul><a class="btn" href="#">Abrir conta</a></div></nav>
+<section class="w hero">
+ <div><h1>Seu dinheiro, explicado em uma tela.</h1><p>Conta digital sem tarifa, Pix ilimitado e um extrato que você entende de primeira. Banco fictício de demonstração.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#">Abrir conta grátis</a><a class="btn o" href="#">Ver tarifas</a></div></div>
+ <div class="phone" aria-label="Exemplo de tela do app">
+  <div class="bal"><small>Saldo disponível</small><b class="n">R$ 4.218<span>,90</span></b><small class="pos">▲ R$ 612,00 em entradas este mês</small></div>
+  <div class="acts"><span><i>⇄</i>Pix</span><span><i>▤</i>Pagar</span><span><i>↓</i>Depositar</span><span><i>◔</i>Investir</span></div>
+  <div class="tx">
+   <div><span class="ic">M</span><span>Mercado Bom Preço<small>Hoje · débito</small></span><span class="v neg">− R$ 186,40</span></div>
+   <div><span class="ic">S</span><span>Salário<small>Ontem · TED</small></span><span class="v pos">+ R$ 3.900,00</span></div>
+   <div><span class="ic">L</span><span>Conta de luz<small>02/12 · boleto</small></span><span class="v neg">− R$ 142,17</span></div>
+  </div></div>
+</section>
+<section class="w card3">
+ <div><b class="n">R$ 0</b><h3>de tarifa de manutenção</h3><p>Nem TED, nem saque, nem segunda via.</p></div>
+ <div><b class="n">102%</b><h3>do CDI na conta</h3><p>Rende desde o primeiro dia, com resgate na hora.</p></div>
+ <div><b class="n">24h</b><h3>de atendimento</h3><p>Gente de verdade no chat, todo dia.</p></div>
+</section>
+</body>
+</html>

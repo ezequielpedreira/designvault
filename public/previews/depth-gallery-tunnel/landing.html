@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ateliê Lume · Fotografia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: portfólio de fotógrafa, poucas palavras, cada projeto com lugar e ano.
+   IDEA: andar por um corredor de fotos penduradas no ar; a rolagem é o passo.
+   PICTURE: 10 fotos em profundidade (CSS 3D) que passam pela câmera; o fundo toma a cor de cada projeto.
+   COLOUR and TYPE: a cor vem das fotos; papel claro e tinta quase preta no resto; Instrument Serif + Inter Tight.
+   LAYOUT: túnel preso na tela, legenda do projeto atual embaixo; depois sobre, pacotes e contato. */
+:root{color-scheme:light dark;--bg:light-dark(#F2EEE8,#141311);--ink:light-dark(#171512,#F2EEE8);--ink-2:light-dark(#5E574E,#B5ADA2);--fio:light-dark(#17151222,#F2EEE822)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1;margin:0;text-wrap:balance}
+a{color:inherit}:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.tunel{position:relative}
+.palco{position:sticky;top:0;height:100svh;overflow:hidden;perspective:900px;perspective-origin:50% 45%;transition:background .8s;color:#fff}
+.mundo{position:absolute;left:50%;top:45%;transform-style:preserve-3d}
+.foto{position:absolute;left:0;top:0;width:var(--w);aspect-ratio:4/5;margin:calc(var(--w)*-.625) 0 0 calc(var(--w)*-.5);border:0;padding:0;background:none;cursor:pointer;will-change:transform,opacity;box-shadow:0 30px 60px -20px #0006}
+.foto svg{display:block;width:100%;height:100%}
+.topo{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:18px max(4vw,16px);z-index:3}
+.topo b{font-family:"Instrument Serif",serif;font-size:26px;font-weight:400}
+.topo nav{display:flex;gap:4px}.topo nav a{text-decoration:none;padding:10px 12px;min-height:44px;display:flex;align-items:center;font-size:15px}
+.legenda{position:absolute;left:max(4vw,16px);right:max(4vw,16px);bottom:max(4svh,20px);display:flex;justify-content:space-between;align-items:end;gap:16px;z-index:3}
+.legenda h1{font-size:clamp(44px,7vw,104px)}
+.legenda .n{font-variant-numeric:tabular-nums;font-size:15px;white-space:nowrap}
+.legenda .l{font-size:15px;opacity:.85;margin-top:6px}
+.intro{position:absolute;inset:0;display:grid;place-content:center;text-align:center;z-index:2;pointer-events:none;transition:opacity .5s}
+.intro h1{font-size:clamp(54px,10vw,150px)}.intro p{margin:10px 0 0;font-size:16px;opacity:.85}
+.modal{position:fixed;inset:0;z-index:20;background:#0D0C0Bf2;color:#F2EEE8;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(18px,5vw,64px)}
+.modal[hidden]{display:none}.modal .img{max-height:84svh;aspect-ratio:4/5;justify-self:center;width:100%;max-width:56svh}
+.modal h2{font-size:clamp(40px,5vw,72px)}.modal p{color:#CFC8BE;max-width:44ch}
+.fechar{position:absolute;top:14px;right:14px;width:48px;height:48px;border-radius:50%;border:1px solid #ffffff44;background:none;color:#fff;font-size:22px;cursor:pointer}
+@media(max-width:700px){.modal{grid-template-columns:1fr;align-content:start;overflow:auto}.topo nav a:not(:last-child){display:none}.legenda{flex-direction:column;align-items:start}}
+</style>
+<section class="tunel" id="tunel">
+ <div class="palco" id="palco">
+  <header class="topo"><b id="marca">Ateliê Lume</b><nav><a href="#sobre">Sobre</a><a href="#pacotes">Pacotes</a><a href="#contato">Contato</a></nav></header>
+  <div class="intro" id="intro"><h1>Arquitetura<br><em>em luz natural</em></h1><p>Role para caminhar pelos projetos</p></div>
+  <div class="mundo" id="mundo"></div>
+  <div class="legenda"><div><h1 id="lt"></h1><div class="l" id="ll"></div></div><span class="n" id="ln"></span></div>
+ </div>
+</section>
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mt">
+ <div class="img" id="mi"></div><div><span id="mn" style="font-size:14px;opacity:.7"></span><h2 id="mt"></h2><p id="ml"></p><p id="md"></p></div>
+ <button class="fechar" id="fechar" aria-label="Fechar">×</button>
+</div>
+
+<style>
+.band{padding:clamp(56px,8vw,112px) max(4vw,16px)}.wrap{max-width:1200px;margin:0 auto}
+.band h2{font-size:clamp(40px,5.4vw,72px);margin-bottom:18px}
+.sobre{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.sobre p{margin:0 0 14px;color:var(--ink-2);max-width:56ch}
+.pac{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));border-top:1px solid var(--fio)}
+.pac div{padding:24px 24px 24px 0;border-bottom:1px solid var(--fio);display:grid;gap:6px}
+.pac b{font-family:"Instrument Serif",serif;font-size:32px;font-weight:400}.pac .v{white-space:nowrap;font-weight:600}
+.contato{background:var(--ink);color:var(--bg)}
+.contato a.grande{font-family:"Instrument Serif",serif;font-size:clamp(34px,6vw,88px);text-decoration:none;border-bottom:1px solid currentColor;overflow-wrap:anywhere}
+footer{padding:20px max(4vw,16px);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:14px;color:var(--ink-2)}
+@media(max-width:700px){.sobre{grid-template-columns:1fr}}
+</style>
+<section class="band" id="sobre"><div class="wrap sobre">
+ <h2>Luz de verdade, sem retoque de céu.</h2>
+ <div><p>Fotografo casas e prédios na hora em que a luz do lugar é mais bonita, e volto quantas vezes for preciso para pegar essa hora.</p><p>Trabalho com escritórios de arquitetura, construtoras e revistas. Cada ensaio sai com 25 a 40 fotos tratadas, prontas para site, prêmio e impressão.</p><p style="font-size:13px">Marca, projetos e fotos (ilustrações geradas) fictícios do template.</p></div>
+</div></section>
+<section class="band" id="pacotes" style="padding-top:0"><div class="wrap">
+ <h2>Pacotes</h2>
+ <div class="pac" id="pac"></div>
+</div></section>
+<section class="band contato" id="contato"><div class="wrap">
+ <p style="margin:0 0 14px;opacity:.7">Agenda aberta para o próximo semestre</p>
+ <a class="grande" href="mailto:ola@atelielume.exemplo">ola@atelielume.exemplo</a>
+ <p style="margin:16px 0 0;opacity:.7">ou WhatsApp (11) 90000-0000</p>
+</div></section>
+<footer><span>Ateliê Lume · São Paulo</span><span>Fotografia de arquitetura</span></footer>
+
+<script>
+{
+/* ====== TROQUE AQUI A MARCA ====== */
+const MARCA={nome:'Ateliê Lume',
+ projetos:[
+  ['Casa Pedra','Brumadinho, MG · 2026',['#D8C3A5','#6B5A45','#2E2A25'],'Casa de pedra e vidro no meio da mata, fotografada no fim da tarde.'],
+  ['Edifício Aurora','São Paulo, SP · 2026',['#F0B48C','#B0503A','#2B2230'],'Torre residencial de concreto aparente; ensaio ao amanhecer.'],
+  ['Pavilhão Maré','Florianópolis, SC · 2025',['#A8D5E2','#3D7A93','#13303D'],'Pavilhão de madeira à beira-mar para um clube de vela.'],
+  ['Casa Terra','Cunha, SP · 2025',['#E6B66F','#9A5A2C','#3A2414'],'Taipa de pilão e telhado verde, feita com terra do próprio terreno.'],
+  ['Escola Ipê','Belo Horizonte, MG · 2025',['#F3D36B','#C8742C','#3A2C1A'],'Escola pública com pátio coberto e brises amarelos.'],
+  ['Galpão 9','Curitiba, PR · 2024',['#C9CED6','#59636E','#1D2229'],'Antigo galpão ferroviário virou coworking.'],
+  ['Casa Vertente','Ilhabela, SP · 2024',['#B9D7A8','#4F7B4A','#1C2B1A'],'Casa em encosta com três platôs e piscina natural.'],
+  ['Biblioteca Sol','Recife, PE · 2024',['#F6C9A2','#D36B4A','#3A1F1A'],'Biblioteca de bairro com cobogós que filtram o sol do meio-dia.']],
+ pacotes:[['Ensaio','R$ 3.800','1 projeto, 1 visita, 25 fotos'],['Ensaio + vídeo','R$ 6.200','2 visitas, 35 fotos e vídeo de 60 s'],['Anual','sob consulta','Escritórios com 6 ou mais obras por ano']]};
+/* ================================= */
+const $=s=>document.querySelector(s);
+$('#marca').textContent=MARCA.nome;
+$('#pac').innerHTML=MARCA.pacotes.map(([n,v,d])=>`<div><b>${n}</b><span class="v">${v}</span><span style="color:var(--ink-2)">${d}</span></div>`).join('');
+let sem=11;const rnd=()=>(sem=sem*16807%2147483647)/2147483647;
+function foto(i,[c1,c2,c3]){ // fotografia ilustrada: céu, volume, janelas, sombra
+ sem=i*977+5;const W=400,H=500,chao=330+rnd()*70,blocos=2+Math.floor(rnd()*3);let b='';
+ for(let k=0;k<blocos;k++){const w=120+rnd()*160,x=rnd()*(W-w),h=120+rnd()*(chao-90),y=chao-h;
+  b+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${k%2?c2:c3}"/>`;
+  const cols=3+Math.floor(rnd()*5),rows=2+Math.floor(h/60);for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){if(rnd()<.25)continue;
+   b+=`<rect x="${x+10+c*(w-20)/cols}" y="${y+12+r*(h-24)/rows}" width="${(w-20)/cols-6}" height="${(h-24)/rows-8}" fill="${rnd()<.3?'#FFE7B8':c1}" opacity="${.35+rnd()*.5}"/>`}
+  b+=`<polygon points="${x+w},${y} ${x+w+60},${y+40} ${x+w+60},${chao} ${x+w},${chao}" fill="#000" opacity=".22"/>`}
+ return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="#fff" stop-opacity=".9"/></linearGradient></defs>
+ <rect width="${W}" height="${H}" fill="url(#g${i})"/><circle cx="${60+rnd()*280}" cy="${60+rnd()*80}" r="${26+rnd()*20}" fill="#FFF6DC" opacity=".8"/>${b}
+ <rect y="${chao}" width="${W}" height="${H-chao}" fill="${c2}"/><rect y="${chao}" width="${W}" height="8" fill="#000" opacity=".15"/></svg>`}
+const P=MARCA.projetos,mundo=$('#mundo'),palco=$('#palco'),tunel=$('#tunel');
+const D=innerWidth<700?520:700;
+tunel.style.height=(P.length*60+120)+'svh';
+mundo.innerHTML=P.map((p,i)=>`<button class="foto" data-i="${i}" aria-label="${p[0]}, ${p[1]}">${foto(i,p[2])}</button>`).join('');
+const fotos=[...mundo.children];
+const pos=P.map((_,i)=>{sem=i*31+7;const lado=i%2?1:-1;return{x:lado*(.2+rnd()*.1),y:(rnd()-.5)*.16}});
+const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let alvo=0,p=0,atual=-1;
+function prog(){const r=tunel.getBoundingClientRect();alvo=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))}
+addEventListener('scroll',prog,{passive:true});prog();
+function legenda(i){if(i===atual)return;atual=i;const q=P[i];$('#lt').textContent=q[0];$('#ll').textContent=q[1];$('#ln').textContent=String(i+1).padStart(2,'0')+' / '+String(P.length).padStart(2,'0');
+ palco.style.background=`radial-gradient(120% 90% at 50% 40%,${q[2][1]},${q[2][2]})`}
+function quadro(){p+=(alvo-p)*(reduz?1:.08);
+ const W=innerWidth,cam=p*(P.length-.4)*D+D*.6,w=W<700?W*.62:Math.min(W*.28,420);mundo.style.setProperty('--w',w+'px');
+ let perto=0,melhor=1e9;
+ fotos.forEach((f,i)=>{const z=-i*D-D*.6+cam,o=z>380?0:z>120?1-(z-120)/260:z<-D*4?0:1-Math.max(0,(-z-D*2.6)/(D*1.4));
+  f.style.transform=`translate3d(${pos[i].x*W*(W<700?.55:1)}px,${pos[i].y*innerHeight}px,${z}px)`;f.style.opacity=o;f.style.visibility=o<=0?'hidden':'visible';
+  const d=Math.abs(z-(-80));if(d<melhor){melhor=d;perto=i}});
+ legenda(perto);$('#intro').style.opacity=Math.max(0,1-p*14);
+ requestAnimationFrame(quadro)}
+quadro();
+const modal=$('#modal');let volta=null;
+mundo.addEventListener('click',e=>{const b=e.target.closest('.foto');if(!b)return;const i=+b.dataset.i,q=P[i];volta=b;
+ $('#mi').innerHTML=foto(i,q[2]);$('#mt').textContent=q[0];$('#ml').textContent=q[1];$('#md').textContent=q[3];$('#mn').textContent='Projeto '+String(i+1).padStart(2,'0');
+ modal.hidden=false;$('#fechar').focus()});
+const fecha=()=>{modal.hidden=true;volta&&volta.focus()};
+$('#fechar').addEventListener('click',fecha);addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)fecha()});
+}
+</script>
+</body>
+</html>

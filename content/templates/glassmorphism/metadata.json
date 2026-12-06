@@ -1,0 +1,53 @@
+{
+  "id": "tpl_glassmorphism",
+  "slug": "glassmorphism",
+  "status": "published",
+  "version": "1.0.0",
+  "createdAt": "2026-12-06",
+  "updatedAt": "2026-12-06",
+  "license": "MIT — estilo original do DesignVault",
+  "popularity": 0,
+  "name": "Glassmorphism",
+  "category": "moderno-criativo",
+  "description": "Painéis de vidro fosco flutuando sobre manchas de luz coloridas: desfoque de fundo, borda clara de 1 px e texto bem contrastado.",
+  "tags": [
+    "vidro",
+    "blur",
+    "camadas",
+    "luz"
+  ],
+  "appTypes": [
+    "landing",
+    "saas",
+    "mobile"
+  ],
+  "visualStyles": [
+    "dark",
+    "colorful",
+    "3d"
+  ],
+  "theme": "dark",
+  "features": [
+    "backdrop-filter com 24 px de desfoque",
+    "Manchas de luz atrás dos painéis",
+    "Bordas claras de 1 px",
+    "Contraste garantido com fundo escuro"
+  ],
+  "recommendedFor": [
+    "Apps de música, clima, finanças pessoais",
+    "Landing de produto de consumo",
+    "Widgets"
+  ],
+  "references": [
+    {
+      "title": "Interfaces de vidro fosco em sistemas operacionais",
+      "purpose": "Camadas translúcidas sobre conteúdo"
+    }
+  ],
+  "previews": [
+    {
+      "variant": "landing",
+      "path": "/previews/glassmorphism/landing.html"
+    }
+  ]
+}

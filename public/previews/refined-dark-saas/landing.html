@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refined Dark SaaS · preview</title>
+<link rel="stylesheet" href="theme.css">
+<style>
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--color-bg);color:var(--color-text);font:400 var(--text-body)/var(--leading-body) var(--font-body);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}:focus-visible{outline:2px solid var(--color-accent);outline-offset:2px;border-radius:6px}
+.w{max-width:var(--container);margin:0 auto;padding:0 24px}
+nav .w{display:flex;align-items:center;gap:28px;height:64px}nav b{font-weight:600;display:flex;gap:8px;align-items:center}nav b i{width:18px;height:18px;border-radius:5px;background:var(--color-accent)}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;color:var(--color-text-2);font-size:14px}nav .r{margin-left:auto;display:flex;gap:8px}
+.btn{display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:var(--radius-control);font-size:14px;font-weight:500;border:1px solid var(--color-border);background:var(--color-surface-2);transition:filter var(--duration-fast)}
+.btn.p{background:var(--color-accent);color:var(--color-bg);border-color:transparent}.btn:hover{filter:brightness(1.08)}
+.hero{text-align:center;padding:96px 0 48px}.pill{display:inline-flex;gap:8px;align-items:center;font-size:13px;color:var(--color-text-2);border:1px solid var(--color-border);border-radius:999px;padding:4px 12px}
+.pill b{color:var(--color-success);font-weight:500}
+.hero h1{font:600 clamp(40px,6vw,var(--text-display))/var(--leading-display) var(--font-display);letter-spacing:var(--tracking-display);margin:22px auto 18px;max-width:16ch}
+.hero p{color:var(--color-text-2);font-size:18px;max-width:52ch;margin:0 auto 28px}.hero .acts{display:flex;gap:10px;justify-content:center}
+.shot{margin:56px auto 0;max-width:1040px;border:1px solid var(--color-border);border-radius:var(--radius-panel);background:var(--color-surface);padding:12px;box-shadow:var(--shadow-pop)}
+.shot .in{border:1px solid var(--color-border);border-radius:var(--radius-card);display:grid;grid-template-columns:180px 1fr;min-height:340px;overflow:hidden;text-align:left}
+.sb{border-right:1px solid var(--color-border);padding:14px;display:grid;gap:4px;align-content:start;font-size:13px;color:var(--color-text-2)}.sb span{padding:6px 8px;border-radius:6px}.sb .on{background:var(--color-surface-2);color:var(--color-text)}
+.main{padding:18px;display:grid;gap:14px;align-content:start}.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.k{border:1px solid var(--color-border);border-radius:10px;padding:12px}.k small{color:var(--color-text-2);font-size:12px}.k b{display:block;font-size:24px;font-weight:600;font-variant-numeric:tabular-nums;margin-top:4px}
+.up{color:var(--color-success);font-size:12px}.ch{border:1px solid var(--color-border);border-radius:10px;height:150px;padding:10px}
+.logos{display:flex;flex-wrap:wrap;gap:40px;justify-content:center;color:var(--color-text-2);font-weight:600;letter-spacing:-.01em;padding:56px 0;opacity:.8}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--color-border);border:1px solid var(--color-border);border-radius:var(--radius-panel);overflow:hidden;margin-bottom:96px}
+.feat div{background:var(--color-bg);padding:28px}.feat h3{margin:0 0 6px;font-size:var(--text-h2);font-weight:600;letter-spacing:var(--tracking-h2)}.feat p{margin:0;color:var(--color-text-2)}
+.ic{width:32px;height:32px;border-radius:8px;border:1px solid var(--color-border);display:grid;place-items:center;margin-bottom:16px;color:var(--color-accent)}
+@media(max-width:820px){.shot .in{grid-template-columns:1fr}.sb{display:none}.feat{grid-template-columns:1fr}nav ul{display:none}.kpis{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<nav><div class="w"><b><i></i>Lumen</b><ul><li>Produto</li><li>Preços</li><li>Docs</li><li>Changelog</li></ul><div class="r"><a class="btn" href="#">Entrar</a><a class="btn p" href="#">Começar</a></div></div></nav>
+<section class="w hero">
+ <span class="pill"><b>Novo</b> Alertas por anomalia →</span>
+ <h1>Métricas de produto sem planilha no meio</h1>
+ <p>Conecte o banco, escolha os eventos e tenha retenção, receita e funil em um painel só, atualizado a cada minuto.</p>
+ <div class="acts"><a class="btn p" href="#" style="height:42px;padding:0 18px">Testar 14 dias</a><a class="btn" href="#" style="height:42px;padding:0 18px">Ver demo</a></div>
+ <div class="shot"><div class="in">
+  <div class="sb"><span class="on">Visão geral</span><span>Receita</span><span>Retenção</span><span>Funis</span><span>Alertas</span></div>
+  <div class="main"><div class="kpis"><div class="k"><small>MRR</small><b>R$ 84.210</b><span class="up">▲ 6,2%</span></div><div class="k"><small>Ativos (7d)</small><b>12.408</b><span class="up">▲ 3,1%</span></div><div class="k"><small>Churn</small><b>1,8%</b><span class="up">▼ 0,4 pp</span></div></div>
+   <div class="ch"><svg viewBox="0 0 400 120" width="100%" height="100%" preserveAspectRatio="none" aria-hidden="true"><path d="M0 95 C40 90 60 70 100 72 S160 60 200 52 S280 40 320 30 S380 20 400 14 L400 120 L0 120Z" fill="#5E9EFF1f"/><path d="M0 95 C40 90 60 70 100 72 S160 60 200 52 S280 40 320 30 S380 20 400 14" fill="none" stroke="#5E9EFF" stroke-width="2"/></svg></div></div>
+ </div></div>
+</section>
+<div class="w logos" aria-label="Clientes fictícios"><span>Norte&amp;Co</span><span>Pipa</span><span>Quadro</span><span>Bússola</span><span>Ferro</span></div>
+<section class="w feat">
+ <div><span class="ic">◎</span><h3>Eventos em tempo real</h3><p>Ingestão por SDK ou direto do banco, sem amostragem.</p></div>
+ <div><span class="ic">⌁</span><h3>Alertas inteligentes</h3><p>Avisamos quando uma métrica foge do padrão da semana.</p></div>
+ <div><span class="ic">▦</span><h3>Painéis compartilháveis</h3><p>Um link para o time todo, com permissão por pessoa.</p></div>
+</section>
+</body>
+</html>

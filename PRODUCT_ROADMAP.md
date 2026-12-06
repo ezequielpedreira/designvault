@@ -13,18 +13,18 @@ Progresso: 0 de 13 entregas lançadas.
 
 | Entrega | Módulo | Status |
 |---|---|---|
-| Catálogo de templates | explore | Planned |
-| Pesquisa instantânea | explore | Planned |
-| Categorias e filtros | explore | Planned |
-| 12 estilos iniciais completos | templates | Planned |
-| 5 estilos da categoria 3D e camadas | templates | Planned |
-| Live previews isolados | templates | Planned |
-| Páginas de detalhe com 6 abas | templates | Planned |
-| Copy Prompt | templates | Planned |
-| Exportação de DESIGN.md | templates | Planned |
-| Design tokens (JSON, CSS, Tailwind) | templates | Planned |
-| Documentação de estilos | templates | Planned |
-| Design Prompt Builder básico | builder | Planned |
+| Catálogo de templates | explore | Testing |
+| Pesquisa instantânea | explore | Testing |
+| Categorias e filtros | explore | Testing |
+| 12 estilos iniciais completos | templates | Testing |
+| 5 estilos da categoria 3D e camadas | templates | Testing |
+| Live previews isolados | templates | Testing |
+| Páginas de detalhe com 6 abas | templates | Testing |
+| Copy Prompt | templates | Testing |
+| Exportação de DESIGN.md | templates | Testing |
+| Design tokens (JSON, CSS, Tailwind) | templates | Testing |
+| Documentação de estilos | templates | Testing |
+| Design Prompt Builder básico | builder | Testing |
 | Página Roadmap (leitura) | roadmap | Testing |
 
 ## V2 — Component Library
@@ -109,6 +109,7 @@ Progresso: 0 de 6 entregas lançadas.
 
 ## Changelog
 
+- **2026-12-06** (V1) — Catálogo e Prompt Builder: 17 templates publicados com preview real, DESIGN.md, PROMPT.md e tokens; Explore com busca, filtros e favoritos locais; página do template com 6 abas; Prompt Builder básico sem IA; exportação de DESIGN.md, JSON, CSS e Tailwind.
 - **2026-12-06** (V1) — Fundação do projeto: Documentação central (PRD, DESIGN, ARCHITECTURE, DATABASE, roadmaps), projeto Next.js, tokens da plataforma, shell de navegação e componentes base.
 
 Pagamentos e monetização não entram antes da V6, e só com aprovação.

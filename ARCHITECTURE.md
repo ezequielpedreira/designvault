@@ -37,14 +37,14 @@ designvault/
 ├── content/
 │   ├── templates/<slug>/
 │   │   ├── metadata.json      # id, slug, nome, categoria, tags, tema, status, versão, datas, referências, licença
-│   │   ├── tokens.json        # cores, tipografia, espaçamento, raio, sombra, movimento (fonte única)
-│   │   ├── DESIGN.md          # documentação do estilo (gerada/conferida a partir dos tokens)
-│   │   ├── PROMPT.md          # prompt completo, resumido, build-from-scratch, restyle-existing
-│   │   └── components.json    # componentes do template (V1: lista + trechos)
+│   │   ├── tokens.json        # cores, tipografia, espaçamento, raio, sombra, movimento (fonte única de valores)
+│   │   ├── guide.json         # atmosfera, princípios, componentes, faça/não faça (fonte única de regras)
+│   │   ├── DESIGN.md          # GERADO por npm run content
+│   │   └── PROMPT.md          # GERADO: completo, resumido, build-from-scratch, restyle-existing
 │   ├── catalog.json           # os 45 estilos planejados com status (published | backlog)
 │   ├── taxonomies.json        # categorias, estilos visuais, tipos de aplicação
 │   └── roadmap/roadmap.json   # versões, features, status, changelog (fonte da página Roadmap)
-├── public/previews/<slug>/{landing,dashboard,mobile}.html   # demos isoladas
+├── public/previews/<slug>/{landing,dashboard}.html, theme.css (gerado), thumb.webp   # demos isoladas
 ├── src/
 │   ├── app/                   # rotas (App Router)
 │   │   ├── (app)/explore, templates/[slug], builder, roadmap, components, playground, collection, projects
@@ -84,6 +84,9 @@ designvault/
 5. **Favoritos locais na V1**: `localStorage` com aviso "salvo só neste navegador"; o módulo `storage` tem a mesma interface que a versão Supabase da V4.
 6. **Roadmap com uma fonte**: `roadmap.json` alimenta a página e gera o PRODUCT_ROADMAP.md por script; um teste falha se os dois divergirem. Progresso = entregas `released` ÷ total da versão.
 7. **Segurança**: Markdown renderizado sem HTML cru (sanitização); nenhuma chave no cliente além da anon key pública do Supabase (V4); service role só em rotas de servidor do Admin.
+
+## Builder em telas grandes
+O `main` ganha largura de 1760 px quando contém o Builder (`main:has(.builder-wide)`), e o breakpoint `3xl` (1600 px) mostra as três áreas lado a lado.
 
 ## Testes
 - `npm run lint`, `npm run typecheck`, `npm test` (vitest), `npm run build`.

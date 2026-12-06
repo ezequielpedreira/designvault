@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gamification · preview</title>
+<link rel="stylesheet" href="theme.css">
+<style>
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--color-bg);color:var(--color-ink);font:700 var(--text-body)/var(--leading-body) var(--font-body)}
+:focus-visible{outline:3px solid var(--color-xp);outline-offset:3px;border-radius:12px}
+.w{max-width:var(--container);margin:0 auto;padding:0 20px}
+.status{position:sticky;top:0;z-index:5;background:var(--color-bg);border-bottom:2px solid var(--color-surface)}.status .w{display:flex;align-items:center;gap:20px;height:64px}
+.status b{font:700 22px var(--font-display);margin-right:auto}.st{display:inline-flex;gap:6px;align-items:center;font-weight:800}.fire{color:var(--color-streak)}.gem{color:var(--color-xp)}.heart{color:var(--color-danger)}
+.btn3{all:unset;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;height:56px;padding:0 28px;border-radius:var(--radius-control);background:var(--color-success);color:var(--color-bg);font:800 17px var(--font-body);box-shadow:var(--shadow-press);text-transform:uppercase;letter-spacing:.03em;transition:transform 80ms,box-shadow 80ms}
+.btn3:active{transform:translateY(4px);box-shadow:var(--shadow-press-down)}.btn3.a{background:var(--color-accent)}
+main{display:grid;grid-template-columns:minmax(0,640px) minmax(0,1fr);gap:24px;padding:24px 0 72px}
+.c{background:var(--color-surface);border-radius:var(--radius-card);padding:22px}
+.lvl{display:flex;align-items:center;gap:14px}.lvl .n{width:52px;height:52px;border-radius:50%;background:var(--color-xp);color:var(--color-bg);display:grid;place-items:center;font:700 22px var(--font-display);box-shadow:var(--shadow-glow-xp)}
+.xp{flex:1}.xp span{display:flex;justify-content:space-between;font-size:14px;color:var(--color-ink-2)}.bar{height:18px;border-radius:9px;background:var(--color-surface-2);margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--color-xp);border-radius:9px;box-shadow:var(--shadow-glow-xp);transition:width var(--duration-fill) var(--ease)}
+.chal{margin-top:18px;background:var(--color-surface-2);border-radius:var(--radius-card);padding:22px}.chal h2{margin:4px 0 6px;font:700 var(--text-h1)/var(--leading-h1) var(--font-display)}.chal p{margin:0 0 18px;color:var(--color-ink-2)}
+.tag{font-size:var(--text-small);letter-spacing:var(--tracking-small);text-transform:uppercase;color:var(--color-xp)}
+.week{display:flex;gap:8px;margin-top:10px}.week i{width:30px;height:30px;border-radius:50%;background:var(--color-surface-2);display:grid;place-items:center;font-style:normal;font-size:12px;color:var(--color-ink-2)}.week i.on{background:var(--color-streak);color:var(--color-bg)}
+.med{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}.med span{aspect-ratio:1;border-radius:22px;display:grid;place-items:center;font:700 26px var(--font-display);background:var(--color-surface-2)}
+.med .g{background:var(--color-xp);color:var(--color-bg)}.med .p{background:var(--color-accent);color:var(--color-bg)}.med .lock{color:var(--color-ink-2);font-size:18px}
+h3{margin:0 0 8px;font:600 var(--text-h2) var(--font-display)}
+.rk{display:grid;gap:6px;margin-top:6px}.rk div{display:grid;grid-template-columns:24px 32px 1fr auto;gap:10px;align-items:center;padding:8px 10px;border-radius:14px}.rk .me{background:var(--color-surface-2);outline:2px solid var(--color-accent)}
+.rk i{width:32px;height:32px;border-radius:50%;background:var(--color-accent);display:grid;place-items:center;font-style:normal;color:var(--color-bg)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--color-success);color:var(--color-bg);padding:12px 20px;border-radius:999px;font-weight:800;transition:transform var(--duration-pop) var(--ease)}.toast.on{transform:translate(-50%,0)}
+@media(max-width:900px){main{grid-template-columns:1fr}.btn3{width:100%}}
+</style>
+</head>
+<body>
+<header class="status"><div class="w"><b>Quest</b><span class="st fire" aria-label="Sequência de 12 dias">🔥 12</span><span class="st gem" aria-label="1.240 XP">◆ 1.240</span><span class="st heart" aria-label="5 vidas">♥ 5</span></div></header>
+<main class="w">
+ <section>
+  <div class="c"><div class="lvl"><span class="n">7</span><div class="xp"><span><b>Nível 7</b><span id="xpt">340 / 500 XP</span></span><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="500" aria-valuenow="340" aria-label="XP do nível"><i id="xpb"></i></div></div></div>
+   <div class="chal"><span class="tag">Desafio do dia</span><h2>10 perguntas de SQL</h2><p>JOINs e GROUP BY. Acerte 8 para ganhar 50 XP e manter a sequência.</p><button class="btn3" id="go">Começar desafio</button></div></div>
+ </section>
+ <aside style="display:grid;gap:16px;align-content:start">
+  <div class="c"><h3>Sequência</h3><span style="color:var(--color-ink-2)">12 dias seguidos</span><div class="week" aria-hidden="true"><i class="on">S</i><i class="on">T</i><i class="on">Q</i><i class="on">Q</i><i class="on">S</i><i>S</i><i>D</i></div></div>
+  <div class="c"><h3>Conquistas</h3><div class="med"><span class="g" title="Primeira semana">7</span><span class="p" title="100 acertos">✓</span><span class="g" title="Madrugador">☀</span><span class="lock" title="Bloqueada">🔒</span></div></div>
+  <div class="c"><h3>Ranking da semana</h3><div class="rk"><div><b>1</b><i>R</i><span>Rafa</span><span class="gem">2.310</span></div><div><b>2</b><i>J</i><span>Júlia</span><span class="gem">1.980</span></div><div class="me"><b>3</b><i>V</i><span>Você</span><span class="gem">1.240</span></div></div></div>
+ </aside>
+</main>
+<div class="toast" id="t" role="status">+20 XP · Resposta correta!</div>
+<script>
+var b=document.getElementById('xpb'),t=document.getElementById('t'),x=340;requestAnimationFrame(function(){b.style.width=(x/500*100)+'%'});
+document.getElementById('go').onclick=function(){x=Math.min(500,x+20);b.style.width=(x/500*100)+'%';document.getElementById('xpt').textContent=x+' / 500 XP';t.classList.add('on');setTimeout(function(){t.classList.remove('on')},1600)};
+</script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+/* Editorial Magazine — gerado de tokens.json pelo DesignVault */
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono&display=swap");
+
+:root {
+  color-scheme: light;
+  --color-paper: #F7F3EC;
+  --color-ink: #1B1A17;
+  --color-accent: #8C1C13;
+  --color-muted: #6F6A60;
+  --color-rule: #D9D2C3;
+  --color-highlight: #EFE6D6;
+  --font-display: Fraunces, system-ui, sans-serif;
+  --font-body: "Source Serif 4", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --text-display: 88px;
+  --leading-display: 0.98;
+  --weight-display: 500;
+  --tracking-display: -0.02em;
+  --text-h1: 48px;
+  --leading-h1: 1.05;
+  --weight-h1: 500;
+  --tracking-h1: -0.015em;
+  --text-h2: 30px;
+  --leading-h2: 1.15;
+  --weight-h2: 600;
+  --text-body: 19px;
+  --leading-body: 1.6;
+  --weight-body: 400;
+  --text-caption: 14px;
+  --leading-caption: 1.4;
+  --weight-caption: 400;
+  --tracking-caption: 0.02em;
+  --space-1: 8px;
+  --space-2: 12px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 48px;
+  --space-7: 72px;
+  --space-8: 112px;
+  --radius-subtle: 2px;
+  --shadow-none: none;
+  --duration-fast: 150ms;
+  --duration-base: 300ms;
+  --ease: ease-out;
+  --grid-columns: 6;
+  --grid-gutter: 32px;
+  --container: 1120px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

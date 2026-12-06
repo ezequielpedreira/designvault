@@ -1,0 +1,53 @@
+{
+  "id": "tpl_depth_gallery_tunnel",
+  "slug": "depth-gallery-tunnel",
+  "status": "published",
+  "version": "1.0.0",
+  "createdAt": "2026-12-06",
+  "updatedAt": "2026-12-06",
+  "license": "MIT — estilo original do DesignVault",
+  "popularity": 0,
+  "name": "Depth Gallery Tunnel",
+  "category": "3d-camadas",
+  "description": "Um corredor de imagens penduradas no ar: cada passo da rolagem traz o próximo projeto, o fundo assume a cor dele e o clique abre o detalhe.",
+  "tags": [
+    "3d",
+    "galeria",
+    "portfólio",
+    "css 3d"
+  ],
+  "appTypes": [
+    "portfolio",
+    "landing",
+    "ecommerce"
+  ],
+  "visualStyles": [
+    "3d",
+    "editorial",
+    "luxury"
+  ],
+  "theme": "light",
+  "features": [
+    "Túnel em CSS 3D, sem biblioteca",
+    "Fundo muda com o projeto atual",
+    "Legenda grande com contador",
+    "Modal de detalhe com foco gerenciado"
+  ],
+  "recommendedFor": [
+    "Fotógrafos e arquitetos",
+    "Estúdios e marcas de moda",
+    "Imobiliárias de alto padrão"
+  ],
+  "references": [
+    {
+      "title": "Banco de templates 3D do próprio DesignVault",
+      "purpose": "Template original criado para o acervo"
+    }
+  ],
+  "previews": [
+    {
+      "variant": "landing",
+      "path": "/previews/depth-gallery-tunnel/landing.html"
+    }
+  ]
+}

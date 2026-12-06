@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Developer Dashboard · landing</title>
+<link rel="stylesheet" href="theme.css">
+<style>
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--color-bg);color:var(--color-text);font:400 16px/1.6 var(--font-body);font-feature-settings:"zero"}
+:focus-visible{outline:none;box-shadow:var(--shadow-glow)}a{color:inherit;text-decoration:none}
+.w{max-width:1120px;margin:0 auto;padding:0 20px}
+nav .w{display:flex;align-items:center;justify-content:space-between;height:60px;font:500 14px var(--font-mono)}nav b{color:var(--color-green)}
+.btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;font:500 14px var(--font-mono);color:var(--color-bg);background:var(--color-green);border-radius:var(--radius-control)}
+.btn.o{background:none;color:var(--color-green);border:1px solid var(--color-green)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;padding:72px 0}
+.hero h1{font:600 clamp(34px,5vw,var(--text-display))/1.1 var(--font-display);letter-spacing:var(--tracking-display);margin:0 0 16px}
+.hero h1 span{color:var(--color-green)}.hero p{color:var(--color-muted);margin:0 0 24px;max-width:44ch}
+.term{background:var(--color-panel);border:1px solid var(--color-border);border-radius:var(--radius-panel);overflow:hidden}
+.term .bar{height:32px;border-bottom:1px solid var(--color-border);display:flex;align-items:center;gap:6px;padding:0 12px}.term .bar i{width:10px;height:10px;border-radius:50%;background:var(--color-border)}
+pre{margin:0;padding:16px;font:400 var(--text-code)/1.7 var(--font-mono);overflow-x:auto}
+.g{color:var(--color-green)}.m{color:var(--color-muted)}.a{color:var(--color-amber)}.c{color:var(--color-cyan)}
+.cur{display:inline-block;width:8px;height:15px;background:var(--color-green);vertical-align:-2px;animation:b 1s steps(1) infinite}@keyframes b{50%{opacity:0}}
+.f{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding-bottom:80px}
+.f div{border:1px solid var(--color-border);border-radius:var(--radius-panel);padding:18px;background:var(--color-panel)}.f h3{font:600 14px var(--font-mono);text-transform:uppercase;letter-spacing:.06em;margin:0 0 6px;color:var(--color-green)}.f p{margin:0;color:var(--color-muted);font-size:15px}
+@media(max-width:820px){.hero,.f{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.cur{animation:none}}
+</style>
+</head>
+<body>
+<nav><div class="w"><b>$ orbita</b><a class="btn o" href="#">docs</a></div></nav>
+<section class="w hero">
+ <div><h1>Observabilidade que cabe no <span>terminal</span>.</h1><p>Logs, métricas e alertas do seu stack num painel só, com CLI de primeira classe. Marca fictícia de demonstração.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#">npm i -g orbita</a><a class="btn o" href="#">ver painel</a></div></div>
+ <div class="term" aria-label="Exemplo de terminal"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+<pre><span class="m">$</span> orbita status
+<span class="g">✓</span> api-catalogo     ok      41ms
+<span class="a">!</span> api-pagamentos   lento   412ms
+<span class="g">✓</span> worker-emails    ok
+<span class="m">$</span> orbita alert add <span class="c">--p95 300ms</span>
+<span class="g">alerta criado</span> · avisaremos no #oncall
+<span class="m">$</span> <span class="cur" aria-hidden="true"></span></pre></div>
+</section>
+<section class="w f"><div><h3>tail -f</h3><p>Logs de todos os serviços num fluxo só, com filtro por nível.</p></div><div><h3>p95 / p99</h3><p>Latência por rota, com alerta quando passa do limite.</p></div><div><h3>on-call</h3><p>Escala, plantão e histórico de incidentes.</p></div></section>
+</body>
+</html>

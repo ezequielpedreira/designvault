@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fintech · dashboard</title>
+<script>(function(){var t=new URLSearchParams(location.search).get('theme');if(t)document.documentElement.dataset.theme=t})()</script>
+<link rel="stylesheet" href="theme.css">
+<style>
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--color-bg);color:var(--color-ink);font:400 var(--text-body)/var(--leading-body) var(--font-body)}
+:focus-visible{outline:2px solid var(--color-primary);outline-offset:3px;border-radius:8px}.n{font-variant-numeric:tabular-nums}
+header{display:flex;align-items:center;justify-content:space-between;padding:16px 28px;border-bottom:1px solid var(--color-border);background:var(--color-surface)}header b{font:700 20px var(--font-display);color:var(--color-primary)}
+.av{width:36px;height:36px;border-radius:50%;background:var(--color-primary);color:#fff;display:grid;place-items:center;font-weight:600}
+main{max-width:1200px;margin:0 auto;padding:28px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px}
+.c{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-card);padding:24px;box-shadow:var(--shadow-card)}
+.c h2{margin:0 0 14px;font:600 var(--text-h2) var(--font-display)}
+.bal{display:flex;justify-content:space-between;align-items:start;gap:16px;flex-wrap:wrap}.bal small{color:var(--color-text-2)}.bal .v{font:600 var(--text-display)/1 var(--font-display);letter-spacing:var(--tracking-display);margin:6px 0}.bal .v span{font-size:28px}
+.eye{all:unset;cursor:pointer;width:40px;height:40px;border-radius:50%;border:1px solid var(--color-border);display:grid;place-items:center}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.btn{all:unset;cursor:pointer;height:44px;padding:0 18px;border-radius:var(--radius-control);background:var(--color-primary);color:#fff;font-weight:600;display:inline-flex;align-items:center}
+:root[data-theme=dark] .btn{color:var(--color-bg)}.btn.o{background:transparent;color:var(--color-ink);border:1px solid var(--color-border)}
+.pos{color:var(--color-positive)}.neg{color:var(--color-negative)}.mono{font-family:var(--font-mono);font-weight:500}
+.chart{display:flex;align-items:flex-end;gap:14px;height:170px;padding-top:10px}.mo{flex:1;display:grid;gap:6px;justify-items:center;font-size:12px;color:var(--color-text-2)}.mo div{display:flex;gap:4px;align-items:flex-end;height:140px}
+.mo i{width:12px;border-radius:6px 6px 2px 2px}.in{background:var(--color-positive)}.out{background:var(--color-negative);opacity:.85}
+.leg{display:flex;gap:18px;font-size:13px;color:var(--color-text-2);margin-top:10px}.leg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--color-positive)}.leg span+span::before{background:var(--color-negative)}
+.day{font-size:12px;color:var(--color-text-2);font-weight:600;margin:14px 0 4px;text-transform:uppercase;letter-spacing:.04em}
+.row{display:grid;grid-template-columns:36px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--color-border)}.row small{display:block;color:var(--color-text-2);font-size:12px}
+.ic{width:36px;height:36px;border-radius:50%;background:var(--color-bg);display:grid;place-items:center;font-size:13px;font-weight:700}
+.card{aspect-ratio:1.586;border-radius:16px;padding:20px;color:#fff;background:linear-gradient(135deg,var(--color-primary),#0B1220);display:flex;flex-direction:column;justify-content:space-between;font-family:var(--font-mono)}
+.goal{margin-top:14px}.goal span{display:flex;justify-content:space-between;font-size:14px}.bar{height:8px;border-radius:4px;background:var(--color-bg);margin-top:6px}.bar i{display:block;height:100%;border-radius:4px;background:var(--color-primary)}
+@media(max-width:1024px){main{grid-template-columns:1fr}}@media(max-width:560px){main{padding:16px}header{padding:14px 16px}}
+</style>
+</head>
+<body>
+<header><b>Ponte</b><span class="av" aria-label="Perfil">MS</span></header>
+<main>
+ <div style="display:grid;gap:24px">
+  <section class="c"><div class="bal"><div><small>Saldo em conta</small><div class="v n" id="saldo">R$ 4.218<span>,90</span></div><small class="pos">▲ + R$ 612,00 que no mês passado</small></div>
+   <button class="eye" aria-label="Ocultar saldo" onclick="var s=document.getElementById('saldo');var o=s.dataset.o!=='1';s.dataset.o=o?'1':'0';s.innerHTML=o?'R$ ••••':'R$ 4.218<span>,90</span>';this.setAttribute('aria-label',o?'Mostrar saldo':'Ocultar saldo')">◉</button></div>
+   <div class="btns"><button class="btn">Fazer Pix</button><button class="btn o">Pagar boleto</button><button class="btn o">Transferir</button></div></section>
+  <section class="c"><h2>Entradas e saídas</h2>
+   <div class="chart" role="img" aria-label="Seis meses de entradas e saídas; dezembro com mais entradas">
+    <div class="mo"><div><i class="in" style="height:70%"></i><i class="out" style="height:62%"></i></div>jul</div>
+    <div class="mo"><div><i class="in" style="height:72%"></i><i class="out" style="height:70%"></i></div>ago</div>
+    <div class="mo"><div><i class="in" style="height:68%"></i><i class="out" style="height:55%"></i></div>set</div>
+    <div class="mo"><div><i class="in" style="height:75%"></i><i class="out" style="height:66%"></i></div>out</div>
+    <div class="mo"><div><i class="in" style="height:74%"></i><i class="out" style="height:58%"></i></div>nov</div>
+    <div class="mo"><div><i class="in" style="height:92%"></i><i class="out" style="height:60%"></i></div>dez</div></div>
+   <div class="leg"><span>Entradas</span><span>Saídas</span></div></section>
+  <section class="c"><h2>Extrato</h2>
+   <div class="day">Hoje</div>
+   <div class="row"><span class="ic">M</span><span>Mercado Bom Preço<small>Débito</small></span><span class="mono neg">− R$ 186,40</span></div>
+   <div class="row"><span class="ic">P</span><span>Pix de Ana Souza<small>Pix recebido</small></span><span class="mono pos">+ R$ 80,00</span></div>
+   <div class="day">Ontem</div>
+   <div class="row"><span class="ic">S</span><span>Salário<small>TED</small></span><span class="mono pos">+ R$ 3.900,00</span></div>
+   <div class="row"><span class="ic">L</span><span>Conta de luz<small>Boleto</small></span><span class="mono neg">− R$ 142,17</span></div></section>
+ </div>
+ <div style="display:grid;gap:24px;align-content:start">
+  <section class="c"><h2>Cartão virtual</h2><div class="card" aria-label="Cartão virtual final 4417"><span>Ponte</span><span>•••• •••• •••• 4417</span><span style="display:flex;justify-content:space-between"><span>M SOUZA</span><span>12/29</span></span></div></section>
+  <section class="c"><h2>Metas</h2>
+   <div class="goal"><span><b>Viagem</b><span class="mono">R$ 2.100 / 5.000</span></span><div class="bar"><i style="width:42%"></i></div></div>
+   <div class="goal"><span><b>Reserva</b><span class="mono">R$ 7.800 / 10.000</span></span><div class="bar"><i style="width:78%"></i></div></div></section>
+  <p style="font-size:13px;color:var(--color-text-2);margin:0">Dados de demonstração.</p>
+ </div>
+</main>
+</body>
+</html>

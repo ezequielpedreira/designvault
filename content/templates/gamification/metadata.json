@@ -1,0 +1,54 @@
+{
+  "id": "tpl_gamification",
+  "slug": "gamification",
+  "status": "published",
+  "version": "1.0.0",
+  "createdAt": "2026-12-06",
+  "updatedAt": "2026-12-06",
+  "license": "MIT — estilo original do DesignVault",
+  "popularity": 0,
+  "name": "Gamification",
+  "category": "aplicacoes",
+  "description": "Jogo de verdade: índigo profundo, XP amarelo, botões 3D que afundam, sequências de dias, conquistas e ranking. Divertido sem virar bagunça.",
+  "tags": [
+    "jogo",
+    "xp",
+    "conquistas",
+    "streak"
+  ],
+  "appTypes": [
+    "gamification",
+    "education",
+    "mobile"
+  ],
+  "visualStyles": [
+    "playful",
+    "colorful",
+    "dark",
+    "3d"
+  ],
+  "theme": "dark",
+  "features": [
+    "Barra de XP e níveis",
+    "Sequência de dias (streak)",
+    "Medalhas e ranking",
+    "Botões com profundidade de 6 px"
+  ],
+  "recommendedFor": [
+    "Plataformas de estudo",
+    "Apps de hábitos e saúde",
+    "Comunidades e desafios"
+  ],
+  "references": [
+    {
+      "title": "Interfaces de jogos casuais e apps de idiomas",
+      "purpose": "Feedback de progresso e recompensa"
+    }
+  ],
+  "previews": [
+    {
+      "variant": "landing",
+      "path": "/previews/gamification/landing.html"
+    }
+  ]
+}

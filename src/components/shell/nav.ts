@@ -19,7 +19,7 @@ export type NavItem = {
 
 export const NAV: NavItem[] = [
   { href: "/explore", label: "Explore", icon: Compass },
-  { href: "/builder", label: "Prompt Builder", icon: Wand2, soon: "V1" },
+  { href: "/builder", label: "Prompt Builder", icon: Wand2 },
   { href: "/components", label: "Components", icon: Blocks, soon: "V2" },
   {
     href: "/playground",

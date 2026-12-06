@@ -1,0 +1,53 @@
+{
+  "id": "tpl_healthcare",
+  "slug": "healthcare",
+  "status": "published",
+  "version": "1.0.0",
+  "createdAt": "2026-12-06",
+  "updatedAt": "2026-12-06",
+  "license": "MIT — estilo original do DesignVault",
+  "popularity": 0,
+  "name": "Healthcare",
+  "category": "segmentos",
+  "description": "Clínica serena: verde-água e branco, cantos suaves, muito espaço e linguagem acolhedora. Agendamento e informação sem ansiedade.",
+  "tags": [
+    "saúde",
+    "clínica",
+    "calmo",
+    "acessível"
+  ],
+  "appTypes": [
+    "landing",
+    "dashboard",
+    "mobile"
+  ],
+  "visualStyles": [
+    "light",
+    "minimal",
+    "corporate"
+  ],
+  "theme": "light",
+  "features": [
+    "Fluxo de agendamento em passos",
+    "Tipografia grande e legível",
+    "Paleta calma com um acento quente",
+    "Foco forte em acessibilidade"
+  ],
+  "recommendedFor": [
+    "Clínicas e consultórios",
+    "Telemedicina",
+    "Planos de saúde e farmácias"
+  ],
+  "references": [
+    {
+      "title": "Sinalização hospitalar e materiais de orientação ao paciente",
+      "purpose": "Clareza, calma e legibilidade"
+    }
+  ],
+  "previews": [
+    {
+      "variant": "landing",
+      "path": "/previews/healthcare/landing.html"
+    }
+  ]
+}

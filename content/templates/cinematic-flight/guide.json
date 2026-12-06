@@ -1,0 +1,68 @@
+{
+  "atmosphere": "Um documentário de viagem: a câmera desce de cima da serra, passa entre araucárias e chega a um lago com chalés acendendo as janelas enquanto o sol se põe. Serifa elegante sobre a paisagem.",
+  "objective": "Contar a experiência de um lugar como uma viagem, terminando numa reserva concreta.",
+  "principles": [
+    "A rolagem é a câmera; nada de rolagem que não mova algo",
+    "Um capítulo por vez na tela, sempre embaixo à esquerda",
+    "Luz conta a passagem do tempo",
+    "Depois do voo, página normal e rápida"
+  ],
+  "hierarchy": [
+    "Nome do lugar em hero",
+    "Capítulos numerados com título h2 e duas linhas",
+    "Preços e reserva após o voo"
+  ],
+  "layout": [
+    "Canvas fixo de tela cheia, seção de 520svh controlando o voo",
+    "Véu escuro no terço inferior para o texto",
+    "Cabeçalho fica sólido quando o voo termina"
+  ],
+  "components": [
+    {
+      "name": "Capítulo",
+      "spec": "Bloco fixo com número, título h2 e parágrafo; aparece com fade e 24 px de subida."
+    },
+    {
+      "name": "Barra de progresso",
+      "spec": "Linha ochre de 3 px no topo indicando o avanço do voo."
+    },
+    {
+      "name": "Card de chalé",
+      "spec": "Borda 1 px, raio card, nome em display, preço com 'a partir de'."
+    },
+    {
+      "name": "Formulário de reserva",
+      "spec": "Datas e chalé; envio monta link de WhatsApp com a mensagem pronta.",
+      "states": "mensagem pronta aparece em região aria-live."
+    },
+    {
+      "name": "Botão",
+      "spec": "Pílula cream com texto ink, 48 px."
+    }
+  ],
+  "motion": [
+    "Câmera segue a curva com suavização de 6% por quadro",
+    "Cor do céu, neblina e sol interpolam da manhã à tarde"
+  ],
+  "responsive": [
+    "No celular o campo de visão abre para 68° e o hero cai para 56 px",
+    "Pixel ratio limitado a 2"
+  ],
+  "accessibility": [
+    "Com movimento reduzido a câmera pula direto para a posição",
+    "Sem WebGL, todos os capítulos aparecem como texto"
+  ],
+  "dos": [
+    "Usar fotos reais nos cards de chalé quando houver",
+    "Manter os capítulos curtos"
+  ],
+  "donts": [
+    "Texto longo durante o voo",
+    "Mais de cinco capítulos",
+    "Esconder preço"
+  ],
+  "implementation": [
+    "Three.js r128 via CDN; terreno com PlaneGeometry deslocada por senos",
+    "Este template não usa o theme.css: cores no bloco MARCA do HTML"
+  ]
+}

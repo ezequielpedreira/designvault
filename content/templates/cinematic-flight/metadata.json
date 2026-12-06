@@ -1,0 +1,53 @@
+{
+  "id": "tpl_cinematic_flight",
+  "slug": "cinematic-flight",
+  "status": "published",
+  "version": "1.0.0",
+  "createdAt": "2026-12-06",
+  "updatedAt": "2026-12-06",
+  "license": "MIT — estilo original do DesignVault",
+  "popularity": 0,
+  "name": "Cinematic Flight",
+  "category": "3d-camadas",
+  "description": "Um voo de drone por um vale 3D que desce enquanto a pessoa rola; a luz vai da manhã ao pôr do sol e cada capítulo do texto aparece no caminho.",
+  "tags": [
+    "3d",
+    "three.js",
+    "scroll",
+    "storytelling"
+  ],
+  "appTypes": [
+    "landing",
+    "local-business"
+  ],
+  "visualStyles": [
+    "3d",
+    "editorial",
+    "light"
+  ],
+  "theme": "light",
+  "features": [
+    "Terreno low-poly gerado em Three.js",
+    "Câmera em curva controlada pela rolagem",
+    "Luz e neblina mudam com o progresso",
+    "Capítulos de texto sincronizados",
+    "Reserva que monta mensagem de WhatsApp"
+  ],
+  "recommendedFor": [
+    "Pousadas e turismo",
+    "Condomínios e loteamentos",
+    "Vinícolas e eventos ao ar livre"
+  ],
+  "references": [
+    {
+      "title": "Banco de templates 3D do próprio DesignVault",
+      "purpose": "Template original criado para o acervo"
+    }
+  ],
+  "previews": [
+    {
+      "variant": "landing",
+      "path": "/previews/cinematic-flight/landing.html"
+    }
+  ]
+}

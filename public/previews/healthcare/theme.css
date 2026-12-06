@@ -1,0 +1,56 @@
+/* Healthcare — gerado de tokens.json pelo DesignVault */
+@import url("https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap");
+
+:root {
+  color-scheme: light;
+  --color-bg: #F4F8F8;
+  --color-surface: #FFFFFF;
+  --color-ink: #12343B;
+  --color-text-2: #4A646A;
+  --color-primary: #0F7C8C;
+  --color-soft: #E3F1EF;
+  --color-warm: #F2A65A;
+  --color-alert: #B93D0C;
+  --color-border: #D7E5E6;
+  --font-display: Figtree, system-ui, sans-serif;
+  --font-body: Figtree, system-ui, sans-serif;
+  --text-display: 56px;
+  --leading-display: 1.08;
+  --weight-display: 700;
+  --tracking-display: -0.02em;
+  --text-h1: 36px;
+  --leading-h1: 1.15;
+  --weight-h1: 700;
+  --tracking-h1: -0.01em;
+  --text-h2: 22px;
+  --leading-h2: 1.3;
+  --weight-h2: 600;
+  --text-body: 18px;
+  --leading-body: 1.6;
+  --weight-body: 400;
+  --text-small: 15px;
+  --leading-small: 1.45;
+  --weight-small: 500;
+  --space-1: 8px;
+  --space-2: 12px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 48px;
+  --space-7: 64px;
+  --space-8: 96px;
+  --radius-control: 12px;
+  --radius-card: 20px;
+  --radius-pill: 999px;
+  --shadow-card: 0 2px 12px #12343B0f;
+  --duration-fast: 150ms;
+  --duration-base: 280ms;
+  --ease: ease-out;
+  --grid-columns: 12;
+  --grid-gutter: 24px;
+  --container: 1160px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

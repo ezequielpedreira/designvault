@@ -1,0 +1,59 @@
+/* Refined Dark SaaS — gerado de tokens.json pelo DesignVault */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono&display=swap");
+
+:root {
+  color-scheme: dark;
+  --color-bg: #0B0C0E;
+  --color-surface: #141518;
+  --color-surface-2: #1B1D21;
+  --color-border: #26282D;
+  --color-text: #EDEEF0;
+  --color-text-2: #9A9CA3;
+  --color-accent: #5E9EFF;
+  --color-success: #3DD68C;
+  --color-danger: #FF6369;
+  --font-display: Inter, system-ui, sans-serif;
+  --font-body: Inter, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --text-display: 64px;
+  --leading-display: 1.02;
+  --weight-display: 600;
+  --tracking-display: -0.035em;
+  --text-h1: 36px;
+  --leading-h1: 1.1;
+  --weight-h1: 600;
+  --tracking-h1: -0.025em;
+  --text-h2: 22px;
+  --leading-h2: 1.25;
+  --weight-h2: 600;
+  --tracking-h2: -0.01em;
+  --text-body: 15px;
+  --leading-body: 1.55;
+  --weight-body: 400;
+  --text-small: 13px;
+  --leading-small: 1.4;
+  --weight-small: 400;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-panel: 16px;
+  --shadow-pop: 0 12px 32px -12px #000000cc;
+  --shadow-ring: 0 0 0 1px #26282D;
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --ease: cubic-bezier(.2,.7,.2,1);
+  --grid-columns: 12;
+  --grid-gutter: 24px;
+  --container: 1200px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

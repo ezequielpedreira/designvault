@@ -6,7 +6,7 @@ Ao fim de cada fase: `npm run lint && npm run typecheck && npm test && npm run b
 | Fase | Entrega de produto | Status |
 |---|---|---|
 | 1 — Fundação | base da V1 | Concluída em 2026-12-06 |
-| 2 — Catálogo + Builder básico | fecha a V1 | Próxima |
+| 2 — Catálogo + Builder básico | fecha a V1 | Concluída em 2026-12-06 (falta só o deploy) |
 | 3 — Componentes | V2 | Backlog |
 | 4 — Personalização | V3 | Backlog |
 | 5 — Persistência | V4 | Backlog |
@@ -28,15 +28,21 @@ Ao fim de cada fase: `npm run lint && npm run typecheck && npm test && npm run b
 - [x] Páginas "Em breve" para módulos futuros, ligadas ao Roadmap
 
 ## Fase 2 — Catálogo + Builder básico (fecha a V1)
-- [ ] Motor de exportação: DESIGN.md, tokens.json, theme.css, Tailwind a partir de tokens.json
-- [ ] 12 estilos completos: Swiss International, Editorial Magazine, Brutalism, Refined Dark SaaS, Bento Grid, Developer Dashboard, Glassmorphism, Claymorphism, Retro Futurism, Fintech, Healthcare, Gamification
-- [ ] 5 estilos 3D com DESIGN.md, PROMPT.md e tokens (diorama, voo, objeto de partículas, túnel, isométrico)
-- [ ] Previews HTML isolados (landing; dashboard quando aplicável)
-- [ ] Explore: busca, filtros com contagem, ordenação, cards com Copy Prompt e View Demo, favoritos locais
-- [ ] Página do template com 6 abas e viewport desktop/tablet/mobile, tema, tela cheia
-- [ ] Motor de prompt determinístico + Builder básico (template, objetivo, tipo, modo, stack, ferramenta; Quick e Detailed)
-- [ ] Testes do motor de prompt e dos exportadores
-- [ ] Deploy na Vercel (gratuito)
+- [x] Motor de exportação: DESIGN.md, tokens.json, theme.css, Tailwind a partir de tokens.json
+- [x] 12 estilos completos: Swiss International, Editorial Magazine, Brutalism, Refined Dark SaaS, Bento Grid, Developer Dashboard, Glassmorphism, Claymorphism, Retro Futurism, Fintech, Healthcare, Gamification
+- [x] 5 estilos 3D com DESIGN.md, PROMPT.md e tokens (diorama, voo, objeto de partículas, túnel, isométrico)
+- [x] Previews HTML isolados (landing; dashboard quando aplicável)
+- [x] Explore: busca, filtros com contagem, ordenação, cards com Copy Prompt e View Demo, favoritos locais
+- [x] Página do template com 6 abas e viewport desktop/tablet/mobile, tema, tela cheia
+- [x] Motor de prompt determinístico + Builder básico (template, objetivo, tipo, modo, stack, ferramenta; Quick e Detailed)
+- [x] Testes do motor de prompt e dos exportadores
+- [ ] Deploy na Vercel (gratuito) — aguardando aprovação do dono
+
+### Notas da Fase 2
+- Cada template tem `guide.json` (regras de composição) além de `tokens.json`; DESIGN.md, PROMPT.md e theme.css são **gerados** por `npm run content` e um teste falha se estiverem desatualizados.
+- Ordenação por popularidade ficou fora: não há dado real de uso até a V4. Ordens disponíveis: recentes, A a Z, favoritos.
+- Engineering Prompt aparece no Builder marcado como V5.
+- O preview do Floating Diorama usa uma marca fictícia (Ponto Obra) no lugar da marca real do cliente.
 
 ## Fase 3 — Componentes (V2)
 - [ ] Ler licenças de React Bits, Magic UI, Aceternity, 21st.dev antes de qualquer uso

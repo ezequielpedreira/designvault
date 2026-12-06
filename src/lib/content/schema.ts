@@ -60,6 +60,8 @@ export const tokensSchema = z.object({
       body: z.string(),
       mono: z.string().optional(),
     }),
+    /** URL de Google Fonts (ou outra CDN de fontes livres) usada pelos previews e pelo prompt. */
+    import: z.url().optional(),
     scale: z
       .array(
         z.object({
@@ -86,11 +88,36 @@ export const tokensSchema = z.object({
   }),
 });
 
+export const guideSchema = z.object({
+  atmosphere: z.string().min(40),
+  objective: z.string().min(20),
+  principles: z.array(z.string()).min(3),
+  hierarchy: z.array(z.string()).min(2),
+  layout: z.array(z.string()).min(2),
+  components: z
+    .array(
+      z.object({
+        name: z.string(),
+        spec: z.string(),
+        states: z.string().optional(),
+      }),
+    )
+    .min(4),
+  motion: z.array(z.string()).min(1),
+  responsive: z.array(z.string()).min(2),
+  accessibility: z.array(z.string()).min(2),
+  dos: z.array(z.string()).min(2),
+  donts: z.array(z.string()).min(2),
+  implementation: z.array(z.string()).min(2),
+});
+
 export type TemplateMetadata = z.infer<typeof metadataSchema>;
+export type DesignGuide = z.infer<typeof guideSchema>;
 export type DesignTokens = z.infer<typeof tokensSchema>;
 
 export type Template = TemplateMetadata & {
   tokens: DesignTokens;
+  guide: DesignGuide;
   designMd: string;
   promptMd: string;
 };

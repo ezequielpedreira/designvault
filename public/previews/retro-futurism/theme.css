@@ -1,0 +1,57 @@
+/* Retro Futurism — gerado de tokens.json pelo DesignVault */
+@import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Space+Grotesk:wght@400;500&family=VT323&display=swap");
+
+:root {
+  color-scheme: dark;
+  --color-bg: #0F0A1E;
+  --color-surface: #1A1233;
+  --color-chrome: #ECEAF5;
+  --color-chrome-2: #B3ACCF;
+  --color-orange: #FF8A3D;
+  --color-magenta: #E0418C;
+  --color-teal: #2EC4B6;
+  --color-grid: #6B4FD8;
+  --font-display: Orbitron, system-ui, sans-serif;
+  --font-body: "Space Grotesk", system-ui, sans-serif;
+  --font-mono: VT323, ui-monospace, monospace;
+  --text-display: 84px;
+  --leading-display: 0.95;
+  --weight-display: 800;
+  --tracking-display: 0.02em;
+  --text-h1: 44px;
+  --leading-h1: 1.05;
+  --weight-h1: 800;
+  --tracking-h1: 0.02em;
+  --text-h2: 22px;
+  --leading-h2: 1.2;
+  --weight-h2: 600;
+  --tracking-h2: 0.06em;
+  --text-body: 17px;
+  --leading-body: 1.55;
+  --weight-body: 400;
+  --text-terminal: 22px;
+  --leading-terminal: 1.2;
+  --weight-terminal: 400;
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 48px;
+  --space-6: 64px;
+  --space-7: 96px;
+  --space-8: 128px;
+  --radius-chip: 4px;
+  --radius-pill: 999px;
+  --shadow-neon-orange: 0 0 24px #FF8A3D80;
+  --shadow-neon-magenta: 0 0 24px #E0418C80;
+  --duration-grid: 6s;
+  --duration-base: 220ms;
+  --ease: cubic-bezier(.2,.8,.2,1);
+  --grid-columns: 12;
+  --grid-gutter: 24px;
+  --container: 1200px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

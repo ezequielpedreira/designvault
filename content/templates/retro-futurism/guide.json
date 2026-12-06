@@ -1,0 +1,69 @@
+{
+  "atmosphere": "Pôr do sol sintético: céu roxo profundo, um sol de faixas laranja e magenta afundando num horizonte, chão de grade neon correndo em perspectiva. Títulos largos e cromados.",
+  "objective": "Criar impacto e nostalgia para lançamentos e eventos, com informação ainda fácil de achar.",
+  "principles": [
+    "O sol e a grade ficam só no hero; o resto da página é calmo em surface",
+    "Cromado (gradiente chrome → chrome-2) só em títulos display",
+    "Laranja para ação, magenta para destaque, teal para contraste raro",
+    "Fonte de terminal para datas, contadores e rótulos"
+  ],
+  "hierarchy": [
+    "Display cromado com espaçamento largo",
+    "Subtítulo em terminal laranja",
+    "Corpo em Space Grotesk claro"
+  ],
+  "layout": [
+    "Hero de altura total com horizonte a 58% da tela",
+    "Seções seguintes em grid de 3 cards surface",
+    "Linha do horizonte em magenta com brilho"
+  ],
+  "components": [
+    {
+      "name": "Sol",
+      "spec": "Círculo com gradiente vertical orange → magenta e faixas horizontais recortadas com mask (repeating-linear-gradient)."
+    },
+    {
+      "name": "Grade",
+      "spec": "Plano com linhas grid em perspectiva (transform: rotateX(70deg)) e movimento contínuo em direção à tela."
+    },
+    {
+      "name": "Botão",
+      "spec": "Pílula com borda 2 px orange, texto chrome, sombra neon-orange.",
+      "states": "hover preenche com orange e texto bg; foco com anel teal."
+    },
+    {
+      "name": "Card",
+      "spec": "Fundo surface, borda 1 px grid, raio chip, título em h2 maiúsculo."
+    },
+    {
+      "name": "Contador",
+      "spec": "Números em terminal 48 px laranja com separador piscando."
+    }
+  ],
+  "motion": [
+    "Grade avança em loop de 6 s",
+    "Brilho neon pulsa levemente no hover"
+  ],
+  "responsive": [
+    "No mobile o sol diminui e a grade fica estática se pesar",
+    "Display cai para 44 px e reduz o espaçamento entre letras"
+  ],
+  "accessibility": [
+    "Chrome sobre bg com 16:1",
+    "Texto do corpo nunca em gradiente",
+    "Grade e pulsos desligados com movimento reduzido"
+  ],
+  "dos": [
+    "Usar a grade e o sol uma vez só",
+    "Escrever rótulos em terminal"
+  ],
+  "donts": [
+    "Neon em textos longos",
+    "Mais de três cores de neon numa tela",
+    "Orbitron em parágrafo"
+  ],
+  "implementation": [
+    "Texto cromado com background-clip: text e fallback em chrome sólido",
+    "Grade como background de linhas com animação de background-position"
+  ]
+}

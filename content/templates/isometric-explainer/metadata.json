@@ -1,0 +1,53 @@
+{
+  "id": "tpl_isometric_explainer",
+  "slug": "isometric-explainer",
+  "status": "published",
+  "version": "1.0.0",
+  "createdAt": "2026-12-06",
+  "updatedAt": "2026-12-06",
+  "license": "MIT — estilo original do DesignVault",
+  "popularity": 0,
+  "name": "Isometric Explainer",
+  "category": "3d-camadas",
+  "description": "O bairro ou o processo em maquete isométrica: cada passo acende uma parte da cena, com pulsos de luz correndo pelo caminho do serviço.",
+  "tags": [
+    "isométrico",
+    "svg",
+    "explicativo",
+    "passos"
+  ],
+  "appTypes": [
+    "landing",
+    "local-business",
+    "saas"
+  ],
+  "visualStyles": [
+    "3d",
+    "colorful",
+    "corporate"
+  ],
+  "theme": "light",
+  "features": [
+    "Cena isométrica em SVG gerada por código",
+    "Passos que destacam partes da cena",
+    "Pulsos animados no caminho",
+    "Planos e consulta de CEP"
+  ],
+  "recommendedFor": [
+    "Provedores de internet e energia",
+    "Logística e saneamento",
+    "Serviços técnicos com etapas"
+  ],
+  "references": [
+    {
+      "title": "Banco de templates 3D do próprio DesignVault",
+      "purpose": "Template original criado para o acervo"
+    }
+  ],
+  "previews": [
+    {
+      "variant": "landing",
+      "path": "/previews/isometric-explainer/landing.html"
+    }
+  ]
+}

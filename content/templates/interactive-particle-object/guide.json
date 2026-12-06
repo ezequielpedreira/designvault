@@ -1,0 +1,68 @@
+{
+  "atmosphere": "Cor chapada e quente de ponta a ponta, e no meio dela um objeto vivo feito de pontos creme e azul-elétrico que respira, foge do cursor e se reorganiza em formas que explicam o produto.",
+  "objective": "Transformar uma ideia abstrata (dinheiro, dados, rede) em algo que a pessoa pode tocar.",
+  "principles": [
+    "Uma cor de campo domina a página inteira",
+    "O objeto 3D é a única ilustração",
+    "Cada capítulo corresponde a uma forma",
+    "Texto preto direto sobre o campo"
+  ],
+  "hierarchy": [
+    "Título display enorme à esquerda",
+    "Etiquetas creme acima dos títulos de capítulo",
+    "Plano em destaque em electric"
+  ],
+  "layout": [
+    "Canvas fixo à direita no desktop e no topo no mobile",
+    "Capítulos de 100svh rolam por cima",
+    "Página final em cartão creme com cantos de 32 px"
+  ],
+  "components": [
+    {
+      "name": "Objeto de partículas",
+      "spec": "Points com ShaderMaterial; atributos de posição para cada forma; mistura por uniforme."
+    },
+    {
+      "name": "Etiqueta",
+      "spec": "Pílula creme com texto ink 14 px."
+    },
+    {
+      "name": "Botão",
+      "spec": "Pílula ink com texto creme, 50 px.",
+      "states": "foco com anel electric."
+    },
+    {
+      "name": "Card de plano",
+      "spec": "Borda 1,5 px, raio card, preço grande; destaque em electric com texto branco."
+    },
+    {
+      "name": "Dúvida",
+      "spec": "details/summary com fio entre itens e alvo de 44 px."
+    }
+  ],
+  "motion": [
+    "Esfera gira devagar e respira",
+    "Mudança de forma suave pela rolagem",
+    "Pontos se afastam do cursor num raio de 1,1 unidade"
+  ],
+  "responsive": [
+    "No mobile, 60% das partículas e canvas com 58% da altura",
+    "Texto ganha fundo do campo para ler por cima dos pontos"
+  ],
+  "accessibility": [
+    "Sem animação de respiração e giro com movimento reduzido",
+    "Canvas com aria-label; conteúdo todo em HTML"
+  ],
+  "dos": [
+    "Ligar cada forma a uma mensagem",
+    "Testar desempenho num celular simples"
+  ],
+  "donts": [
+    "Mais de 10 mil pontos no celular",
+    "Segunda ilustração competindo com o objeto"
+  ],
+  "implementation": [
+    "Three.js r128 via CDN com ShaderMaterial próprio",
+    "Este template não usa o theme.css: cores no bloco MARCA do HTML"
+  ]
+}

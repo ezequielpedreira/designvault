@@ -61,6 +61,7 @@ Fora da V1: login, banco de dados, Admin Studio, coleções, histórico de promp
 | 6 | "Referências originais" vs "não copiar conteúdo proprietário" | Referência = nome + link + o que inspirou; nunca imagem, texto ou código de terceiros |
 | 7 | 12 estilos completos vs 5 templates 3D já existentes | Os 5 entram como categoria "3D e camadas", publicados só depois de ganharem DESIGN.md, PROMPT.md e tokens |
 | 8 | Fases técnicas (1–6) vs versões de produto (V1–V6) | Fases 1–2 entregam a V1; ROADMAP.md acompanha fases, PRODUCT_ROADMAP.md acompanha versões |
+| 10 | Ordenar por popularidade sem dado real de uso | Fica para a V4 (quando houver contagem de uso); V1 ordena por recentes, A a Z e favoritos |
 | 9 | Paleta sugerida #8B5CF6 com texto branco tem contraste 4,2:1 | Botão primário usa #7C3AED (5,7:1); #8B5CF6 e #A78BFA ficam para destaques e links no escuro |
 
 ## 8. Critérios de aceitação da V1

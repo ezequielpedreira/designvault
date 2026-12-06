@@ -5,6 +5,7 @@ import {
   metadataSchema,
   roadmapSchema,
   tokensSchema,
+  guideSchema,
   type Catalog,
   type Roadmap,
   type Template,
@@ -71,6 +72,11 @@ export function loadTemplates(
       throw new ContentError(
         `${slug}/tokens.json: ${tokens.error.issues.map((i) => `${i.path.join(".")} ${i.message}`).join("; ")}`,
       );
+    const guide = guideSchema.safeParse(readJson(join(base, "guide.json")));
+    if (!guide.success)
+      throw new ContentError(
+        `${slug}/guide.json: ${guide.error.issues.map((i) => `${i.path.join(".")} ${i.message}`).join("; ")}`,
+      );
     if (meta.data.status !== "published") {
       out.skipped.push({ slug, reason: `status ${meta.data.status}` });
       continue;
@@ -85,6 +91,7 @@ export function loadTemplates(
     out.templates.push({
       ...meta.data,
       tokens: tokens.data,
+      guide: guide.data,
       designMd: readFileSync(join(base, "DESIGN.md"), "utf8"),
       promptMd: readFileSync(join(base, "PROMPT.md"), "utf8"),
     });

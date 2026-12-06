@@ -1,0 +1,59 @@
+/* Gamification — gerado de tokens.json pelo DesignVault */
+@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap");
+
+:root {
+  color-scheme: dark;
+  --color-bg: #1B1442;
+  --color-surface: #2A2063;
+  --color-surface-2: #372A80;
+  --color-ink: #FFFFFF;
+  --color-ink-2: #C7BFF2;
+  --color-xp: #FFD23F;
+  --color-success: #3DDC97;
+  --color-danger: #FF5470;
+  --color-accent: #9E8AFF;
+  --color-streak: #FF8C42;
+  --color-depth: #0F0A2E;
+  --font-display: Fredoka, system-ui, sans-serif;
+  --font-body: Nunito, system-ui, sans-serif;
+  --text-display: 64px;
+  --leading-display: 1;
+  --weight-display: 700;
+  --text-h1: 36px;
+  --leading-h1: 1.1;
+  --weight-h1: 700;
+  --text-h2: 22px;
+  --leading-h2: 1.25;
+  --weight-h2: 600;
+  --text-body: 16px;
+  --leading-body: 1.5;
+  --weight-body: 700;
+  --text-small: 13px;
+  --leading-small: 1.35;
+  --weight-small: 800;
+  --tracking-small: 0.03em;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --radius-control: 16px;
+  --radius-card: 22px;
+  --radius-pill: 999px;
+  --shadow-press: 0 6px 0 #0F0A2E;
+  --shadow-press-down: 0 2px 0 #0F0A2E;
+  --shadow-glow-xp: 0 0 24px #FFD23F66;
+  --duration-pop: 220ms;
+  --duration-fill: 700ms;
+  --ease: cubic-bezier(.34,1.56,.64,1);
+  --grid-columns: 12;
+  --grid-gutter: 16px;
+  --container: 1120px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

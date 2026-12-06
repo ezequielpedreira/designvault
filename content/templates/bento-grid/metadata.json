@@ -1,0 +1,54 @@
+{
+  "id": "tpl_bento_grid",
+  "slug": "bento-grid",
+  "status": "published",
+  "version": "1.0.0",
+  "createdAt": "2026-12-06",
+  "updatedAt": "2026-12-06",
+  "license": "MIT — estilo original do DesignVault",
+  "popularity": 0,
+  "name": "Bento Grid",
+  "category": "saas-produtividade",
+  "description": "Mosaico de blocos de tamanhos diferentes com cantos bem arredondados, cada um contando uma coisa. Funciona claro e escuro.",
+  "tags": [
+    "bento",
+    "mosaico",
+    "cards",
+    "produto"
+  ],
+  "appTypes": [
+    "landing",
+    "saas",
+    "portfolio"
+  ],
+  "visualStyles": [
+    "minimal",
+    "colorful",
+    "light",
+    "dark"
+  ],
+  "theme": "both",
+  "features": [
+    "Grid de 4 colunas com blocos 1x1, 2x1 e 2x2",
+    "Raio de 24 px",
+    "Um acento laranja e dois de apoio",
+    "Tema claro e escuro"
+  ],
+  "recommendedFor": [
+    "Página de funcionalidades",
+    "Apresentação de produto",
+    "Portfólio pessoal"
+  ],
+  "references": [
+    {
+      "title": "Marmitas bentô",
+      "purpose": "Compartimentos de tamanhos diferentes que formam um conjunto"
+    }
+  ],
+  "previews": [
+    {
+      "variant": "landing",
+      "path": "/previews/bento-grid/landing.html"
+    }
+  ]
+}

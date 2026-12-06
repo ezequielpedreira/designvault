@@ -1,0 +1,69 @@
+{
+  "atmosphere": "Uma galeria escura onde as fotos flutuam em fila e vêm até você. Cada obra pinta a sala com sua própria cor. Serifa clássica fina nas legendas.",
+  "objective": "Mostrar um portfólio como uma visita, um projeto por vez, com o detalhe a um clique.",
+  "principles": [
+    "A imagem é sempre a protagonista",
+    "Uma legenda por vez, grande, com contador",
+    "Fundo herda a cor do projeto atual",
+    "Fora do túnel, página clara e calma"
+  ],
+  "hierarchy": [
+    "Nome do projeto em display",
+    "Lugar e ano em small",
+    "Contador 01 / 08 à direita"
+  ],
+  "layout": [
+    "Palco preso de 100svh com perspectiva de 900 px",
+    "Fotos alternam esquerda e direita do centro",
+    "Seções seguintes em duas colunas"
+  ],
+  "components": [
+    {
+      "name": "Foto do túnel",
+      "spec": "Botão com imagem 4:5, posicionado com translate3d e opacidade pela distância."
+    },
+    {
+      "name": "Legenda",
+      "spec": "Display + linha de lugar e ano, contador tabular."
+    },
+    {
+      "name": "Modal de projeto",
+      "spec": "Tela escura com imagem grande e texto; fecha com Esc e devolve o foco.",
+      "states": "foco preso no modal enquanto aberto."
+    },
+    {
+      "name": "Pacote",
+      "spec": "Linha com nome em display 32 px, preço e descrição, separada por fio."
+    },
+    {
+      "name": "Contato",
+      "spec": "E-mail em display gigante sublinhado em faixa ink."
+    }
+  ],
+  "motion": [
+    "Câmera avança pela rolagem com suavização",
+    "Troca de cor do fundo em 800 ms"
+  ],
+  "responsive": [
+    "No mobile, fotos com 62% da largura e menos deslocamento lateral",
+    "Modal vira coluna única com rolagem"
+  ],
+  "accessibility": [
+    "Fotos são botões com rótulo do projeto",
+    "Modal com role=dialog, aria-modal e Esc",
+    "Com movimento reduzido, o túnel pula sem suavização"
+  ],
+  "dos": [
+    "Usar fotos reais em boa resolução",
+    "Limitar a 8–12 projetos no túnel"
+  ],
+  "donts": [
+    "Texto sobre as fotos",
+    "Mais de 15 projetos no túnel",
+    "Fundo fixo de uma cor só"
+  ],
+  "implementation": [
+    "CSS 3D puro: perspective no palco e transform-style: preserve-3d",
+    "Este template não usa o theme.css: cores no bloco MARCA do HTML"
+  ]
+}

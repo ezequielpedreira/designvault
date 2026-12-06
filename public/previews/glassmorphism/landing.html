@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glassmorphism · preview</title>
+<link rel="stylesheet" href="theme.css">
+<style>
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--color-bg);color:var(--color-text);font:400 var(--text-body)/var(--leading-body) var(--font-body);overflow-x:clip;min-height:100vh}
+:focus-visible{outline:2px solid var(--color-accent);outline-offset:3px}
+.glow{position:fixed;border-radius:50%;filter:blur(80px);opacity:.75;pointer-events:none;animation:d var(--duration-drift) ease-in-out infinite alternate}
+.g1{width:46vw;height:46vw;background:var(--color-glow-1);left:-10vw;top:-12vw}.g2{width:38vw;height:38vw;background:var(--color-glow-2);right:-8vw;top:18vh;animation-delay:-6s}.g3{width:30vw;height:30vw;background:var(--color-glow-3);left:30vw;bottom:-14vw;animation-delay:-12s}
+@keyframes d{to{transform:translate(4vw,3vh) scale(1.08)}}
+.glass{background:var(--color-glass);border:1px solid var(--color-stroke);border-radius:var(--radius-panel);box-shadow:var(--shadow-glass),var(--shadow-inner)}
+@supports (backdrop-filter:blur(1px)){.glass{backdrop-filter:blur(24px) saturate(140%);-webkit-backdrop-filter:blur(24px) saturate(140%)}}
+@supports not (backdrop-filter:blur(1px)){.glass{background:#1A2140}}
+.w{position:relative;max-width:var(--container);margin:0 auto;padding:0 20px}
+nav{margin-top:16px}nav .glass{display:flex;justify-content:space-between;align-items:center;padding:10px 12px 10px 20px;border-radius:var(--radius-pill)}nav b{font-weight:700}
+.btn{display:inline-flex;align-items:center;height:48px;padding:0 22px;border-radius:var(--radius-pill);background:var(--color-accent);color:var(--color-bg);font-weight:600;text-decoration:none;border:0}
+.btn.g{background:var(--color-glass);color:var(--color-text);border:1px solid var(--color-stroke);height:40px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;padding:72px 0}
+.hero h1{font:700 clamp(40px,6vw,var(--text-display))/var(--leading-display) var(--font-display);letter-spacing:var(--tracking-display);margin:0 0 16px}.hero p{color:var(--color-text-2);font-size:18px;margin:0 0 26px;max-width:40ch}
+.stack{position:relative;height:420px}.player{position:absolute;inset:20px 40px auto 0;padding:24px}.cover{aspect-ratio:1;border-radius:18px;background:linear-gradient(140deg,var(--color-glow-1),var(--color-glow-2));margin-bottom:16px}
+.player b{font-size:var(--text-h2)}.player small{display:block;color:var(--color-text-2)}
+.prog{height:6px;border-radius:3px;background:var(--color-glass-strong);margin:16px 0 8px}.prog i{display:block;width:38%;height:100%;border-radius:3px;background:var(--color-accent)}
+.mini{position:absolute;right:0;bottom:10px;width:200px;padding:16px}.mini .v{font-size:var(--text-h1);font-weight:700}.mini small{color:var(--color-text-2)}
+.tog{display:flex;justify-content:space-between;align-items:center;margin-top:10px}.sw{width:44px;height:26px;border-radius:13px;background:var(--color-accent);position:relative}.sw::after{content:"";position:absolute;right:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:var(--shadow-glass)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--grid-gutter);padding-bottom:80px}.cards .glass{padding:24px}.cards h3{margin:0 0 6px;font-size:var(--text-h2)}.cards p{margin:0;color:var(--color-text-2)}
+@media(max-width:720px){.hero,.cards{grid-template-columns:1fr}.stack{height:auto;display:grid;gap:16px}.player,.mini{position:static;width:auto}.g3{display:none}.glass{backdrop-filter:blur(16px)}}
+@media (prefers-reduced-motion:reduce){.glow{animation:none}}
+</style>
+</head>
+<body>
+<div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
+<nav class="w"><div class="glass"><b>Aurea</b><a class="btn g" href="#">Entrar</a></div></nav>
+<section class="w hero">
+ <div><h1>Sua música, em qualquer cômodo.</h1><p>Uma fila só para a casa inteira, com o volume certo em cada caixa de som. App fictício de demonstração.</p><a class="btn" href="#">Baixar grátis</a></div>
+ <div class="stack">
+  <div class="glass player"><div class="cover" aria-hidden="true"></div><b>Maré Alta</b><small>Lúcia Rios · Ao vivo no Teatro</small><div class="prog" aria-label="38% tocado"><i></i></div><small>1:42 / 4:30</small></div>
+  <div class="glass mini"><small>Sala de estar</small><div class="v">62%</div><div class="tog"><small>Ligado</small><span class="sw" aria-hidden="true"></span></div></div>
+ </div>
+</section>
+<section class="w cards"><div class="glass"><h3>Multiambiente</h3><p>Agrupe caixas por cômodo em um toque.</p></div><div class="glass"><h3>Sem cabo</h3><p>Wi-Fi e Bluetooth, troca automática.</p></div><div class="glass"><h3>Modo noturno</h3><p>Volume baixa sozinho depois das 22h.</p></div></section>
+</body>
+</html>

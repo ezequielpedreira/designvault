@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="pre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ponto Obra Materiais</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: balcão de loja de bairro, direto, produto e telefone na frente.
+   IDEA: a loja da Rua das Palmeiras em miniatura, flutuando no céu da manhã entre nuvens.
+   PICTURE: maquete SVG da fachada preta e verde sobre um torrão de terra vermelha.
+   COLOUR and TYPE: verde do logo, preto da fachada, ouro do "Casa e Obra"; Archivo largo + Plex Mono.
+   LAYOUT: hero preso com saída na nuvem; depois departamentos, serviços, loja online, contato. */
+:root{color-scheme:light dark;--verde:#2DB34A;--verde-2:#16893A;--verde-3:#0D3F20;--preto:#0F1411;--ouro:#F2B400;--papel:#FAFBF6;--nevoa:#EEF3EA;
+--bg:light-dark(#FAFBF6,#0E1511);--bg-2:light-dark(#EEF3EA,#15201A);--ink:light-dark(#0F1411,#EEF3EA);--ink-2:light-dark(#3D4A42,#AFC0B5);--fio:light-dark(#0F141122,#EEF3EA22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Archivo",system-ui,sans-serif;overflow-x:clip}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13px;letter-spacing:.01em}
+.band{padding:clamp(48px,7vw,104px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h2{font-size:clamp(32px,4.6vw,52px);line-height:1.05;font-weight:620;font-variation-settings:"wdth" 104;letter-spacing:-.035em;margin:0 0 .4em;text-wrap:balance}
+a{color:inherit}:focus-visible{outline:3px solid var(--ouro);outline-offset:3px;border-radius:8px}
+html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:fixed;top:14px;left:50%;z-index:50;transform:translate(-50%,0);display:flex;gap:4px;padding:6px;border-radius:18px;background:color-mix(in srgb,var(--preto) 58%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:transform .45s cubic-bezier(.2,.7,.2,1),background .3s}
+.nav.some{transform:translate(-50%,-140%)}.nav.claro{background:color-mix(in srgb,var(--preto) 92%,transparent)}
+.nav a{color:#F3F7EE;text-decoration:none;font-size:15px;font-weight:480;padding:10px 14px;border-radius:12px;min-height:44px;display:flex;align-items:center;white-space:nowrap}
+@media (hover:hover){.nav a:hover{background:#ffffff1c}}
+@media(max-width:600px){.nav{left:8px;right:8px;transform:none;justify-content:space-between;top:8px}.nav.some{transform:translateY(-140%)}.nav a{font-size:13.5px;padding:10px 8px}}
+</style>
+<nav class="nav" id="nav" aria-label="Principal">
+  <a href="#departamentos">Produtos</a><a href="#servicos">Serviços</a><a href="#loja">Loja online</a><a href="#contato">Contato</a>
+</nav>
+
+<style>
+.hero{position:relative;height:200svh;background:var(--nevoa)}
+.palco{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--nevoa);isolation:isolate}
+.cam{position:absolute;inset:0;will-change:transform;pointer-events:none}
+.ceu{background:
+ radial-gradient(60% 50% at 88% 4%,#FFF4CF 0,#FFF4CF00 70%),
+ radial-gradient(80% 30% at 50% 70%,#F6EBD0aa 0,#F6EBD000 70%),
+ linear-gradient(#2A6FB0 0,#3E86C4 22%,#79AEDA 45%,#BFD9E4 64%,#E7F0E2 80%,var(--nevoa) 100%)}
+.serra{position:absolute;left:-5%;right:-5%;top:49%;height:12%;filter:blur(2px);opacity:.35;-webkit-mask:linear-gradient(#000 40%,#0000);mask:linear-gradient(#000 40%,#0000)}
+.faixa{position:absolute;left:-10%;right:-10%;height:120svh;background:linear-gradient(#0000,var(--nevoa) 18%,var(--nevoa));filter:blur(6px)}
+.nuvem{position:absolute;left:0;top:0;animation:deriva linear infinite;--de:-120%;--ate:100vw}
+.nuvem i{position:absolute;border-radius:50%;background:radial-gradient(circle at 42% 34%,#fff 0,#F8FAF6 46%,#D9E3E4 82%,#C5D3D9 100%)}
+.nuvem i.base{border-radius:50%/40%;background:linear-gradient(#F4F7F3,#D6E0E2)}
+.nuvem{filter:blur(1.5px)}.longe .nuvem{filter:blur(2px) saturate(.8);opacity:.85}.frente .nuvem{filter:blur(2.5px)}.muro .nuvem{filter:blur(10px)}
+@keyframes deriva{from{transform:translateX(var(--de))}to{transform:translateX(var(--ate))}}
+.ilha{position:absolute;left:50%;top:41%;width:min(56vw,86svh);transform:translate(-50%,-50%)}
+.ilha .flut{animation:flutua 7.5s ease-in-out infinite alternate}
+@keyframes flutua{from{transform:translateY(-.8%) rotate(-.3deg)}to{transform:translateY(.8%) rotate(.3deg)}}
+.ilha svg{display:block;width:100%;height:auto;overflow:visible}
+.ilha .bruma{position:absolute;left:10%;right:10%;bottom:-6%;height:34%;background:radial-gradient(closest-side,#F1F5EEd9,#F1F5EE00);filter:blur(12px)}
+.sombra{position:absolute;inset:0;pointer-events:none;background:
+ radial-gradient(38% 30% at 80% 82%,#0F141175,#0F141100 72%),
+ radial-gradient(50% 36% at 22% 82%,#0F141155,#0F141100 72%),
+ linear-gradient(#0F141100 58%,#0F141166)}
+.muro{transform:translateY(150%)}
+.veu{position:absolute;inset:0;background:var(--papel);opacity:0;pointer-events:none}
+.grao{position:fixed;inset:-50%;z-index:60;pointer-events:none;mix-blend-mode:soft-light;opacity:.3;animation:grao 1s steps(6) infinite}
+@keyframes grao{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-4%)}60%{transform:translate(-4%,-1%)}80%{transform:translate(3%,3%)}}
+@media(max-width:700px){.ilha{width:98vw;top:39%}}
+</style>
+<section class="hero" id="topo" aria-label="Ponto Obra Materiais">
+ <div class="palco" id="palco">
+  <div class="cam ceu" data-p=".05" data-s=".06">
+   <svg class="serra" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 L90 40 L170 58 L260 26 L350 50 L450 30 L540 56 L640 22 L740 48 L830 34 L920 52 L1000 38 L1000 100 L0 100Z" fill="#5E8CA8"/></svg>
+  </div>
+  <div class="cam longe" data-p=".18" data-s=".16" data-nuvens="longe"></div>
+  <div class="cam horiz" data-p=".34" data-s=".32" data-nuvens="horiz"><div class="faixa" style="top:74%"></div></div>
+  <div class="cam" data-p=".58" data-s=".6" id="camIlha">
+   <div class="ilha" id="ilha"><div class="flut">
+    <svg viewBox="0 0 600 540" role="img" aria-label="Maquete da loja Ponto Obra Materiais flutuando sobre um torrão de terra">
+     <defs>
+      <linearGradient id="terra" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B4562F"/><stop offset=".55" stop-color="#8A3C22"/><stop offset="1" stop-color="#5B2615"/></linearGradient>
+      <linearGradient id="grama" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4E9A35"/><stop offset="1" stop-color="#7CC24A"/></linearGradient>
+      <linearGradient id="lado" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2A5C8A" stop-opacity=".38"/><stop offset=".5" stop-color="#2A5C8A" stop-opacity="0"/></linearGradient>
+      <linearGradient id="nevoaBase" x1="0" y1="0" x2="0" y2="1"><stop offset=".6" stop-color="#EEF3EA" stop-opacity="0"/><stop offset="1" stop-color="#EEF3EA" stop-opacity=".85"/></linearGradient>
+      <linearGradient id="vidro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3D1"/><stop offset="1" stop-color="#F4D48C"/></linearGradient>
+      <linearGradient id="painel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3C6E9E"/><stop offset="1" stop-color="#173A5E"/></linearGradient>
+      <g id="pedra"><path d="M0 0 q10 -8 20 0 q4 12 -10 18 q-14 -4 -10 -18Z" fill="#6B3420"/></g>
+     </defs>
+     <!-- torrão -->
+     <path d="M60 330 Q300 300 540 330 Q520 380 470 410 Q420 470 330 515 Q300 530 280 512 Q190 470 130 412 Q80 380 60 330Z" fill="url(#terra)"/>
+     <path d="M90 352 Q300 334 510 352" stroke="#C86A3C" stroke-width="3" fill="none" opacity=".5"/>
+     <path d="M140 400 Q240 410 330 398 M180 440 Q260 452 360 438" stroke="#4A1E10" stroke-width="2" fill="none" opacity=".45"/>
+     <g stroke="#5A3018" stroke-width="3" fill="none" stroke-linecap="round" opacity=".9"><path d="M300 512 q-6 18 4 32"/><path d="M250 488 q-14 16 -10 34"/><path d="M360 474 q12 18 6 36"/><path d="M200 452 q-16 8 -20 26"/></g>
+     <use href="#pedra" x="230" y="500"/><use href="#pedra" x="378" y="482" transform="scale(1)"/><use href="#pedra" x="300" y="524" transform=""/>
+     <ellipse cx="300" cy="330" rx="240" ry="30" fill="url(#grama)"/>
+     <ellipse cx="300" cy="326" rx="232" ry="24" fill="#8ED05A" opacity=".5"/>
+     <ellipse cx="305" cy="322" rx="170" ry="12" fill="#1F3A1A" opacity=".35"/>
+     <!-- telhado: caixa d'água e painéis -->
+     <g><rect x="360" y="96" width="54" height="44" rx="8" fill="#2E7FC4"/><rect x="356" y="90" width="62" height="12" rx="6" fill="#4C9BDB"/><rect x="372" y="140" width="6" height="22" fill="#555"/><rect x="398" y="140" width="6" height="22" fill="#555"/></g>
+     <g transform="skewX(-18)"><rect x="236" y="128" width="40" height="26" fill="url(#painel)" stroke="#CFE0EE" stroke-width="1.5"/><rect x="280" y="128" width="40" height="26" fill="url(#painel)" stroke="#CFE0EE" stroke-width="1.5"/><rect x="324" y="128" width="40" height="26" fill="url(#painel)" stroke="#CFE0EE" stroke-width="1.5"/></g>
+     <!-- prédio -->
+     <rect x="140" y="160" width="320" height="160" fill="#16893A"/>
+     <rect x="140" y="160" width="320" height="10" fill="#0D3F20"/>
+     <rect x="160" y="172" width="280" height="52" rx="4" fill="#0F1411"/>
+     <circle cx="190" cy="198" r="20" fill="#2DB34A"/><text x="190" y="205" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="19" fill="#fff" font-style="italic">PO</text>
+     <path d="M200 182 l-12 30" stroke="#fff" stroke-width="2"/>
+     <text x="222" y="198" font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="14" fill="#fff" letter-spacing=".3">MATERIAIS DE CONSTRUÇÃO</text>
+     <text x="430" y="216" text-anchor="end" font-family="Archivo, Arial, sans-serif" font-weight="700" font-style="italic" font-size="13" fill="#F2B400">Casa e Obra</text>
+     <!-- vitrines -->
+     <rect x="160" y="234" width="104" height="86" fill="#0F1411"/><rect x="166" y="240" width="92" height="80" fill="url(#vidro)"/>
+     <g fill="#fff"><rect x="172" y="246" width="80" height="3" fill="#7A6A4A"/><rect x="172" y="270" width="80" height="3" fill="#7A6A4A"/><rect x="172" y="294" width="80" height="3" fill="#7A6A4A"/></g>
+     <g><rect x="174" y="252" width="8" height="18" fill="#E9EEF0"/><rect x="184" y="252" width="8" height="18" fill="#E9EEF0"/><rect x="196" y="256" width="10" height="14" fill="#F08A24"/><rect x="210" y="254" width="10" height="16" fill="#2E7FC4"/><rect x="224" y="256" width="8" height="14" fill="#F2B400"/><rect x="236" y="252" width="12" height="18" fill="#CF3B2B"/>
+      <circle cx="180" cy="284" r="7" fill="#D8DFE2"/><circle cx="198" cy="284" r="7" fill="#D8DFE2"/><rect x="212" y="276" width="14" height="16" fill="#2DB34A"/><rect x="232" y="278" width="16" height="14" fill="#F08A24"/>
+      <rect x="176" y="300" width="70" height="16" fill="#C9B07E"/></g>
+     <rect x="336" y="234" width="104" height="86" fill="#0F1411"/><rect x="342" y="240" width="92" height="80" fill="url(#vidro)"/>
+     <g><rect x="348" y="246" width="80" height="3" fill="#7A6A4A"/><rect x="348" y="278" width="80" height="3" fill="#7A6A4A"/>
+      <path d="M356 252 h14 v6 h-5 v12 h-4 v-12 h-5Z" fill="#C8D2D6"/><path d="M382 252 h14 v6 h-5 v12 h-4 v-12 h-5Z" fill="#C8D2D6"/><path d="M408 252 h14 v6 h-5 v12 h-4 v-12 h-5Z" fill="#C8D2D6"/>
+      <circle cx="360" cy="296" r="9" fill="#FFE8A0" stroke="#B9A060"/><circle cx="386" cy="296" r="9" fill="#FFE8A0" stroke="#B9A060"/><circle cx="412" cy="296" r="9" fill="#FFE8A0" stroke="#B9A060"/></g>
+     <rect x="276" y="236" width="48" height="84" fill="#0F1411"/><rect x="281" y="241" width="38" height="79" fill="#2C4E3A"/><rect x="299" y="241" width="2" height="79" fill="#0F1411"/>
+     <rect x="140" y="160" width="320" height="160" fill="url(#lado)"/>
+     <!-- quintal: canos, bobina, poste, árvore -->
+     <g><rect x="80" y="300" width="60" height="7" rx="3.5" fill="#F1F1EE"/><rect x="84" y="293" width="56" height="7" rx="3.5" fill="#E2E2DE"/><rect x="88" y="286" width="48" height="7" rx="3.5" fill="#E59A3A"/><circle cx="80" cy="303.5" r="3.5" fill="#C9C9C3"/></g>
+     <g><circle cx="488" cy="300" r="16" fill="#F08A24"/><circle cx="488" cy="300" r="10" fill="#B8641A"/><circle cx="488" cy="300" r="4" fill="#5B3410"/></g>
+     <g><rect x="118" y="214" width="4" height="100" fill="#3A3F3C"/><path d="M120 214 q14 -4 22 6" stroke="#3A3F3C" stroke-width="4" fill="none"/><circle cx="142" cy="224" r="6" fill="#FFE8A0"/><circle cx="142" cy="224" r="16" fill="#FFE8A0" opacity=".25"/></g>
+     <g><rect x="514" y="252" width="7" height="62" fill="#6B4426"/><circle cx="517" cy="236" r="28" fill="#3E8C2E"/><circle cx="532" cy="222" r="18" fill="#58A93C"/><circle cx="502" cy="226" r="16" fill="#58A93C"/><circle cx="526" cy="240" r="5" fill="#F2B400"/><circle cx="506" cy="246" r="5" fill="#F2B400"/></g>
+     <rect x="40" y="300" width="520" height="240" fill="url(#nevoaBase)"/>
+    </svg>
+   </div><div class="bruma"></div></div>
+  </div>
+  <div class="cam frente" data-p="1" data-s="1.25" data-nuvens="frente"><div class="faixa" style="top:88%"></div></div>
+  <div class="sombra" aria-hidden="true"></div>
+  <div class="cam muro" id="muro" data-nuvens="muro"><div class="faixa" style="top:35%;height:200svh"></div></div>
+  <div class="veu" id="veu"></div>
+  <div class="ui" id="ui"></div>
+ </div>
+</section>
+
+<style>
+.ui{position:absolute;inset:0;z-index:5;color:#F7FAF2;pointer-events:none}
+.ui a,.ui button{pointer-events:auto}
+.hud{position:absolute;top:84px;display:grid;gap:2px;text-shadow:0 1px 10px #0F141188;font-variant-numeric:tabular-nums}
+.hud.esq{left:max(4vw,16px)}.hud.dir{right:max(4vw,16px);text-align:right}
+.pe{position:absolute;left:max(4vw,16px);right:max(4vw,16px);bottom:max(5svh,28px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:end}
+.nome{margin:0;font-weight:640;font-variation-settings:"wdth" 112;font-size:min(22vw,34svh);line-height:.78;letter-spacing:-.06em;display:flex;align-items:flex-start;filter:drop-shadow(0 4px 28px #0F141170)}
+.nome .m{display:inline-block;overflow:hidden;padding:0 .02em .06em}.nome .l{display:inline-block}
+.raio{width:.24em;height:.24em;margin:.06em 0 0 .06em;flex:none;color:var(--ouro);filter:drop-shadow(0 0 18px #F2B40099);animation:pisca 5s ease-in-out infinite}
+@keyframes pisca{0%,86%,100%{opacity:1}88%{opacity:.35}90%{opacity:1}92%{opacity:.5}}
+.sub{display:block;font-family:"IBM Plex Mono",monospace;font-size:clamp(13px,1.2vw,15px);margin:14px 0 0 .2em;letter-spacing:.02em;opacity:.95}
+.texto{justify-self:end;max-width:440px;display:grid;gap:22px}
+.texto p{margin:0;font-size:clamp(16px,1.35vw,19px);line-height:1.4;filter:drop-shadow(0 1px 10px #0F1411aa)}
+.texto .linha{display:block;overflow:hidden}.texto .linha>span{display:block}
+.btn{display:inline-flex;align-items:center;gap:14px;height:52px;padding:0 7px 0 22px;border-radius:99px;background:var(--papel);color:var(--preto);font:500 16px "Archivo",sans-serif;text-decoration:none;border:0;cursor:pointer;justify-self:start}
+.btn .seta{width:38px;height:38px;border-radius:50%;background:var(--verde-2);color:#fff;display:grid;place-items:center;transition:transform .35s}
+@media (hover:hover){.btn:hover .seta{transform:rotate(-45deg)}}
+.btn.escuro{background:var(--preto);color:#F3F7EE}.btn.escuro .seta{background:var(--verde)}
+.dica{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);opacity:.85;white-space:nowrap}
+@media(max-width:700px){.hud{top:70px;font-size:12px}.hud.dir{top:112px;left:max(4vw,16px);right:auto;text-align:left}.pe{grid-template-columns:1fr;gap:18px;bottom:22px}.nome{font-size:31vw}.texto{justify-self:start}.btn{height:50px}.dica{display:none}}
+</style>
+<template id="tplUi">
+ <div class="hud esq mono"><span><span id="relogio">07:40</span> · Sua Cidade · 00°00′S</span><span>Rua das Palmeiras, 120</span></div>
+ <div class="hud dir mono"><span>WhatsApp (00) 0000-0000</span><span><span id="nDep">5</span> departamentos num balcão só</span></div>
+ <div class="pe">
+  <div><h1 class="nome" id="nome" aria-label="Ponto Obra Materiais">Ponto Obra<svg class="raio" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 1 4 13.6h6.2L8.8 23 20 9.6h-6.4z"/></svg></h1>
+   <span class="sub">Materiais de Construção · Casa e Obra</span></div>
+  <div class="texto">
+   <p><span class="linha"><span>Fio, cano, torneira, chuveiro e lâmpada</span></span><span class="linha"><span>para casa, comércio e obra, na Rua das Palmeiras.</span></span><span class="linha"><span>E a equipe que vai lá e instala.</span></span></p>
+   <a class="btn" href="https://wa.me/5500000000000" id="btnHero">Chamar no WhatsApp <span class="seta" aria-hidden="true">→</span></a>
+  </div>
+ </div>
+ <span class="dica mono">[ role para entrar na loja ]</span>
+</template>
+
+<style>
+.fecho{position:relative;z-index:3;margin-top:-45svh;padding-top:22svh;background:linear-gradient(#FAFBF600,var(--bg) 20svh)}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:2px;margin-top:36px;background:var(--fio);border:1px solid var(--fio);border-radius:20px;overflow:hidden}
+.cat{background:var(--bg);padding:26px 22px 24px;display:grid;gap:10px;align-content:start}
+.cat svg{width:44px;height:44px}
+.cat h3{margin:0;font-size:22px;font-weight:600;letter-spacing:-.02em}
+.cat p{margin:0;color:var(--ink-2);font-size:15.5px}
+.intro{max-width:640px;color:var(--ink-2);margin:0}
+.destaque{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:20px}
+.destaque div{background:var(--preto);color:#F3F7EE;border-radius:18px;padding:22px;display:grid;gap:6px}
+.destaque b{font-size:19px;font-weight:600}.destaque span{color:#B9C8BD;font-size:15px}
+</style>
+<div class="fecho">
+<section class="band" id="departamentos"><div class="wrap">
+ <h2>Do fio ao jardim, tudo num balcão só</h2>
+ <p class="intro">Cinco departamentos para quem está reformando, construindo ou só trocando o chuveiro que queimou.</p>
+ <div class="cats" id="cats"></div>
+ <div class="destaque">
+  <div><b>Tubos e conexões</b><span>PVC soldável e roscável, esgoto, joelhos, luvas e registros para a obra inteira.</span></div>
+  <div><b>Chuveiros e torneiras</b><span>Do chuveiro elétrico ao misturador, com resistência de reposição no balcão.</span></div>
+  <div><b>Iluminação LED</b><span>Lâmpadas, lustres, filamento vintage e refletores para casa e fachada.</span></div>
+ </div>
+</div></section>
+
+<style>
+.servicos{background:var(--verde-3);color:#EEF6EF}
+.servicos .intro{color:#B6D2BE}
+.srv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:0;margin-top:36px;border-top:1px solid #ffffff2a}
+.srv div{padding:24px 24px 8px 0;border-right:1px solid #ffffff2a}.srv div:last-child{border-right:0}
+.srv .mono{color:var(--ouro)}.srv h3{margin:6px 0 8px;font-size:26px;font-weight:600;letter-spacing:-.02em}.srv p{margin:0;color:#C9DECF}
+@media(max-width:600px){.srv div{border-right:0;border-bottom:1px solid #ffffff2a;padding-bottom:22px}}
+</style>
+<section class="band servicos" id="servicos"><div class="wrap">
+ <h2>Não sabe instalar? A gente instala.</h2>
+ <p class="intro">Além da venda de material elétrico e hidráulico, a Ponto Obra faz o serviço: em casa, no comércio e na indústria.</p>
+ <div class="srv">
+  <div><span class="mono">Residencial</span><h3>Sua casa</h3><p>Troca de quadro e disjuntores, tomadas, chuveiro, iluminação, vazamentos e ligação de caixa d'água.</p></div>
+  <div><span class="mono">Comercial</span><h3>Sua loja ou escritório</h3><p>Instalação elétrica e hidráulica de ponto comercial, iluminação de vitrine e fachada.</p></div>
+  <div><span class="mono">Industrial</span><h3>Seu galpão</h3><p>Infraestrutura elétrica, quadros de distribuição e manutenção para a linha não parar.</p></div>
+ </div>
+</div></section>
+
+<style>
+.loja .vitrine{position:relative;margin-top:28px;border-radius:22px;overflow:hidden;border:1px solid var(--fio);background:var(--bg-2);height:min(78svh,760px);min-height:440px}
+.vitrine iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+.vazio{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;gap:14px;padding:24px;color:var(--ink-2)}
+.vazio b{color:var(--ink);font-size:22px;font-weight:600}
+.colar{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;align-items:end}
+.colar label{flex:1 1 100%;font-size:14px;color:var(--ink-2)}
+.colar input{flex:1 1 320px;height:52px;border-radius:14px;border:1px solid var(--fio);background:var(--bg);color:var(--ink);padding:0 16px;font:16px "IBM Plex Mono",monospace}
+.colar button{height:52px;border-radius:99px;border:0;padding:0 22px;background:var(--verde-2);color:#fff;font:500 16px "Archivo";cursor:pointer}
+.nota{margin:14px 0 0;color:var(--ink-2);font-size:15px}
+</style>
+<section class="band loja" id="loja"><div class="wrap">
+ <h2>Compre online, sem sair do site</h2>
+ <p class="intro">Os anúncios da Ponto Obra no Mercado Livre aparecem aqui dentro: escolha, pague e receba com a garantia do Mercado Livre.</p>
+ <form class="colar" id="mlForm" hidden>
+  <label for="mlUrl">Cole aqui o link da loja ou da vitrine no Mercado Livre (só você vê este campo enquanto o link não estiver no código)</label>
+  <input id="mlUrl" type="url" inputmode="url" placeholder="https://www.mercadolivre.com.br/pagina/..." required>
+  <button type="submit">Mostrar produtos</button>
+ </form>
+ <div class="vitrine" id="vitrine">
+  <iframe id="mlFrame" title="Produtos da Ponto Obra Materiais no Mercado Livre" loading="lazy" referrerpolicy="no-referrer-when-downgrade" hidden></iframe>
+  <div class="vazio" id="mlVazio"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 7h18l-2 11H5z"/><path d="M8 7a4 4 0 0 1 8 0"/></svg><b>A vitrine do Mercado Livre entra aqui</b><span>Cole o link acima para ver os produtos.</span></div>
+ </div>
+ <p class="nota" id="mlNota" hidden>A loja não carregou aqui? <a id="mlAbrir" href="#" rel="noopener">Abrir a loja no Mercado Livre</a></p>
+</div></section>
+
+<style>
+.contato{background:var(--bg-2)}
+.dados{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));border-top:1px solid var(--fio);margin:36px 0 32px}
+.dados div{padding:16px 16px 18px 0;border-bottom:1px solid var(--fio);display:grid;gap:4px}
+.dados .mono{color:var(--ink-2)}.dados b{font-weight:560;font-size:18px;overflow-wrap:anywhere}
+.acao{display:flex;flex-wrap:wrap;gap:18px;align-items:center}.acao span{color:var(--ink-2);max-width:420px}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding:22px max(5vw,16px);background:var(--preto);color:#B9C8BD}
+footer b{color:#F3F7EE;font-weight:500}
+</style>
+<section class="band contato" id="contato"><div class="wrap">
+ <span class="mono" style="color:var(--ink-2)">[ passa aqui ou chama no zap ]</span>
+ <h2 style="margin-top:10px">Na Rua das Palmeiras, 120.<br>Ou no (00) 0000-0000.</h2>
+ <div class="dados">
+  <div><span class="mono">Endereço</span><b>Rua das Palmeiras, 120</b></div>
+  <div><span class="mono">Cidade</span><b>Sua Cidade, UF</b></div>
+  <div><span class="mono">WhatsApp</span><b>(00) 0000-0000</b></div>
+  <div><span class="mono">E-mail</span><b>contato@pontoobra.exemplo</b></div>
+  <div><span class="mono">Instagram</span><b><a href="#">@pontoobra</a></b></div>
+  <div><span class="mono">Facebook</span><b><a href="#">Ponto Obra Materiais</a></b></div>
+ </div>
+ <div class="acao"><a class="btn escuro" href="https://wa.me/5500000000000">Chamar no WhatsApp <span class="seta" aria-hidden="true">→</span></a><span>Mande a foto da peça ou a lista da obra: a gente separa e passa o valor.</span></div>
+</div></section>
+<footer class="mono"><b>Ponto Obra ⚡ marca fictícia de demonstração</b><span>Casa e Obra · Sua Cidade, UF</span><span>Materiais elétricos e hidráulicos · Serviços</span></footer>
+</div>
+
+<style>.pre .cam,.pre .ui{opacity:0}</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+{
+/* ======== COLE AQUI o link da loja/vitrine no Mercado Livre ======== */
+const ML_LINK = '';
+/* ================================================================== */
+const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const celular = matchMedia('(max-width:700px)').matches;
+const $ = s => document.querySelector(s);
+
+// departamentos
+const icone = {
+ eletrica:'<path d="M13.5 2 5 13h6l-1.5 9L19 10h-6z" fill="#F2B400"/>',
+ hidraulica:'<path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z" fill="#2E7FC4"/>',
+ ferramentas:'<path d="M4 20 14 10m0 0a4 4 0 1 0 4-6l-2 2-2-2 2-2a4 4 0 0 0-6 4" stroke="#16893A" stroke-width="2" fill="none" stroke-linecap="round"/>',
+ pinturas:'<rect x="4" y="4" width="14" height="6" rx="2" fill="#F08A24"/><path d="M18 7h2v5h-8v3" stroke="#16893A" stroke-width="2" fill="none"/><rect x="10.5" y="15" width="3" height="6" rx="1" fill="#16893A"/>',
+ jardim:'<path d="M12 21V11" stroke="#6B4426" stroke-width="2"/><path d="M12 12c-5 0-7-3-7-7 5 0 7 3 7 7zm0 0c0-4 2-7 7-7 0 4-2 7-7 7z" fill="#2DB34A"/>'
+};
+const cats = [
+ ['eletrica','Elétrica','Fios e cabos, disjuntores, quadros, tomadas, interruptores e energia solar.'],
+ ['hidraulica','Hidráulica','Tubos, conexões, registros, caixas d\'água, chuveiros e torneiras.'],
+ ['ferramentas','Ferramentas','Manuais e elétricas, para o profissional e para o fim de semana.'],
+ ['pinturas','Pinturas','Tintas, rolos, pincéis, massa e tudo de acabamento.'],
+ ['jardim','Jardim','Mangueiras, esguichos, irrigação e ferramentas de jardinagem.']];
+$('#cats').innerHTML = cats.map(([k,t,d])=>`<article class="cat"><svg viewBox="0 0 24 24" aria-hidden="true">${icone[k]}</svg><h3>${t}</h3><p>${d}</p></article>`).join('');
+
+// UI do hero
+$('#ui').append($('#tplUi').content.cloneNode(true));
+const nome = $('#nome'), raio = nome.querySelector('svg');
+nome.firstChild.remove();
+'PO'.split('').reverse().forEach(c=>{const m=document.createElement('span');m.className='m';m.setAttribute('aria-hidden','true');m.innerHTML=`<span class="l">${c}</span>`;nome.prepend(m)});
+
+// nuvens: semente fixa, composição própria por tela
+let sem = 7; const rnd = () => (sem = (sem*16807)%2147483647)/2147483647;
+function nuvem(w){
+ const n=document.createElement('div'); n.className='nuvem'; const h=w*.42; n.style.width=w+'px'; n.style.height=h+'px';
+ let html=`<i class="base" style="left:0;top:${h*.55}px;width:${w}px;height:${h*.42}px"></i>`;
+ const k=6+Math.floor(rnd()*4);
+ for(let i=0;i<k;i++){const r=w*(.18+rnd()*.2), x=(i+.5)/k*w-r*.5+(rnd()-.5)*w*.08, y=h*.62-r*(.55+rnd()*.5)-Math.sin(Math.PI*(i+.5)/k)*h*.25;
+  html+=`<i style="left:${x}px;top:${y}px;width:${r}px;height:${r}px"></i>`}
+ n.innerHTML=html; return n;
+}
+const W=innerWidth, H=innerHeight;
+const comp = {
+ longe:{dur:260,n:celular?3:5,w:[.08,.13],y:[.36,.5]},
+ horiz:{dur:160,n:celular?4:6,w:[.22,.34],y:[.6,.7]},
+ frente:{dur:90,n:celular?3:5,w:[.28,.42],y:[.9,1]},
+ muro:{dur:70,n:celular?5:7,w:[.8,1.2],y:[.25,.7]}};
+document.querySelectorAll('[data-nuvens]').forEach(cam=>{
+ const c=comp[cam.dataset.nuvens];
+ for(let i=0;i<c.n;i++){
+  const w=Math.max(120,W*(c.w[0]+rnd()*(c.w[1]-c.w[0]))*(celular?1.6:1)); const nv=nuvem(w);
+  nv.style.top=(H*(c.y[0]+rnd()*(c.y[1]-c.y[0]))-w*.36)+'px';
+  if(rnd()>.5) nv.style.scale='-1 1';
+  const dur=c.dur*(.85+rnd()*.3); nv.style.animationDuration=dur+'s';
+  nv.style.setProperty('--de',-w+'px'); nv.style.animationDelay=-(dur*((i+rnd()*.6)/c.n))+'s';
+  cam.prepend(nv);
+ }
+});
+
+// grão
+{const cv=document.createElement('canvas');cv.width=cv.height=160;const x=cv.getContext('2d'),d=x.createImageData(160,160);
+ for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}
+ x.putImageData(d,0,0);const g=document.createElement('div');g.className='grao';g.style.background=`url(${cv.toDataURL()}) 0 0/180px 180px`;document.body.append(g)}
+
+// relógio e contadores
+const relogio=$('#relogio'), nDep=$('#nDep');
+const hhmm=d=>d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+let vivo=false; setInterval(()=>{if(vivo) relogio.textContent=hhmm(new Date())},10000);
+
+// palco: cursor e saída
+const cams=[...document.querySelectorAll('.cam[data-p]')], muro=$('#muro'), veu=$('#veu'), ui=$('#ui'), ilha=$('#ilha'), hero=$('.hero');
+let mx=0,my=0,cx=0,cy=0,p=0,ps=0;
+if(matchMedia('(hover:hover) and (pointer:fine)').matches && !reduz) addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+const lim=(v,a,b)=>Math.min(b,Math.max(a,v)), faixa=(v,a,b)=>lim((v-a)/(b-a),0,1);
+function quadro(){
+ cx+=(mx-cx)*.06; cy+=(my-cy)*.06;
+ const r=hero.getBoundingClientRect(); p=lim(-r.top/(r.height-innerHeight),0,1); ps+=(p-ps)*.14;
+ const h=innerHeight;
+ cams.forEach(c=>{const d=+c.dataset.p, s=+c.dataset.s;
+  let t=`translate3d(${-cx*52*d}px,${-cy*28*d-ps*s*h}px,0)`;
+  if(c.id==='camIlha') t+=` scale(${1-.14*ps})`; if(c.classList.contains('frente')) t+=` scale(${1+.38*ps})`;
+  c.style.transform=t});
+ ilha.style.opacity=1-faixa(ps,.28,.58);
+ muro.style.transform=`translateY(${150-160*faixa(ps,0,.8)}%)`;
+ veu.style.opacity=faixa(ps,.5,.9);
+ ui.style.opacity=1-faixa(ps,0,.3); ui.style.transform=`translateY(${-ps*h*.25}px)`;
+ if(!reduz) requestAnimationFrame(quadro);
+}
+
+// nav: some ao descer, volta ao subir
+const nav=$('#nav'); let ultimo=scrollY;
+addEventListener('scroll',()=>{const y=scrollY; nav.classList.toggle('some', y>ultimo && y>80 && !nav.contains(document.activeElement)); nav.classList.toggle('claro', y>innerHeight*1.4); ultimo=y},{passive:true});
+nav.addEventListener('focusin',()=>nav.classList.remove('some'));
+
+// entrada
+function entrar(){
+ document.documentElement.classList.remove('pre');
+ const agora=new Date(), ini=new Date(agora-5*3600e3);
+ if(reduz||!window.gsap){relogio.textContent=hhmm(agora); vivo=true; if(reduz){hero.style.height='auto';$('.palco').style.position='relative';$('.fecho').style.marginTop='0';$('.fecho').style.paddingTop='0';muro.style.transform='translateY(150%)';} else requestAnimationFrame(quadro); return}
+ const g=gsap, tl=g.timeline({defaults:{ease:'power3.out'}});
+ const sel=s=>document.querySelectorAll(s);
+ [['.ceu',{opacity:0},{opacity:1,duration:1},0],
+  ['.longe',{opacity:0,y:60},{opacity:1,y:0,duration:1.4},.2],
+  ['.horiz',{opacity:0,y:90},{opacity:1,y:0,duration:1.4},.35],
+  ['#camIlha',{opacity:0},{opacity:1,duration:.8},.5],
+  ['#ilha .flut',{yPercent:20,scale:.94},{yPercent:0,scale:1,duration:1.8,clearProps:'transform'},.5],
+  ['.frente',{opacity:0,y:120},{opacity:1,y:0,duration:1.5},.8],
+  ['.ui',{opacity:0},{opacity:1,duration:.01},1.3],
+  ['.nome .l',{yPercent:110},{yPercent:0,duration:1,stagger:.09},1.3],
+  ['.raio',{rotate:-140,scale:0},{rotate:0,scale:1,duration:1,ease:'back.out(2)'},1.7],
+  ['.sub',{opacity:0,y:12},{opacity:1,y:0,duration:.7},1.9],
+  ['.texto .linha>span',{yPercent:110},{yPercent:0,duration:.8,stagger:.1},2],
+  ['#btnHero, .dica, .hud',{opacity:0},{opacity:1,duration:.8},2.4],
+  ['#nav',{opacity:0},{opacity:1,duration:.8},2.4]
+ ].forEach(([s,a,b,t])=>{if(sel(s).length) tl.fromTo(s,a,b,t)});
+ const n={t:ini.getTime(),d:0};
+ tl.to(n,{t:agora.getTime(),d:5,duration:2,ease:'power2.out',onUpdate:()=>{relogio.textContent=hhmm(new Date(n.t));nDep.textContent=Math.round(n.d)},onComplete:()=>{vivo=true;['.ceu','.longe','.horiz','#camIlha','.frente'].forEach(s=>g.set(s,{clearProps:'opacity,y'}))}},2.2);
+ requestAnimationFrame(quadro);
+}
+const pronto=Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,3000))]);
+pronto.then(entrar);
+
+// Mercado Livre
+const frame=$('#mlFrame'), vazio=$('#mlVazio'), nota=$('#mlNota'), abrir=$('#mlAbrir'), form=$('#mlForm'), campo=$('#mlUrl');
+let guardado=''; try{guardado=localStorage.getItem('sr-ml')||''}catch(e){}
+function mostrar(url){
+ if(!/^https:\/\/([a-z0-9-]+\.)*(mercadolivre\.com\.br|mercadolibre\.com|mercadoli[vb]re\.com\.[a-z]+)\//i.test(url)){vazio.querySelector('span').textContent='Esse link não é do Mercado Livre. Confira e cole de novo.';return}
+ frame.src=url; frame.hidden=false; vazio.hidden=true; abrir.href=url; nota.hidden=false;
+}
+const link=ML_LINK||guardado;
+if(!ML_LINK) form.hidden=false;
+if(link){campo.value=link; mostrar(link)}
+form.addEventListener('submit',e=>{e.preventDefault(); const u=campo.value.trim(); try{localStorage.setItem('sr-ml',u)}catch(er){} mostrar(u)});
+}
+</script>
+</body>
+</html>

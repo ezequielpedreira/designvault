@@ -1,0 +1,71 @@
+{
+  "atmosphere": "Recepção de clínica com luz natural: verde-água calmo, muito branco, plantas, e um toque de pêssego para lembrar que tem gente cuidando. Nada aperta, nada pisca.",
+  "objective": "Reduzir a ansiedade do paciente e levá-lo a agendar ou encontrar uma informação sem esforço.",
+  "principles": [
+    "Corpo de texto grande (18 px) e frases curtas",
+    "Uma ação por tela no fluxo de agendamento",
+    "Ícones de linha com rótulo sempre visível",
+    "Alertas só quando necessário, com explicação"
+  ],
+  "hierarchy": [
+    "Título acolhedor em display",
+    "Cartões de especialidade com ícone e uma linha",
+    "Próximos horários em destaque soft"
+  ],
+  "layout": [
+    "Hero com título, busca de especialidade e foto ou ilustração calma",
+    "Passos de agendamento numerados em linha",
+    "Seções com 96 px de respiro"
+  ],
+  "components": [
+    {
+      "name": "Botão",
+      "spec": "Primary com texto branco, 52 px, raio control.",
+      "states": "hover escurece; foco com anel 3 px warm."
+    },
+    {
+      "name": "Seletor de horário",
+      "spec": "Chips de 44 px com horário; selecionado em primary; indisponível riscado e com aria-disabled."
+    },
+    {
+      "name": "Card de profissional",
+      "spec": "Foto redonda 56 px, nome, especialidade, próxima data em soft."
+    },
+    {
+      "name": "Stepper",
+      "spec": "Passos numerados com linha entre eles; atual em primary, concluído com ✓."
+    },
+    {
+      "name": "Aviso",
+      "spec": "Caixa com borda esquerda 4 px alert, ícone e texto explicativo."
+    }
+  ],
+  "motion": [
+    "Transições de passo com fade de 280 ms",
+    "Nenhum movimento automático"
+  ],
+  "responsive": [
+    "Abaixo de 768 px o stepper vira 'Passo 2 de 4' com barra",
+    "Chips de horário em grade de 3",
+    "Botão principal fixo no rodapé no mobile"
+  ],
+  "accessibility": [
+    "Mirar AAA no texto do corpo (ink sobre bg acima de 11:1)",
+    "Alvos de toque de 48 px",
+    "Formulários com rótulo visível e erro descrito em texto"
+  ],
+  "dos": [
+    "Usar linguagem de cuidado ('vamos agendar')",
+    "Mostrar o próximo passo sempre"
+  ],
+  "donts": [
+    "Vermelho fora de alertas reais",
+    "Texto abaixo de 15 px",
+    "Carrosséis automáticos",
+    "Fotos de procedimentos"
+  ],
+  "implementation": [
+    "Inputs com autocomplete adequado (name, tel, email)",
+    "Datas com <time> e formato local"
+  ]
+}

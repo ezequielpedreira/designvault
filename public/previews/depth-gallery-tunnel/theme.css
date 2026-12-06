@@ -1,0 +1,45 @@
+/* Depth Gallery Tunnel — gerado de tokens.json pelo DesignVault */
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap");
+
+:root {
+  color-scheme: light;
+  --color-paper: #F2EEE8;
+  --color-ink: #171512;
+  --color-ink-2: #5E574E;
+  --color-caption: #FFFFFF;
+  --color-rule: #D8D1C6;
+  --font-display: "Instrument Serif", system-ui, sans-serif;
+  --font-body: "Inter Tight", system-ui, sans-serif;
+  --text-display: 104px;
+  --leading-display: 1;
+  --weight-display: 400;
+  --tracking-display: -0.01em;
+  --text-h2: 72px;
+  --leading-h2: 1;
+  --weight-h2: 400;
+  --text-body: 17px;
+  --leading-body: 1.55;
+  --weight-body: 400;
+  --text-small: 15px;
+  --leading-small: 1.4;
+  --weight-small: 400;
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 40px;
+  --space-5: 56px;
+  --space-6: 80px;
+  --space-7: 112px;
+  --radius-none: 0px;
+  --shadow-photo: 0 30px 60px -20px #00000066;
+  --duration-step: lerp 0.08;
+  --duration-background: 800ms;
+  --ease: ease;
+  --grid-columns: 12;
+  --grid-gutter: 40px;
+  --container: 1200px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vale do Mirante · Pousada</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: convite calmo de pousada de serra, frases curtas, tudo concreto.
+   IDEA: um voo de drone que desce o vale enquanto a pessoa rola.
+   PICTURE: vale low-poly em Three.js com lago, mata e chalés; a luz vai da manhã ao pôr do sol.
+   COLOUR and TYPE: céu azul-serra, verde-mata, ocre do pôr do sol; Fraunces + Inter.
+   LAYOUT: canvas fixo, 5 capítulos sobre o voo, depois reserva e contato em página normal. */
+:root{color-scheme:light dark;--mata:#1F4D3A;--ocre:#E8963E;--creme:#FBF6EC;--tinta:#13241D;
+--bg:light-dark(#FBF6EC,#101A15);--ink:light-dark(#13241D,#EEF2EC);--ink-2:light-dark(#4A5C53,#AFC1B6);--fio:light-dark(#13241D22,#EEF2EC22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:560;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+a{color:inherit}:focus-visible{outline:3px solid var(--ocre);outline-offset:3px;border-radius:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#cena{position:fixed;inset:0;width:100%;height:100%;display:block;background:linear-gradient(#7FB0D8,#E9E2CF)}
+.voo{position:relative;height:520svh}
+.cap{position:fixed;left:max(5vw,18px);right:max(5vw,18px);bottom:max(9svh,40px);max-width:560px;color:#FFFDF6;opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s;pointer-events:none;filter:drop-shadow(0 2px 18px #0b1a1299)}
+.cap.on{opacity:1;transform:none;pointer-events:auto}
+.cap .n{font-size:13px;letter-spacing:.04em;opacity:.9}
+.cap h2{font-size:clamp(34px,5vw,56px);margin:8px 0 12px}
+.cap p{margin:0;font-size:clamp(16px,1.4vw,19px);max-width:44ch}
+.cap.hero{bottom:auto;top:24svh;max-width:900px}
+.cap.hero h1{font-size:clamp(56px,11vw,150px);font-weight:600}
+.topo{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:16px max(5vw,18px);z-index:5;color:#FFFDF6}
+.topo{transition:background .3s}.topo.solido{background:var(--mata)}
+.topo b{font-family:Fraunces,serif;font-size:20px;font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:99px;background:var(--creme);color:var(--tinta);text-decoration:none;font-weight:600;font-size:15px}
+.veu{position:fixed;inset:0;pointer-events:none;background:linear-gradient(#0b1a1200 45%,#0b1a1299);}
+.barra{position:fixed;left:0;top:0;height:3px;background:var(--ocre);z-index:6;width:0}
+.dica{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);color:#FFFDF6;font-size:13px;opacity:.9;transition:opacity .4s}
+</style>
+<canvas id="cena" aria-hidden="true"></canvas>
+<div class="veu" aria-hidden="true"></div><div class="barra" id="barra"></div>
+<header class="topo"><b id="logo">Vale do Mirante</b><a class="btn" href="#reserva">Reservar</a></header>
+<main class="voo" id="voo">
+ <section class="cap hero on" data-de="0" data-ate=".14"><span class="n" id="local">Serra da Mantiqueira · MG</span><h1 id="nome">Vale do Mirante</h1><p id="slogan">Seis chalés de madeira no fundo de um vale, a 1.400 metros. Role para descer com a gente.</p></section>
+ <section class="cap" data-de=".18" data-ate=".34"><span class="n">01 · Chegada</span><h2>A estrada termina no lago</h2><p>Os últimos 3 km são de terra, entre araucárias. Na portaria, café passado na hora.</p></section>
+ <section class="cap" data-de=".38" data-ate=".54"><span class="n">02 · Chalés</span><h2>Lareira, varanda e vista para a serra</h2><p>Cada chalé tem cama de casal, banheira e uma rede virada para o nascer do sol.</p></section>
+ <section class="cap" data-de=".58" data-ate=".74"><span class="n">03 · Trilhas</span><h2>Três trilhas saem da porta</h2><p>Da cachoeira (40 min) ao pico do Mirante (2h30), com mapa e lanche na mochila.</p></section>
+ <section class="cap" data-de=".78" data-ate="1.01"><span class="n">04 · Fim de tarde</span><h2>O sol se põe atrás do lago</h2><p>Fondue na varanda e céu de estrelas sem nenhuma luz da cidade.</p><p style="margin-top:18px"><a class="btn" href="#reserva">Ver datas livres</a></p></section>
+</main>
+<span class="dica" id="dica">role para descer o vale ↓</span>
+
+<style>
+.pagina{position:relative;z-index:4;background:var(--bg)}
+.band{padding:clamp(56px,8vw,112px) max(5vw,18px)}.wrap{max-width:1180px;margin:0 auto}
+.band h2{font-size:clamp(34px,4.6vw,52px);margin-bottom:14px}
+.lead{color:var(--ink-2);max-width:60ch;margin:0}
+.chales{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:34px}
+.chale{border:1px solid var(--fio);border-radius:20px;padding:22px;display:grid;gap:8px}
+.chale b{font-family:Fraunces,serif;font-size:24px;font-weight:560}
+.chale .preco{font-size:15px;color:var(--ink-2)}.chale .preco strong{color:var(--ink);font-size:22px;white-space:nowrap}
+.reserva{background:var(--mata);color:#F4F0E4}
+.reserva .lead{color:#C9D8CD}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin-top:28px;align-items:end}
+label{display:grid;gap:6px;font-size:14px;color:#C9D8CD}
+input,select{height:50px;border-radius:12px;border:1px solid #ffffff33;background:#ffffff12;color:#fff;padding:0 14px;font:16px Inter,sans-serif}
+button{height:50px;border-radius:99px;border:0;background:var(--ocre);color:var(--tinta);font:600 16px Inter,sans-serif;cursor:pointer}
+.aviso{margin-top:14px;font-size:15px;color:#E9F0E8;min-height:1.5em}
+footer{padding:26px max(5vw,18px);display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;color:var(--ink-2);font-size:14px;border-top:1px solid var(--fio)}
+.demo{font-size:13px;color:var(--ink-2);margin-top:10px}
+</style>
+<div class="pagina">
+<section class="band"><div class="wrap">
+ <h2>Os chalés</h2><p class="lead">Diária para duas pessoas com café da manhã. Mínimo de duas noites aos fins de semana.</p>
+ <div class="chales" id="chales"></div>
+ <p class="demo">Marca, preços e textos fictícios do template.</p>
+</div></section>
+<section class="band reserva" id="reserva"><div class="wrap">
+ <h2>Escolha as datas</h2><p class="lead">A gente responde pelo WhatsApp com as datas livres e o valor fechado.</p>
+ <form id="form"><label>Chegada<input type="date" id="ida" required></label><label>Saída<input type="date" id="volta" required></label>
+  <label>Chalé<select id="qual"></select></label><button type="submit">Pedir pelo WhatsApp</button></form>
+ <p class="aviso" id="aviso" aria-live="polite"></p>
+</div></section>
+<footer><span id="rodape">Vale do Mirante · Serra da Mantiqueira, MG</span><span>WhatsApp (35) 99999-0000</span></footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+/* ====== TROQUE AQUI A MARCA ====== */
+const MARCA = {
+ nome:'Vale do Mirante', local:'Serra da Mantiqueira · MG', whatsapp:'5535999990000',
+ ceuManha:['#6FA6D6','#E9E2CF'], ceuTarde:['#2E3E6B','#F09A4E'],
+ mata:0x2F6B45, campo:0x5E8A45, rocha:0x8C8577, lago:0x4F8DB0,
+ chales:[['Chalé Araucária','Vista para o lago',540],['Chalé Mirante','O mais alto do vale',620],['Chalé Riacho','Ao lado da cachoeira',580]]
+};
+/* ================================= */
+const $=s=>document.querySelector(s);
+$('#nome').textContent=MARCA.nome; $('#logo').textContent=MARCA.nome; $('#local').textContent=MARCA.local;
+$('#chales').innerHTML=MARCA.chales.map(([n,d,p])=>`<article class="chale"><b>${n}</b><span>${d}</span><span class="preco">a partir de <strong>R$ ${p}</strong> / noite</span></article>`).join('');
+$('#qual').innerHTML=MARCA.chales.map(c=>`<option>${c[0]}</option>`).join('');
+$('#form').addEventListener('submit',e=>{e.preventDefault();
+ const t=`Olá! Quero reservar o ${$('#qual').value} de ${$('#ida').value.split('-').reverse().join('/')} a ${$('#volta').value.split('-').reverse().join('/')}.`;
+ const url=`https://wa.me/${MARCA.whatsapp}?text=${encodeURIComponent(t)}`;
+ $('#aviso').innerHTML=`Mensagem pronta: <a href="${url}">abrir no WhatsApp</a>`;});
+
+const topo=document.querySelector('.topo'), caps=[...document.querySelectorAll('.cap')], barra=$('#barra'), dica=$('#dica'), voo=$('#voo');
+const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let alvo=0,p=0;
+function prog(){const r=voo.getBoundingClientRect();alvo=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));}
+addEventListener('scroll',prog,{passive:true});prog();
+
+if(!window.THREE){document.body.classList.add('sem3d');caps.forEach(c=>c.classList.add('on'));}
+else{
+const T=THREE, cv=$('#cena');
+const ren=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+ren.setPixelRatio(Math.min(devicePixelRatio,2));
+const cena=new T.Scene(), cam=new T.PerspectiveCamera(55,1,.1,600);
+const cor=(a,b,t)=>new T.Color(a).lerp(new T.Color(b),t);
+cena.fog=new T.Fog(MARCA.ceuManha[1],60,230);
+
+// relevo: vale no centro, serras nas bordas
+const alt=(x,z)=>{const vale=Math.min(1,Math.abs(x)/60);return 3*Math.sin(x*.08)*Math.cos(z*.06)+2*Math.sin(z*.13+x*.05)+Math.pow(vale,2)*38+Math.sin(x*.3)*Math.cos(z*.27)*1.2-6};
+const g=new T.PlaneGeometry(260,420,110,170);g.rotateX(-Math.PI/2);
+const pos=g.attributes.position, cores=[];
+const cm=new T.Color(MARCA.mata),cc=new T.Color(MARCA.campo),cr=new T.Color(MARCA.rocha);
+for(let i=0;i<pos.count;i++){const x=pos.getX(i),z=pos.getZ(i),y=alt(x,z);pos.setY(i,y);
+ const c=y>22?cr.clone().lerp(new T.Color('#F2EEE6'),Math.min(1,(y-22)/14)):y>3?cm.clone().lerp(cr,(y-3)/22):cc.clone().lerp(cm,Math.max(0,(y+6)/9));cores.push(c.r,c.g,c.b)}
+g.setAttribute('color',new T.Float32BufferAttribute(cores,3));g.computeVertexNormals();
+const solo=new T.Mesh(g.toNonIndexed(),new T.MeshStandardMaterial({vertexColors:true,flatShading:true,roughness:1}));
+solo.geometry.computeVertexNormals();cena.add(solo);
+const lago=new T.Mesh(new T.CircleGeometry(26,40),new T.MeshStandardMaterial({color:MARCA.lago,roughness:.25,metalness:.3,transparent:true,opacity:.92}));
+lago.rotation.x=-Math.PI/2;lago.position.set(4,-4.2,-150);cena.add(lago);
+
+// mata: cones instanciados, só fora do lago e da trilha
+const nArv=1400, arv=new T.InstancedMesh(new T.ConeGeometry(1.4,5,6),new T.MeshStandardMaterial({color:MARCA.mata,flatShading:true}),nArv);
+const m=new T.Matrix4();let k=0,sem=3;const rnd=()=>(sem=sem*16807%2147483647)/2147483647;
+while(k<nArv){const x=(rnd()-.5)*240,z=-rnd()*400+170;if(Math.abs(x)<9||Math.hypot(x-4,z+150)<30)continue;const y=alt(x,z);if(y>24)continue;
+ const s=.7+rnd()*.9;m.compose(new T.Vector3(x,y+2.3*s,z),new T.Quaternion(),new T.Vector3(s,s*(0.9+rnd()*.5),s));arv.setMatrixAt(k++,m)}
+cena.add(arv);
+
+// chalés com janelas acesas
+const janelas=[];
+[[-16,-60],[18,-95],[-24,-120],[30,-170],[-14,-185],[22,-130]].forEach(([x,z],i)=>{
+ const y=alt(x,z),c=new T.Group();
+ const casa=new T.Mesh(new T.BoxGeometry(5,3.2,4),new T.MeshStandardMaterial({color:0x8A5A36,flatShading:true}));casa.position.y=1.6;
+ const tel=new T.Mesh(new T.ConeGeometry(4.3,2.6,4),new T.MeshStandardMaterial({color:0x3B2A20,flatShading:true}));tel.position.y=4.4;tel.rotation.y=Math.PI/4;
+ const jan=new T.Mesh(new T.PlaneGeometry(1.4,1.2),new T.MeshBasicMaterial({color:0xFFD08A,transparent:true,opacity:.15}));jan.position.set(0,1.8,2.01);janelas.push(jan.material);
+ c.add(casa,tel,jan);c.position.set(x,y,z);c.rotation.y=(i%2?.4:-.4);cena.add(c)});
+
+const sol=new T.DirectionalLight(0xFFF1D6,1.3);sol.position.set(60,80,40);cena.add(sol);
+const amb=new T.HemisphereLight(0xCFE3F5,0x3A4A30,.75);cena.add(amb);
+
+// caminho da câmera
+const rota=new T.CatmullRomCurve3([[0,46,150],[0,30,90],[-6,18,30],[8,13,-30],[-4,11,-80],[10,14,-115],[0,9,-140]].map(a=>new T.Vector3(...a)));
+const mira=new T.CatmullRomCurve3([[0,6,40],[0,2,-10],[2,0,-60],[-2,0,-110],[4,-2,-150],[0,-3,-170],[2,-4,-200]].map(a=>new T.Vector3(...a)));
+let mx=0,my=0,cx=0,cy=0;
+if(matchMedia('(hover:hover)').matches)addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+function tam(){const w=innerWidth,h=innerHeight;ren.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<700?68:55;cam.updateProjectionMatrix()}
+addEventListener('resize',tam);tam();
+const fundo=new T.Color();
+function quadro(){
+ p+=(alvo-p)*(reduz?1:.06);cx+=(mx-cx)*.05;cy+=(my-cy)*.05;
+ const t=Math.min(.999,p);cam.position.copy(rota.getPointAt(t));cam.position.x+=cx*6;cam.position.y-=cy*3;
+ cam.lookAt(mira.getPointAt(t));
+ const tarde=Math.max(0,(p-.45)/.55);
+ fundo.copy(cor(MARCA.ceuManha[1],MARCA.ceuTarde[1],tarde));cena.fog.color.copy(fundo);
+ cv.style.background=`linear-gradient(${'#'+cor(MARCA.ceuManha[0],MARCA.ceuTarde[0],tarde).getHexString()},#${fundo.getHexString()} 75%)`;
+ ren.setClearColor(fundo,0);
+ sol.color.copy(cor('#FFF1D6','#FF9A52',tarde));sol.position.set(60-tarde*120,80-tarde*62,40-tarde*120);sol.intensity=1.3-tarde*.35;amb.intensity=.75-tarde*.3;
+ janelas.forEach(j=>j.opacity=.15+tarde*.85);
+ ren.render(cena,cam);
+ caps.forEach(c=>c.classList.toggle('on',p>=+c.dataset.de&&p<+c.dataset.ate));
+ barra.style.width=(p*100)+'%';topo.classList.toggle('solido',alvo>=.999);dica.style.opacity=p>.03?0:.9;
+ requestAnimationFrame(quadro)}
+ren.setClearAlpha(0);quadro();
+}
+}
+</script>
+</body>
+</html>

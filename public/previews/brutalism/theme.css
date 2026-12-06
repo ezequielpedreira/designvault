@@ -1,0 +1,55 @@
+/* Brutalism — gerado de tokens.json pelo DesignVault */
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap");
+
+:root {
+  color-scheme: light;
+  --color-bg: #FFFDF2;
+  --color-ink: #000000;
+  --color-yellow: #FFE600;
+  --color-blue: #2D4BFF;
+  --color-pink: #FF5CA8;
+  --color-white: #FFFFFF;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Space Grotesk", system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+  --text-display: 96px;
+  --leading-display: 0.95;
+  --weight-display: 700;
+  --tracking-display: -0.04em;
+  --text-h1: 56px;
+  --leading-h1: 1;
+  --weight-h1: 700;
+  --tracking-h1: -0.03em;
+  --text-h2: 32px;
+  --leading-h2: 1.1;
+  --weight-h2: 700;
+  --text-body: 18px;
+  --leading-body: 1.5;
+  --weight-body: 400;
+  --text-label: 14px;
+  --leading-label: 1.2;
+  --weight-label: 700;
+  --tracking-label: 0.02em;
+  --space-1: 8px;
+  --space-2: 12px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 48px;
+  --space-7: 64px;
+  --space-8: 96px;
+  --radius-none: 0px;
+  --radius-pill: 999px;
+  --shadow-hard: 6px 6px 0 #000000;
+  --shadow-hard-sm: 3px 3px 0 #000000;
+  --duration-press: 80ms;
+  --duration-base: 160ms;
+  --ease: steps(2, end);
+  --grid-columns: 12;
+  --grid-gutter: 16px;
+  --container: 1200px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

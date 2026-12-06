@@ -1,0 +1,73 @@
+{
+  "atmosphere": "Cartaz suíço dos anos 60 traduzido para a tela. Fundo branco puro, tipografia grotesca preta e pesada, um vermelho que só aparece onde há ação. A estrutura é o grid, e ele fica visível nos fios.",
+  "objective": "Comunicar com clareza máxima, deixando a hierarquia tipográfica e o grid fazerem todo o trabalho visual.",
+  "principles": [
+    "Tudo alinha a uma coluna do grid de 12; nada centralizado sem motivo",
+    "Assimetria: título ocupa 8 colunas, apoio ocupa 4",
+    "Fios de 1 px separam blocos no lugar de cards e sombras",
+    "Números e rótulos em tamanho pequeno, títulos gigantes: contraste de escala, não de cor"
+  ],
+  "hierarchy": [
+    "Display de 112 px só uma vez por página",
+    "Seções abrem com número em mono + título h2",
+    "Texto corrido em 17 px, até 60 caracteres por linha"
+  ],
+  "layout": [
+    "Margem lateral de 32 px no desktop, 16 px no mobile",
+    "Faixas de largura total alternam paper e tint",
+    "Imagens recortadas em retângulo, sem cantos arredondados"
+  ],
+  "components": [
+    {
+      "name": "Botão",
+      "spec": "Retângulo sem raio, fundo ink e texto paper, 48 px de altura, rótulo em label.",
+      "states": "hover troca fundo para signal; foco com contorno de 2 px em signal e offset de 2 px."
+    },
+    {
+      "name": "Link",
+      "spec": "Texto ink sublinhado com 1 px; seta → depois do texto.",
+      "states": "hover troca a cor para signal."
+    },
+    {
+      "name": "Lista de dados",
+      "spec": "Linhas separadas por fio de 1 px, rótulo à esquerda em muted, valor à direita em ink."
+    },
+    {
+      "name": "Navegação",
+      "spec": "Barra com fio inferior, links em label, item ativo com quadrado signal de 8 px antes."
+    },
+    {
+      "name": "Card",
+      "spec": "Não use card com borda arredondada: use bloco delimitado por fio superior e número de índice."
+    }
+  ],
+  "motion": [
+    "Só transições de cor e opacidade em 120 ms; nada de deslocamento decorativo"
+  ],
+  "responsive": [
+    "Abaixo de 768 px o grid vira 4 colunas",
+    "Display cai para 56 px com clamp() e continua alinhado à esquerda",
+    "Alvos de toque com 44 px de altura mínima"
+  ],
+  "accessibility": [
+    "Contraste ink/paper acima de 18:1",
+    "Signal só em texto de 17 px ou mais, ou com sublinhado",
+    "Foco sempre visível com contorno signal"
+  ],
+  "dos": [
+    "Deixar espaço vazio grande ao redor do título",
+    "Usar números de seção em mono",
+    "Recortar imagens em retângulos rígidos"
+  ],
+  "donts": [
+    "Gradientes, sombras ou cantos arredondados",
+    "Mais de uma cor de acento",
+    "Texto centralizado em blocos longos",
+    "Ícones decorativos"
+  ],
+  "implementation": [
+    "Construa um componente de grid com 12 colunas e use spans explícitos",
+    "Use clamp() para o display: clamp(56px, 9vw, 112px)",
+    "Fios com border-top de 1 px na cor rule"
+  ]
+}

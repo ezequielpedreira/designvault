@@ -1,0 +1,70 @@
+{
+  "atmosphere": "Um jogo casual à noite: fundo índigo, painéis um tom acima, moedas e XP em amarelo brilhante, fogo laranja da sequência de dias, botões gordinhos que afundam quando apertados.",
+  "objective": "Fazer a pessoa voltar todo dia: progresso visível, recompensa imediata e próximo desafio claro.",
+  "principles": [
+    "Toda ação dá feedback (som opcional, brilho, número subindo)",
+    "Progresso sempre visível: XP, nível, sequência",
+    "Botões principais têm profundidade (press) e afundam ao toque",
+    "Cores de estado fixas: verde acerto, vermelho erro, amarelo recompensa"
+  ],
+  "hierarchy": [
+    "Barra de status no topo: sequência, XP, vidas",
+    "Desafio do dia em card grande",
+    "Ranking e conquistas abaixo"
+  ],
+  "layout": [
+    "Coluna central de 640 px no app, com lateral de ranking no desktop",
+    "Landing com mascote/objeto e contadores",
+    "Cards com 20 px de padding e 16 px de gap"
+  ],
+  "components": [
+    {
+      "name": "Botão 3D",
+      "spec": "Fundo accent ou success, texto bg 800 (contraste acima de 6:1), raio control, sombra press, 56 px.",
+      "states": "pressionado: translateY(4px) e sombra press-down; foco com anel 3 px xp."
+    },
+    {
+      "name": "Barra de XP",
+      "spec": "Trilho surface-2, preenchimento xp com brilho glow-xp, número do nível em círculo."
+    },
+    {
+      "name": "Medalha",
+      "spec": "Hexágono ou círculo com ícone, cor por raridade; bloqueada em cinza com cadeado."
+    },
+    {
+      "name": "Streak",
+      "spec": "Ícone de chama streak + número de dias + 7 bolinhas da semana."
+    },
+    {
+      "name": "Linha de ranking",
+      "spec": "Posição, avatar, nome, XP; o usuário destacado em surface-2 com borda accent."
+    }
+  ],
+  "motion": [
+    "Números de XP sobem com contagem e pequeno salto",
+    "Barra enche em 700 ms com curva elástica",
+    "Confete só ao subir de nível"
+  ],
+  "responsive": [
+    "No mobile a barra de status fica fixa no topo e o ranking vai para uma aba",
+    "Botões 3D com largura total"
+  ],
+  "accessibility": [
+    "Todo feedback visual tem texto (\"+20 XP\", \"Resposta correta\")",
+    "Confete e saltos desligados com movimento reduzido",
+    "Ink-2 sobre surface com 8,2:1; texto de botão sempre em bg escuro, nunca branco sobre verde"
+  ],
+  "dos": [
+    "Comemorar marcos pequenos",
+    "Mostrar quanto falta para o próximo nível"
+  ],
+  "donts": [
+    "Punir com animação agressiva",
+    "Usar xp amarelo em texto pequeno sobre claro",
+    "Mais de uma recompensa piscando ao mesmo tempo"
+  ],
+  "implementation": [
+    "Botão 3D com box-shadow var(--shadow-press) e :active com translateY",
+    "Contagem de XP com requestAnimationFrame"
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "atmosphere": "Uma maquete em miniatura solta no céu da manhã. Nuvens passam na frente e atrás dela em profundidades diferentes, a mesma luz pinta todas as camadas e um grão de filme costura tudo. O nome gigante fica sentado nas nuvens.",
+  "objective": "Dar a um negócio local uma abertura memorável e acolhedora, com o produto ou a fachada como protagonista.",
+  "principles": [
+    "Nenhuma camada termina numa linha reta visível",
+    "Mesma luz em todas as camadas: céu, ilha e nuvens",
+    "Profundidade por velocidade: longe devagar, perto rápido",
+    "Sombra de nuvem atrás do texto em vez de caixa"
+  ],
+  "hierarchy": [
+    "Nome gigante no pé da tela",
+    "HUD em mono nos cantos de cima",
+    "Parágrafo curto e um botão à direita"
+  ],
+  "layout": [
+    "Hero preso de 100svh com 100svh de rolagem para a saída",
+    "Ilha centralizada a 41% da altura",
+    "Depois do hero, seções em papel com cards de borda fina"
+  ],
+  "components": [
+    {
+      "name": "Camada de cena",
+      "spec": "Div absoluta em tela cheia com data-profundidade usada no parallax e na saída."
+    },
+    {
+      "name": "Nuvem",
+      "spec": "Grupo de círculos com gradiente radial e desfoque leve, animado da borda esquerda à direita com atraso negativo."
+    },
+    {
+      "name": "Botão",
+      "spec": "Pílula paper com texto ink e círculo brand com seta.",
+      "states": "seta gira −45° no hover; foco com anel gold."
+    },
+    {
+      "name": "HUD",
+      "spec": "Texto mono pequeno com sombra suave, números tabulares que contam na entrada."
+    },
+    {
+      "name": "Nav",
+      "spec": "Barra translúcida ink com desfoque, some ao descer e volta ao subir."
+    }
+  ],
+  "motion": [
+    "Entrada de 4 s em camadas: céu, nuvens, ilha sobe, nome letra a letra, HUD conta",
+    "Parallax do cursor até 52 px vezes a profundidade",
+    "Saída: camadas sobem em velocidades diferentes e um muro de nuvens fecha a tela"
+  ],
+  "responsive": [
+    "No celular a ilha ocupa 98vw e o nome 31vw",
+    "HUD empilha abaixo da nav",
+    "Parallax do cursor só com mouse"
+  ],
+  "accessibility": [
+    "Sem deriva, parallax, entrada e saída com movimento reduzido",
+    "Texto claro sempre sobre sombra de nuvem",
+    "Ilha com role=img e descrição"
+  ],
+  "dos": [
+    "Trocar a maquete pela fachada real do cliente",
+    "Manter o grão único por cima de tudo"
+  ],
+  "donts": [
+    "Camadas com borda reta aparecendo",
+    "Sombras diferentes em cada camada",
+    "Texto longo no hero"
+  ],
+  "implementation": [
+    "Preview e código completo em um HTML único com GSAP 3.12",
+    "A maquete é SVG próprio; para outro negócio, redesenhe ou gere uma imagem com fundo transparente",
+    "Este template não usa o theme.css: as cores estão no topo do próprio HTML"
+  ]
+}

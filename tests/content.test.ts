@@ -84,8 +84,14 @@ describe("conteúdo real do repositório", () => {
     expect(c.styles.every((s) => cats.has(s.category))).toBe(true);
   });
 
-  it("template publicado no repositório passa na validação", () => {
-    expect(() => loadTemplates()).not.toThrow();
+  it("os 17 templates planejados para a V1 estão publicados e completos", () => {
+    const r = loadTemplates();
+    expect(r.skipped).toEqual([]);
+    const v1 = loadCatalog()
+      .styles.filter((s) => s.plan === "v1")
+      .map((s) => s.slug)
+      .sort();
+    expect(r.templates.map((t) => t.slug).sort()).toEqual(v1);
   });
 
   it("roadmap: progresso vem só das entregas lançadas", () => {

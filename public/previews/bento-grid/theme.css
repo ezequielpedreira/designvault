@@ -1,0 +1,70 @@
+/* Bento Grid — gerado de tokens.json pelo DesignVault */
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=JetBrains+Mono&display=swap");
+
+:root {
+  color-scheme: light;
+  --color-bg: #F2F1EE;
+  --color-tile: #FFFFFF;
+  --color-ink: #141414;
+  --color-text-2: #5F5F5F;
+  --color-accent: #FF5B1F;
+  --color-lime: #C6F432;
+  --color-blue: #3D6BFF;
+  --color-line: #E6E4DF;
+  --font-display: Manrope, system-ui, sans-serif;
+  --font-body: Manrope, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --text-display: 72px;
+  --leading-display: 1;
+  --weight-display: 800;
+  --tracking-display: -0.04em;
+  --text-h1: 44px;
+  --leading-h1: 1.05;
+  --weight-h1: 800;
+  --tracking-h1: -0.03em;
+  --text-h2: 24px;
+  --leading-h2: 1.2;
+  --weight-h2: 700;
+  --tracking-h2: -0.01em;
+  --text-body: 16px;
+  --leading-body: 1.55;
+  --weight-body: 500;
+  --text-small: 13px;
+  --leading-small: 1.4;
+  --weight-small: 500;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 72px;
+  --radius-tile: 24px;
+  --radius-control: 14px;
+  --radius-pill: 999px;
+  --shadow-soft: 0 1px 2px #0000000d;
+  --shadow-lift: 0 18px 40px -20px #00000040;
+  --duration-fast: 140ms;
+  --duration-base: 260ms;
+  --ease: cubic-bezier(.3,.7,.2,1);
+  --grid-columns: 4;
+  --grid-gutter: 12px;
+  --container: 1180px;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #0F0F0F;
+  --color-tile: #1A1A1A;
+  --color-ink: #F2F2F2;
+  --color-text-2: #A0A0A0;
+  --color-accent: #FF6A33;
+  --color-lime: #C6F432;
+  --color-blue: #6A8CFF;
+  --color-line: #262626;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

@@ -9,7 +9,7 @@ Instruções para o Claude Code neste repositório. Leia também AGENTS.md (regr
 
 ## Conteúdo dos templates
 - Cada template vive em `content/templates/<slug>/` e passa no schema de `src/lib/content/schema.ts`.
-- `tokens.json` é a fonte única; DESIGN.md, CSS, Tailwind e prompts saem dele. Não edite valores em dois lugares.
+- `tokens.json` (valores) e `guide.json` (regras de composição) são as fontes; DESIGN.md, PROMPT.md e `public/previews/<slug>/theme.css` são gerados por `npm run content`. Não edite os gerados à mão.
 - Um template só fica `published` com metadata, tokens, DESIGN.md, PROMPT.md e preview real. Incompleto = `backlog`.
 - O DESIGN.md de cada template documenta **aquele estilo**, não a plataforma.
 - Nunca reproduza marcas, textos, imagens ou código de terceiros; referências são nome + link + o que inspirou.
@@ -22,4 +22,4 @@ Instruções para o Claude Code neste repositório. Leia também AGENTS.md (regr
 - Nada simulado sem aviso na interface. Nada pago sem aprovação do dono. Nenhuma chave secreta no cliente.
 
 ## Ao terminar uma tarefa
-`npm run lint && npm run typecheck && npm test && npm run build` e, se mexeu no roadmap, `npm run roadmap`. Atualize ROADMAP.md e CHANGELOG.md.
+`npm run lint && npm run typecheck && npm test && npm run build`; se mexeu em templates, `npm run content`; se mexeu no roadmap, `npm run roadmap`. Atualize ROADMAP.md e CHANGELOG.md.

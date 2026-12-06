@@ -1,0 +1,70 @@
+{
+  "atmosphere": "Uma vitrine de produto organizada como marmita japonesa: blocos brancos de cantos generosos sobre um fundo cinza-quente, cada bloco com um número, um mini gráfico ou uma frase. Um laranja dá energia.",
+  "objective": "Mostrar muitas qualidades de um produto de uma vez, sem parede de texto: cada bloco é uma prova.",
+  "principles": [
+    "Cada bloco tem uma ideia só",
+    "Tamanhos variados (1x1, 2x1, 1x2, 2x2) formam um retângulo sem buracos",
+    "Um bloco de destaque por linha em cor sólida",
+    "Conteúdo encosta no topo esquerdo do bloco com 24 px de respiro"
+  ],
+  "hierarchy": [
+    "Bloco 2x2 com o argumento principal",
+    "Números grandes em h1 dentro dos blocos",
+    "Legenda curta em small text-2"
+  ],
+  "layout": [
+    "Grid de 4 colunas com linhas de 220 px",
+    "Gutter de 12 px",
+    "Hero acima do bento com título centralizado"
+  ],
+  "components": [
+    {
+      "name": "Bloco",
+      "spec": "Fundo tile, borda 1 px line, raio tile, padding 24 px.",
+      "states": "hover eleva com sombra lift e 2 px para cima."
+    },
+    {
+      "name": "Bloco de destaque",
+      "spec": "Fundo accent ou lime, texto ink, número display."
+    },
+    {
+      "name": "Botão",
+      "spec": "Pílula com fundo ink e texto bg, 48 px.",
+      "states": "hover troca fundo para accent."
+    },
+    {
+      "name": "Chip",
+      "spec": "Pílula de 28 px com borda line e texto small."
+    },
+    {
+      "name": "Mini gráfico",
+      "spec": "Barras arredondadas em blue dentro do bloco, sem eixos."
+    }
+  ],
+  "motion": [
+    "Blocos entram em sequência com 40 ms de atraso entre si",
+    "Hover levanta o bloco 2 px"
+  ],
+  "responsive": [
+    "Abaixo de 900 px vira grid de 2 colunas; blocos 2x2 viram 2x1",
+    "Abaixo de 560 px uma coluna, ordem pela importância",
+    "Raio cai para 20 px"
+  ],
+  "accessibility": [
+    "Ink sobre lime e sobre accent acima de 4,5:1 (texto 16 px ou mais)",
+    "Ordem do DOM segue a ordem de leitura, não a posição visual"
+  ],
+  "dos": [
+    "Manter o mosaico sem buracos",
+    "Variar o conteúdo dos blocos (número, gráfico, foto, frase)"
+  ],
+  "donts": [
+    "Todos os blocos do mesmo tamanho",
+    "Texto longo dentro de bloco",
+    "Mais de dois blocos coloridos lado a lado"
+  ],
+  "implementation": [
+    "CSS Grid com grid-auto-flow: dense e classes span-2/row-2",
+    "Variáveis de tema trocadas por [data-theme=dark]"
+  ]
+}

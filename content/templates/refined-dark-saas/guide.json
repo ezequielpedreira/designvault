@@ -1,0 +1,72 @@
+{
+  "atmosphere": "Escritório à noite com a luz da tela. Quase preto em camadas, texto claro levemente frio, um azul que só aparece no que é clicável ou selecionado. Densidade de ferramenta de trabalho.",
+  "objective": "Passar confiança e precisão para quem usa o produto o dia todo: muita informação, pouco ruído.",
+  "principles": [
+    "Profundidade por superfície (bg → surface → surface-2) e borda, não por sombra",
+    "Azul só para ação, seleção e foco",
+    "Números em tabular-nums, alinhados à direita",
+    "Ícones de 16 px com traço de 1,5 px"
+  ],
+  "hierarchy": [
+    "Título de página em h1, subtítulo em text-2",
+    "Rótulos de KPI em small text-2, valor em h1",
+    "Tabelas com cabeçalho em small 500"
+  ],
+  "layout": [
+    "Dashboard: sidebar de 232 px + conteúdo com cards em grid de 12",
+    "Landing: hero centralizado com screenshot do produto em moldura de 1 px",
+    "Espaçamento interno de cards 20 px"
+  ],
+  "components": [
+    {
+      "name": "Botão",
+      "spec": "Primário com fundo accent e texto bg; secundário surface-2 com borda; altura 36 px; raio control.",
+      "states": "hover clareia 6%; foco com anel de 2 px accent."
+    },
+    {
+      "name": "Card KPI",
+      "spec": "Surface, borda, raio card; rótulo, valor grande e variação com seta em success ou danger."
+    },
+    {
+      "name": "Tabela",
+      "spec": "Linhas de 44 px, fio border entre linhas, hover surface-2, números à direita."
+    },
+    {
+      "name": "Sidebar",
+      "spec": "Fundo bg, itens de 32 px, item ativo com surface-2 e ícone accent."
+    },
+    {
+      "name": "Gráfico",
+      "spec": "Linha de 2 px accent com área em accent a 12%, grade horizontal em border, sem grade vertical."
+    }
+  ],
+  "motion": [
+    "Painéis abrem com fade + 4 px de deslocamento em 200 ms",
+    "Nenhuma animação em loop"
+  ],
+  "responsive": [
+    "Abaixo de 1024 px a sidebar vira drawer",
+    "KPIs de 4 para 2 colunas, e 1 abaixo de 560 px",
+    "Tabelas largas rolam na horizontal dentro do card"
+  ],
+  "accessibility": [
+    "text-2 sobre surface com 6,6:1",
+    "Variação positiva/negativa sempre com seta e sinal, não só cor",
+    "Foco visível em todo controle"
+  ],
+  "dos": [
+    "Alinhar números à direita",
+    "Usar bordas de 1 px para separar",
+    "Manter o azul raro"
+  ],
+  "donts": [
+    "Preto puro #000 no fundo",
+    "Gradientes coloridos",
+    "Sombras grandes em cards",
+    "Mais de uma cor de ação"
+  ],
+  "implementation": [
+    "Defina font-variant-numeric: tabular-nums em tabelas e KPIs",
+    "Crie os três níveis de superfície como variáveis e nunca invente um quarto"
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "atmosphere": "Uma mesa de massinha num dia de sol: peças arredondadas em pêssego, céu, menta e lilás, cada uma com volume de verdade dado por luz por cima e sombra por baixo. O coral chama para a ação.",
+  "objective": "Tornar a interface convidativa e sem medo, ideal para quem está começando ou para público infantil.",
+  "principles": [
+    "Todo bloco é uma peça de massinha: raio blob e sombra clay",
+    "Uma cor pastel por peça; nunca duas na mesma",
+    "Botões afundam (clay-pressed) ao toque",
+    "Ícones grossos e arredondados, nunca de traço fino"
+  ],
+  "hierarchy": [
+    "Título display peso 900 em ink",
+    "Peças coloridas agrupam o conteúdo",
+    "Ação principal sempre em accent"
+  ],
+  "layout": [
+    "Peças com 32 px de padding e 24 px de distância",
+    "Hero com título à esquerda e personagem ou objeto 3D à direita",
+    "Seções sobre o fundo bg sem divisórias"
+  ],
+  "components": [
+    {
+      "name": "Peça (card)",
+      "spec": "Fundo pastel, raio blob, sombra clay, padding 32 px.",
+      "states": "hover cresce 2%."
+    },
+    {
+      "name": "Botão",
+      "spec": "Pílula accent com texto branco 800, 56 px, sombra clay.",
+      "states": "pressionado usa clay-pressed e escala 0,97; foco com anel 3 px ink."
+    },
+    {
+      "name": "Input",
+      "spec": "Fundo branco com sombra clay-pressed, raio control, 52 px."
+    },
+    {
+      "name": "Barra de progresso",
+      "spec": "Trilho com clay-pressed, preenchimento mint com clay."
+    },
+    {
+      "name": "Avatar",
+      "spec": "Círculo pastel com sombra clay e inicial em ink 900."
+    }
+  ],
+  "motion": [
+    "Elasticidade suave (curva com overshoot) em toques e entradas",
+    "Nada gira ou balança sem motivo"
+  ],
+  "responsive": [
+    "Abaixo de 768 px as peças viram uma coluna e o raio cai para 22 px",
+    "Botões ocupam a largura toda no mobile"
+  ],
+  "accessibility": [
+    "Ink sobre qualquer pastel acima de 10:1",
+    "Texto branco em accent com 5,1:1",
+    "Estados de foco com anel ink, não só sombra"
+  ],
+  "dos": [
+    "Usar sombras internas e externas juntas",
+    "Manter muito espaço entre peças"
+  ],
+  "donts": [
+    "Cantos retos",
+    "Cores saturadas nas superfícies",
+    "Bordas finas de 1 px",
+    "Texto cinza claro sobre pastel"
+  ],
+  "implementation": [
+    "Crie a sombra clay como variável e reutilize",
+    "Transição de transform com a curva elástica do token"
+  ]
+}

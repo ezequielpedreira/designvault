@@ -1,0 +1,58 @@
+/* Glassmorphism — gerado de tokens.json pelo DesignVault */
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
+
+:root {
+  color-scheme: dark;
+  --color-bg: #0E1325;
+  --color-glass: #FFFFFF14;
+  --color-glass-strong: #FFFFFF24;
+  --color-stroke: #FFFFFF33;
+  --color-text: #F4F6FF;
+  --color-text-2: #B9C0DA;
+  --color-accent: #7DD3FC;
+  --color-glow-1: #6D5BFF;
+  --color-glow-2: #FF6FB5;
+  --color-glow-3: #22D3EE;
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+  --text-display: 68px;
+  --leading-display: 1.02;
+  --weight-display: 700;
+  --tracking-display: -0.035em;
+  --text-h1: 40px;
+  --leading-h1: 1.1;
+  --weight-h1: 700;
+  --tracking-h1: -0.02em;
+  --text-h2: 22px;
+  --leading-h2: 1.25;
+  --weight-h2: 600;
+  --text-body: 16px;
+  --leading-body: 1.55;
+  --weight-body: 400;
+  --text-small: 13px;
+  --leading-small: 1.4;
+  --weight-small: 500;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --radius-panel: 24px;
+  --radius-control: 14px;
+  --radius-pill: 999px;
+  --shadow-glass: 0 8px 32px #00000059;
+  --shadow-inner: inset 0 1px 0 #FFFFFF26;
+  --duration-fast: 160ms;
+  --duration-drift: 18s;
+  --ease: cubic-bezier(.4,0,.2,1);
+  --grid-columns: 12;
+  --grid-gutter: 20px;
+  --container: 1160px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

@@ -1,0 +1,57 @@
+{
+  "id": "tpl_refined_dark_saas",
+  "slug": "refined-dark-saas",
+  "status": "published",
+  "version": "1.0.0",
+  "createdAt": "2026-12-06",
+  "updatedAt": "2026-12-06",
+  "license": "MIT — estilo original do DesignVault",
+  "popularity": 0,
+  "name": "Refined Dark SaaS",
+  "category": "saas-produtividade",
+  "description": "SaaS escuro e preciso: superfícies em camadas de cinza quase preto, bordas de 1 px, um azul de ação e números tabulares. Calmo, denso e profissional.",
+  "tags": [
+    "dark",
+    "saas",
+    "dashboard",
+    "preciso"
+  ],
+  "appTypes": [
+    "saas",
+    "dashboard",
+    "landing"
+  ],
+  "visualStyles": [
+    "dark",
+    "minimal",
+    "corporate"
+  ],
+  "theme": "dark",
+  "features": [
+    "Três níveis de superfície",
+    "Bordas de 1 px no lugar de sombras",
+    "Números tabulares em tabelas e KPIs",
+    "Landing e dashboard no mesmo sistema"
+  ],
+  "recommendedFor": [
+    "Ferramentas B2B",
+    "Painéis administrativos",
+    "Produtos de dados"
+  ],
+  "references": [
+    {
+      "title": "Interfaces de ferramentas de produtividade escuras",
+      "purpose": "Densidade, camadas de superfície e foco no conteúdo"
+    }
+  ],
+  "previews": [
+    {
+      "variant": "landing",
+      "path": "/previews/refined-dark-saas/landing.html"
+    },
+    {
+      "variant": "dashboard",
+      "path": "/previews/refined-dark-saas/dashboard.html"
+    }
+  ]
+}

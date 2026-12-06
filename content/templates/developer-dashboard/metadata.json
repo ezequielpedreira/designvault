@@ -1,0 +1,56 @@
+{
+  "id": "tpl_developer_dashboard",
+  "slug": "developer-dashboard",
+  "status": "published",
+  "version": "1.0.0",
+  "createdAt": "2026-12-06",
+  "updatedAt": "2026-12-06",
+  "license": "MIT — estilo original do DesignVault",
+  "popularity": 0,
+  "name": "Developer Dashboard",
+  "category": "saas-produtividade",
+  "description": "Painel de terminal: verde-fósforo sobre quase preto, tudo em mono, status coloridos, logs e gráficos finos. Para observabilidade e ferramentas de dev.",
+  "tags": [
+    "terminal",
+    "dev",
+    "observabilidade",
+    "mono"
+  ],
+  "appTypes": [
+    "dashboard",
+    "saas",
+    "admin"
+  ],
+  "visualStyles": [
+    "dark",
+    "retro"
+  ],
+  "theme": "dark",
+  "features": [
+    "Interface quase toda em mono",
+    "Status com cor e ícone",
+    "Painel de logs com destaque de sintaxe",
+    "Gráficos de linha fina"
+  ],
+  "recommendedFor": [
+    "Monitoramento e logs",
+    "CLIs com interface web",
+    "Painéis internos de engenharia"
+  ],
+  "references": [
+    {
+      "title": "Terminais de fósforo verde",
+      "purpose": "Paleta e sensação de console"
+    }
+  ],
+  "previews": [
+    {
+      "variant": "dashboard",
+      "path": "/previews/developer-dashboard/dashboard.html"
+    },
+    {
+      "variant": "landing",
+      "path": "/previews/developer-dashboard/landing.html"
+    }
+  ]
+}

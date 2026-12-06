@@ -1,0 +1,68 @@
+{
+  "atmosphere": "Uma maquete técnica sobre mesa verde-petróleo: central, postes, rua e casas em isometria, com luz verde-limão correndo pelo cabo. Explica o serviço sem jargão.",
+  "objective": "Mostrar como o serviço chega até o cliente, passo a passo, e levar à consulta ou contratação.",
+  "principles": [
+    "Cada passo do texto corresponde a uma parte da cena",
+    "O resto da cena escurece quando um passo está ativo",
+    "Limão só para sinal e ação; coral só para o técnico",
+    "Cena desenhada por código, fácil de trocar"
+  ],
+  "hierarchy": [
+    "Promessa principal em display",
+    "Lista de passos numerados",
+    "Planos com velocidade em número grande"
+  ],
+  "layout": [
+    "Hero em duas colunas: passos à esquerda, maquete à direita",
+    "No mobile, maquete primeiro",
+    "Seções claras abaixo com planos e dúvidas"
+  ],
+  "components": [
+    {
+      "name": "Caixa isométrica",
+      "spec": "Função que desenha topo, lado esquerdo e lado direito em tons do mesmo matiz."
+    },
+    {
+      "name": "Passo",
+      "spec": "Botão com número em círculo, título e descrição que abre quando ativo.",
+      "states": "aria-pressed; ativo com fundo translúcido e número em signal."
+    },
+    {
+      "name": "Pulso",
+      "spec": "Traço tracejado em signal com stroke-dashoffset animado."
+    },
+    {
+      "name": "Card de plano",
+      "spec": "Raio card, velocidade em 52 px, preço sem quebra; destaque em petrol."
+    },
+    {
+      "name": "Consulta de CEP",
+      "spec": "Input com máscara e botão que monta a mensagem do WhatsApp."
+    }
+  ],
+  "motion": [
+    "Passos trocam sozinhos a cada 4,2 s até a pessoa clicar",
+    "Pulso corre no cabo em loop de 1,6 s"
+  ],
+  "responsive": [
+    "Abaixo de 820 px a maquete vai para o topo",
+    "Passos continuam clicáveis com 44 px de altura"
+  ],
+  "accessibility": [
+    "Cena com role=img e título",
+    "Sem troca automática e sem pulso com movimento reduzido",
+    "Passos são botões com aria-pressed"
+  ],
+  "dos": [
+    "Desenhar a cena com os elementos reais do serviço",
+    "Manter de 3 a 5 passos"
+  ],
+  "donts": [
+    "Cena cheia de detalhes que não explicam nada",
+    "Usar o limão em texto sobre fundo claro"
+  ],
+  "implementation": [
+    "SVG gerado por funções iso(x, y, z) e caixa(); nenhum asset externo",
+    "Este template não usa o theme.css: cores no bloco MARCA do HTML"
+  ]
+}

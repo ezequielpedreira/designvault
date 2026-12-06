@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bento Grid · preview</title>
+<script>(function(){var t=new URLSearchParams(location.search).get('theme');if(t)document.documentElement.dataset.theme=t})()</script>
+<link rel="stylesheet" href="theme.css">
+<style>
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--color-bg);color:var(--color-ink);font:500 var(--text-body)/var(--leading-body) var(--font-body)}
+:focus-visible{outline:2px solid var(--color-accent);outline-offset:3px}
+.w{max-width:var(--container);margin:0 auto;padding:0 20px}
+nav .w{display:flex;justify-content:space-between;align-items:center;height:72px}nav b{font-weight:800;font-size:20px;letter-spacing:-.03em}
+.btn{display:inline-flex;align-items:center;height:48px;padding:0 22px;border-radius:var(--radius-pill);background:var(--color-ink);color:var(--color-bg);font-weight:700;text-decoration:none;transition:background var(--duration-fast)}.btn:hover{background:var(--color-accent);color:#141414}
+.hero{text-align:center;padding:48px 0 40px}.hero h1{font:800 clamp(40px,6.5vw,var(--text-display))/var(--leading-display) var(--font-display);letter-spacing:var(--tracking-display);margin:0 auto 14px;max-width:15ch}
+.hero p{color:var(--color-text-2);font-size:18px;margin:0 auto 24px;max-width:46ch}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:220px;gap:var(--grid-gutter);grid-auto-flow:dense;padding-bottom:72px}
+.t{background:var(--color-tile);border:1px solid var(--color-line);border-radius:var(--radius-tile);padding:24px;display:flex;flex-direction:column;gap:8px;overflow:hidden;position:relative;transition:transform var(--duration-base) var(--ease),box-shadow var(--duration-base) var(--ease)}
+.t:hover{transform:translateY(-2px);box-shadow:var(--shadow-lift)}
+.c2{grid-column:span 2}.r2{grid-row:span 2}.t h3{margin:0;font:800 var(--text-h2)/var(--leading-h2) var(--font-display);letter-spacing:var(--tracking-h2)}
+.t p{margin:0;color:var(--color-text-2);font-size:var(--text-small)}.big{font:800 var(--text-h1)/1 var(--font-display);letter-spacing:var(--tracking-h1)}
+.orange{background:var(--color-accent);border-color:transparent;color:#141414}.orange p{color:#141414cc}.lime{background:var(--color-lime);border-color:transparent;color:#141414}.lime p{color:#141414bb}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}.chip{height:28px;padding:0 12px;border:1px solid var(--color-line);border-radius:var(--radius-pill);display:inline-flex;align-items:center;font-size:13px}
+.barsv{display:flex;align-items:flex-end;gap:8px;height:100px;margin-top:auto}.barsv i{flex:1;background:var(--color-blue);border-radius:8px}
+.phone{position:absolute;right:24px;bottom:-40px;width:46%;height:78%;border-radius:28px;border:6px solid var(--color-ink);background:var(--color-bg);padding:14px;display:grid;gap:8px;align-content:start}
+.phone i{display:block;height:14px;border-radius:7px;background:var(--color-line)}.phone i:nth-child(2){width:60%}.phone .pill{height:44px;border-radius:14px;background:var(--color-accent)}
+@media(max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.r2{grid-row:span 1}}
+@media(max-width:560px){.bento{grid-template-columns:1fr;grid-auto-rows:auto}.c2{grid-column:auto}.t{min-height:180px;border-radius:20px}.phone{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="w"><b>marmita</b><a class="btn" href="#">Baixar app</a></div></nav>
+<section class="w hero"><h1>Suas finanças da casa, num lugar só</h1><p>Contas, mercado e metas divididos com quem mora com você. Conteúdo fictício de demonstração.</p><a class="btn" href="#">Começar grátis</a></section>
+<section class="w bento">
+ <article class="t c2 r2"><h3>Divida qualquer conta em dois toques</h3><p>Luz, aluguel, mercado: cada um vê o que deve e quando vence.</p><div class="phone" aria-hidden="true"><i></i><i></i><i></i><div class="pill"></div><i></i><i></i></div></article>
+ <article class="t orange"><span class="big">R$ 412</span><p>economia média no primeiro mês</p></article>
+ <article class="t"><h3>Metas</h3><p>Viagem, sofá novo, reserva.</p><div class="chips"><span class="chip">Viagem</span><span class="chip">Sofá</span></div></article>
+ <article class="t"><h3>Gastos da semana</h3><div class="barsv" aria-hidden="true"><i style="height:40%"></i><i style="height:70%"></i><i style="height:55%"></i><i style="height:90%"></i><i style="height:35%"></i></div></article>
+ <article class="t lime"><span class="big">4,8 ★</span><p>nota nas lojas de apps</p></article>
+ <article class="t c2"><h3>Lembretes que não enchem o saco</h3><p>Um aviso por conta, no dia certo, e só para quem precisa pagar.</p></article>
+</section>
+</body>
+</html>

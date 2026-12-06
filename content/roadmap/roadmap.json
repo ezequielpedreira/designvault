@@ -9,73 +9,73 @@
           "id": "v1-01",
           "module": "explore",
           "title": "Catálogo de templates",
-          "status": "planned"
+          "status": "testing"
         },
         {
           "id": "v1-02",
           "module": "explore",
           "title": "Pesquisa instantânea",
-          "status": "planned"
+          "status": "testing"
         },
         {
           "id": "v1-03",
           "module": "explore",
           "title": "Categorias e filtros",
-          "status": "planned"
+          "status": "testing"
         },
         {
           "id": "v1-04",
           "module": "templates",
           "title": "12 estilos iniciais completos",
-          "status": "planned"
+          "status": "testing"
         },
         {
           "id": "v1-05",
           "module": "templates",
           "title": "5 estilos da categoria 3D e camadas",
-          "status": "planned"
+          "status": "testing"
         },
         {
           "id": "v1-06",
           "module": "templates",
           "title": "Live previews isolados",
-          "status": "planned"
+          "status": "testing"
         },
         {
           "id": "v1-07",
           "module": "templates",
           "title": "Páginas de detalhe com 6 abas",
-          "status": "planned"
+          "status": "testing"
         },
         {
           "id": "v1-08",
           "module": "templates",
           "title": "Copy Prompt",
-          "status": "planned"
+          "status": "testing"
         },
         {
           "id": "v1-09",
           "module": "templates",
           "title": "Exportação de DESIGN.md",
-          "status": "planned"
+          "status": "testing"
         },
         {
           "id": "v1-10",
           "module": "templates",
           "title": "Design tokens (JSON, CSS, Tailwind)",
-          "status": "planned"
+          "status": "testing"
         },
         {
           "id": "v1-11",
           "module": "templates",
           "title": "Documentação de estilos",
-          "status": "planned"
+          "status": "testing"
         },
         {
           "id": "v1-12",
           "module": "builder",
           "title": "Design Prompt Builder básico",
-          "status": "planned"
+          "status": "testing"
         },
         {
           "id": "v1-13",
@@ -332,6 +332,12 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-06",
+      "version": "v1",
+      "title": "Catálogo e Prompt Builder",
+      "body": "17 templates publicados com preview real, DESIGN.md, PROMPT.md e tokens; Explore com busca, filtros e favoritos locais; página do template com 6 abas; Prompt Builder básico sem IA; exportação de DESIGN.md, JSON, CSS e Tailwind."
+    },
     {
       "date": "2026-12-06",
       "version": "v1",

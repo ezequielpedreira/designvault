@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brutalism · preview</title>
+<link rel="stylesheet" href="theme.css">
+<style>
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--color-bg);color:var(--color-ink);font:400 var(--text-body)/var(--leading-body) var(--font-body);overflow-x:clip}
+:focus-visible{outline:3px solid var(--color-pink);outline-offset:3px}
+.w{max-width:var(--container);margin:0 auto;padding:0 24px}
+.b{border:3px solid var(--color-ink);box-shadow:var(--shadow-hard)}
+nav .w{display:flex;justify-content:space-between;align-items:center;padding-top:18px;padding-bottom:18px}
+.logo{font:700 22px var(--font-mono);background:var(--color-yellow);padding:4px 10px;border:3px solid var(--color-ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 24px;background:var(--color-blue);color:#fff;font:700 var(--text-label) var(--font-mono);text-transform:uppercase;text-decoration:none;border:3px solid var(--color-ink);box-shadow:var(--shadow-hard);transition:transform var(--duration-press) var(--ease),box-shadow var(--duration-press) var(--ease)}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translate(6px,6px);box-shadow:none}
+.btn.sm{height:44px;background:#fff;color:var(--color-ink);box-shadow:var(--shadow-hard-sm)}
+.hero{padding:56px 0 72px}.hero h1{font:700 clamp(52px,9vw,var(--text-display))/var(--leading-display) var(--font-display);letter-spacing:var(--tracking-display);margin:0 0 24px;max-width:14ch}
+.hl{background:var(--color-pink);padding:0 10px;border:3px solid var(--color-ink);display:inline-block;transform:rotate(-1.5deg)}
+.hero p{font-size:22px;max-width:40ch;margin:0 0 32px}
+.tag{display:inline-block;font:700 13px var(--font-mono);text-transform:uppercase;background:var(--color-yellow);border:2px solid var(--color-ink);padding:4px 8px;transform:rotate(2deg)}
+.mq{background:var(--color-ink);color:var(--color-yellow);font:700 22px var(--font-mono);white-space:nowrap;overflow:hidden;padding:14px 0;border-block:3px solid var(--color-ink)}
+.mq span{display:inline-block;animation:mq 18s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
+.feat{padding:72px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--color-white)}.card h3{margin:0;padding:14px 18px;background:var(--color-yellow);border-bottom:3px solid var(--color-ink);font:700 24px var(--font-display)}
+.card p{margin:0;padding:18px}.card:nth-child(2){transform:translateY(16px)}.card:nth-child(2) h3{background:var(--color-pink)}.card:nth-child(3) h3{background:var(--color-blue);color:#fff}
+.cta{background:var(--color-yellow);border-block:3px solid var(--color-ink);padding:56px 0}
+.cta form{display:flex;flex-wrap:wrap;gap:16px;margin-top:20px}.cta input{flex:1 1 260px;height:56px;border:3px solid var(--color-ink);padding:0 16px;font:400 18px var(--font-body);background:#fff}
+.cta input:focus{outline:none;box-shadow:var(--shadow-hard-sm);border-color:var(--color-blue)}
+.cta h2{font:700 var(--text-h1)/var(--leading-h1) var(--font-display);margin:0}
+footer{padding:24px 0;font:700 13px var(--font-mono)}
+@media(max-width:768px){.feat{grid-template-columns:1fr}.card:nth-child(2){transform:none}.hl,.tag{transform:none}.b,.btn{box-shadow:var(--shadow-hard-sm)}}
+@media (prefers-reduced-motion:reduce){.mq span{animation:none}}
+</style>
+</head>
+<body>
+<nav><div class="w"><span class="logo">BLOCO//</span><a class="btn sm" href="#">Entrar</a></div></nav>
+<section class="hero"><div class="w">
+ <span class="tag">v2.0 saiu</span>
+ <h1>Deploy sem <span class="hl">cerimônia</span>.</h1>
+ <p>Um comando, um link, seu projeto no ar. Sem painel de 40 abas, sem YAML de 300 linhas.</p>
+ <a class="btn" href="#">Começar grátis →</a>
+</div></section>
+<div class="mq" aria-hidden="true"><span>PUSH → BUILD → NO AR ✦ PUSH → BUILD → NO AR ✦ PUSH → BUILD → NO AR ✦ PUSH → BUILD → NO AR ✦ PUSH → BUILD → NO AR ✦ PUSH → BUILD → NO AR ✦ </span></div>
+<section class="w feat">
+ <article class="card b"><h3>1 comando</h3><p>bloco deploy e pronto. Detecta o framework sozinho.</p></article>
+ <article class="card b"><h3>Preview por PR</h3><p>Cada pull request ganha um link próprio para revisar.</p></article>
+ <article class="card b"><h3>Logs ao vivo</h3><p>Veja o build acontecer, linha por linha, no terminal.</p></article>
+</section>
+<section class="cta"><div class="w">
+ <h2>Entre na lista de espera</h2>
+ <form onsubmit="event.preventDefault();this.querySelector('button').textContent='Você está na lista ✓'"><label class="sr" for="e" style="position:absolute;left:-9999px">E-mail</label><input id="e" type="email" placeholder="voce@email.com" required><button class="btn" type="submit">Quero acesso</button></form>
+</div></section>
+<footer><div class="w">BLOCO// · marca fictícia de demonstração</div></footer>
+</body>
+</html>

@@ -1,0 +1,55 @@
+/* Claymorphism — gerado de tokens.json pelo DesignVault */
+@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap");
+
+:root {
+  color-scheme: light;
+  --color-bg: #FDF4EC;
+  --color-peach: #FFD6C2;
+  --color-sky: #C9E7FF;
+  --color-mint: #D9F5D0;
+  --color-lilac: #E6DCFF;
+  --color-ink: #2B2340;
+  --color-ink-2: #5E5677;
+  --color-accent: #C2412A;
+  --font-display: Nunito, system-ui, sans-serif;
+  --font-body: Nunito, system-ui, sans-serif;
+  --text-display: 64px;
+  --leading-display: 1.05;
+  --weight-display: 900;
+  --tracking-display: -0.02em;
+  --text-h1: 40px;
+  --leading-h1: 1.1;
+  --weight-h1: 800;
+  --text-h2: 24px;
+  --leading-h2: 1.25;
+  --weight-h2: 800;
+  --text-body: 17px;
+  --leading-body: 1.55;
+  --weight-body: 600;
+  --text-small: 14px;
+  --leading-small: 1.4;
+  --weight-small: 600;
+  --space-1: 8px;
+  --space-2: 12px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 40px;
+  --space-7: 56px;
+  --space-8: 80px;
+  --radius-blob: 28px;
+  --radius-control: 20px;
+  --radius-pill: 999px;
+  --shadow-clay: inset -6px -6px 12px #0000001a, inset 6px 6px 12px #ffffffb3, 10px 14px 24px #2b23401f;
+  --shadow-clay-pressed: inset 6px 6px 12px #00000026, inset -4px -4px 10px #ffffff99;
+  --duration-squish: 180ms;
+  --duration-base: 260ms;
+  --ease: cubic-bezier(.34,1.56,.64,1);
+  --grid-columns: 12;
+  --grid-gutter: 24px;
+  --container: 1100px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

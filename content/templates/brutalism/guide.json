@@ -1,0 +1,73 @@
+{
+  "atmosphere": "Um zine colado com fita: blocos de cor chapada, bordas pretas de 3 px, sombras sólidas que parecem recortes empilhados. Nada é sutil e tudo é clicável à primeira vista.",
+  "objective": "Chamar atenção e passar personalidade, mantendo a interface legível e os botões óbvios.",
+  "principles": [
+    "Todo elemento interativo tem borda de 3 px e sombra hard",
+    "Cor chapada, sem gradiente nem transparência",
+    "Rotações leves (−2° a 2°) em selos e etiquetas",
+    "Texto grande e curto; nada de parágrafo longo"
+  ],
+  "hierarchy": [
+    "Display em caixa normal, peso 700",
+    "Rótulos em mono maiúsculo dentro de etiquetas",
+    "Seções numeradas em blocos de cor"
+  ],
+  "layout": [
+    "Blocos de cor de largura total alternando yellow, white e pink",
+    "Cards em grid de 3 com gutter de 16 px",
+    "Elementos podem sair do alinhamento por 8 px de propósito"
+  ],
+  "components": [
+    {
+      "name": "Botão",
+      "spec": "Fundo blue, texto branco, borda 3 px ink, sombra hard, 56 px de altura.",
+      "states": "hover desloca 2 px para cima; pressionado desloca a sombra para 0 e o botão 6 px; foco com contorno pink de 3 px."
+    },
+    {
+      "name": "Card",
+      "spec": "Fundo white, borda 3 px, sombra hard, cabeçalho com faixa yellow e borda inferior 3 px."
+    },
+    {
+      "name": "Etiqueta",
+      "spec": "Fundo pink ou yellow, texto em mono 700, borda 2 px, levemente rotacionada."
+    },
+    {
+      "name": "Input",
+      "spec": "Fundo white, borda 3 px, sem raio, 52 px de altura.",
+      "states": "foco com sombra hard-sm blue."
+    },
+    {
+      "name": "Marquee",
+      "spec": "Faixa preta com texto amarelo rolando na horizontal, pausada com movimento reduzido."
+    }
+  ],
+  "motion": [
+    "Movimento em degraus (steps) para parecer mecânico",
+    "Botões afundam ao clicar"
+  ],
+  "responsive": [
+    "Abaixo de 768 px os cards viram uma coluna e as rotações somem",
+    "Display cai para 52 px",
+    "Sombras diminuem para hard-sm"
+  ],
+  "accessibility": [
+    "Texto branco sobre blue com 5,9:1",
+    "Ink sobre yellow com 16,5:1; nunca texto branco sobre yellow",
+    "Marquee com pausa e aria-hidden, conteúdo repetido em texto estático"
+  ],
+  "dos": [
+    "Usar a sombra como sinal de clicável",
+    "Escrever frases curtas e diretas",
+    "Misturar mono e grotesca"
+  ],
+  "donts": [
+    "Sombras desfocadas",
+    "Gradientes ou vidro",
+    "Mais de três cores de destaque na mesma tela",
+    "Texto branco em amarelo ou rosa"
+  ],
+  "implementation": [
+    "Classe utilitária .brut com border: 3px solid var(--color-ink) e box-shadow: var(--shadow-hard)",
+    "Animação de clique com transform: translate(6px, 6px) e box-shadow: none"
+  ]
+}

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Developer Dashboard · preview</title>
+<link rel="stylesheet" href="theme.css">
+<style>
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--color-bg);color:var(--color-text);font:400 var(--text-body)/var(--leading-body) var(--font-body);font-feature-settings:"zero"}
+:focus-visible{outline:none;box-shadow:var(--shadow-glow)}
+.m{font-family:var(--font-mono)}
+header{height:44px;display:flex;align-items:center;gap:16px;padding:0 16px;border-bottom:1px solid var(--color-border);font:500 13px var(--font-mono)}
+header b{color:var(--color-green)}header .env{color:var(--color-muted)}header .r{margin-left:auto;display:flex;gap:8px}
+.btn{all:unset;cursor:pointer;font:500 13px var(--font-mono);color:var(--color-green);border:1px solid var(--color-green);border-radius:var(--radius-control);padding:4px 10px}.btn:hover{background:#3EE08F1f}
+main{padding:12px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}
+.p{background:var(--color-panel);border:1px solid var(--color-border);border-radius:var(--radius-panel);display:flex;flex-direction:column}
+.p>h2{margin:0;height:32px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;border-bottom:1px solid var(--color-border);font:600 12px var(--font-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--color-muted)}
+.p .b{padding:12px}.s3{grid-column:span 3}.s4{grid-column:span 4}.s8{grid-column:span 8}.s12{grid-column:span 12}
+.status{font:600 var(--text-display)/1 var(--font-display);letter-spacing:var(--tracking-display);color:var(--color-green)}
+.cur{display:inline-block;width:.55em;height:.9em;background:var(--color-green);vertical-align:-.08em;margin-left:6px;animation:b var(--duration-blink) steps(1) infinite}@keyframes b{50%{opacity:0}}
+.kv{font:400 var(--text-code) var(--font-mono);color:var(--color-muted)}.kv b{display:block;font:600 26px var(--font-mono);color:var(--color-text);margin-top:4px}
+.dot{display:inline-flex;align-items:center;gap:6px;font:400 13px var(--font-mono)}.dot::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.svc{display:grid;gap:8px}.svc div{display:flex;justify-content:space-between;font:400 13px var(--font-mono)}
+.alert{border-color:var(--color-amber)}.alert>h2{color:var(--color-amber)}
+pre{margin:0;padding:12px;font:400 var(--text-code)/var(--leading-code) var(--font-mono);overflow-x:auto;white-space:pre}
+.t{color:var(--color-muted)}.ok{color:var(--color-green)}.wa{color:var(--color-amber)}.er{color:var(--color-red)}.in{color:var(--color-cyan)}
+@media(max-width:1024px){.s3,.s4{grid-column:span 6}.s8{grid-column:span 12}}
+@media(max-width:560px){.s3,.s4,.s8{grid-column:span 12}header .env{display:none}}
+@media (prefers-reduced-motion:reduce){.cur{animation:none}}
+</style>
+</head>
+<body>
+<header><b>$ orbita</b><span class="env">prod · sa-east-1 · v4.12.0</span><div class="r"><button class="btn">deploy</button><button class="btn">logs</button></div></header>
+<main>
+ <section class="p s4"><h2>Status geral</h2><div class="b"><div class="status">OPERACIONAL<span class="cur" aria-hidden="true"></span></div><p class="kv" style="margin:10px 0 0">uptime 30d: 99,982%</p></div></section>
+ <section class="p s4"><h2>Requisições <span>/min</span></h2><div class="b"><span class="kv">agora<b>18.420</b></span>
+  <svg viewBox="0 0 300 60" width="100%" height="60" aria-hidden="true" style="margin-top:8px"><path d="M0 40 L20 38 L40 42 L60 30 L80 34 L100 26 L120 30 L140 18 L160 24 L180 20 L200 28 L220 16 L240 22 L260 12 L280 18 L300 10" fill="none" stroke="#3EE08F" stroke-width="1.5"/></svg></div></section>
+ <section class="p s4 alert"><h2>⚠ Latência p95 <span>atenção</span></h2><div class="b"><span class="kv">api-pagamentos<b style="color:var(--color-amber)">412 ms</b></span><p class="kv" style="margin:6px 0 0">limite: 300 ms · há 6 min</p></div></section>
+ <section class="p s8"><h2>Erros por serviço · 24h</h2><div class="b">
+  <svg viewBox="0 0 600 140" width="100%" height="140" aria-label="Gráfico de erros por hora com pico às 14h" role="img">
+   <g stroke="#1F2B26" stroke-dasharray="2 6"><line x1="0" y1="35" x2="600" y2="35"/><line x1="0" y1="70" x2="600" y2="70"/><line x1="0" y1="105" x2="600" y2="105"/></g>
+   <path d="M0 120 L50 118 L100 116 L150 119 L200 110 L250 112 L300 60 L350 96 L400 114 L450 115 L500 117 L550 116 L600 118" fill="none" stroke="#FF5A5F" stroke-width="1.5"/>
+   <path d="M0 126 L50 124 L100 125 L150 122 L200 124 L250 120 L300 118 L350 121 L400 123 L450 120 L500 122 L550 124 L600 123" fill="none" stroke="#4CC9F0" stroke-width="1.5"/>
+   <text x="300" y="52" fill="#FF5A5F" font-family="IBM Plex Mono" font-size="11" text-anchor="middle">14:00 · 38 erros</text></svg>
+  <div style="display:flex;gap:16px"><span class="dot er">api-pagamentos</span><span class="dot in">api-catalogo</span></div></div></section>
+ <section class="p s4"><h2>Serviços</h2><div class="b svc">
+  <div><span>api-catalogo</span><span class="dot ok">ok</span></div><div><span>api-pagamentos</span><span class="dot wa">lento</span></div>
+  <div><span>worker-emails</span><span class="dot ok">ok</span></div><div><span>cron-relatorios</span><span class="dot er">falhou</span></div><div><span>cdn</span><span class="dot ok">ok</span></div></div></section>
+ <section class="p s12"><h2>Logs · tail -f <button class="btn">pausar</button></h2>
+<pre><span class="t">14:02:11.204</span> <span class="ok">INFO </span> api-catalogo     GET /produtos?pagina=3 200 41ms
+<span class="t">14:02:11.388</span> <span class="wa">WARN </span> api-pagamentos   POST /cobrancas 201 412ms (acima do p95)
+<span class="t">14:02:12.019</span> <span class="in">DEBUG</span> worker-emails    fila=recibos tamanho=12
+<span class="t">14:02:12.640</span> <span class="er">ERROR</span> cron-relatorios  timeout ao gerar relatorio-diario (30s)
+<span class="t">14:02:13.002</span> <span class="ok">INFO </span> api-catalogo     GET /produtos/8812 200 18ms</pre></section>
+</main>
+</body>
+</html>
