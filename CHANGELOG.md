@@ -2,6 +2,10 @@
 
 Formato: data, fase e o que entrou. A versão de produto (V1–V6) está no PRODUCT_ROADMAP.md.
 
+## 2026-12-06 — Correção: previews animados fechando a aba no iPhone
+- Live Preview abre em Mobile em telas pequenas; a visão Desktop reduzida fica limitada a 1280×800 (antes gerava uma camada de 1280×2700 que o iOS derrubava).
+- Previews WebGL (Cinematic Flight, Interactive Particle Object) usam densidade de pixels 1,5, sem antialias e em modo de baixo consumo em telas de toque.
+
 ## 2026-12-06 — Upgrade visual (prova de conceito)
 - VISUAL_AUDIT.md: notas dos 17 templates, problemas, licenças das referências e padrão de qualidade Q1–Q10.
 - `public/previews/_lib`: gráficos (área, barras, sparkline, donut, medidor, heatmap, candles, cascata, bullet) e efeitos (contador, sequência, spotlight, magnético, inclinação, tooltip, skeleton, borda animada) próprios, sem dependências, lendo as variáveis do tema e respeitando movimento reduzido.

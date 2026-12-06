@@ -16,6 +16,7 @@ import { VARIANT_LABEL } from "@/lib/content/labels";
 import { cn } from "@/lib/utils";
 
 type Variant = { variant: string; path: string };
+const SMALL = 640;
 const SIZES = [
   { id: "desktop", label: "Desktop", w: "100%", icon: Monitor },
   { id: "laptop", label: "Notebook", w: "1024px", icon: Laptop },
@@ -47,16 +48,26 @@ export function PreviewFrame({
   const src = `${current.path}${theme === "both" ? `?theme=${mode}` : ""}`;
   const w = SIZES.find((s) => s.id === size)!.w;
   // No modo Desktop, se a área for estreita, o site é renderizado a 1280 px e reduzido para caber (visão real de desktop).
+  // Em telas pequenas o preview começa em Mobile: renderizar 1280 px reduzido num celular gera uma camada enorme
+  // (com WebGL e filtros) e o iOS fecha a aba por falta de memória.
   const box = React.useRef<HTMLDivElement>(null);
+  const chose = React.useRef(false);
   const [boxW, setBoxW] = React.useState(0);
   React.useEffect(() => {
     const el = box.current;
     if (!el) return;
-    const ro = new ResizeObserver(([e]) => setBoxW(e.contentRect.width));
+    const ro = new ResizeObserver(([e]) => {
+      const bw = e.contentRect.width;
+      setBoxW(bw);
+      if (!chose.current && bw < SMALL) setSize("mobile");
+    });
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
+  const small = boxW > 0 && boxW < SMALL;
   const scale = size === "desktop" && boxW > 0 && boxW < 1200 ? boxW / 1280 : 1;
+  // Em tela pequena, a visão desktop reduzida fica limitada a 1280×800 para não estourar a memória.
+  const frameH = scale < 1 && small ? Math.round(800 * scale) : height;
 
   const seg = (on: boolean) =>
     cn(
@@ -95,7 +106,7 @@ export function PreviewFrame({
               key={s.id}
               className={seg(size === s.id)}
               aria-pressed={size === s.id}
-              onClick={() => setSize(s.id)}
+              onClick={() => ((chose.current = true), setSize(s.id))}
               title={s.label}
             >
               <s.icon className="size-4" aria-hidden />
@@ -143,7 +154,7 @@ export function PreviewFrame({
           style={{
             width: w,
             maxWidth: "100%",
-            height,
+            height: frameH,
             minWidth:
               size === "desktop" ? undefined : Math.min(390, parseInt(w)),
           }}
@@ -161,17 +172,18 @@ export function PreviewFrame({
               scale < 1
                 ? {
                     width: 1280,
-                    height: height / scale,
+                    height: frameH / scale,
                     transform: `scale(${scale})`,
                     transformOrigin: "0 0",
                   }
-                : { width: "100%", height }
+                : { width: "100%", height: frameH }
             }
           />
         </div>
       </div>
       <p className="text-small text-text-3">
         O preview roda isolado: não acessa cookies nem dados desta página.
+        {small && " No celular ele abre em Mobile; use Tela cheia para ver os estilos 3D com mais fôlego."}
       </p>
     </div>
   );

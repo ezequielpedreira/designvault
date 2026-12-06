@@ -102,8 +102,8 @@ $('#nomeMarca').textContent=MARCA.nome;
 $('#planosGrid').innerHTML=MARCA.planos.map(([n,v,l,top])=>`<article class="plano${top?' top':''}"><b>${n}</b><span class="v">R$ ${v}<small>/mês</small></span><ul>${l.map(i=>`<li>${i}</li>`).join('')}</ul></article>`).join('');
 const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(window.THREE){
-const T=THREE,cv=$('#cena'),ren=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
-ren.setPixelRatio(Math.min(devicePixelRatio,2));
+const T=THREE,cv=$('#cena'),ren=new T.WebGLRenderer({canvas:cv,antialias:!matchMedia("(pointer:coarse)").matches,alpha:true,powerPreference:"low-power"});
+ren.setPixelRatio(Math.min(devicePixelRatio,matchMedia("(pointer:coarse)").matches?1.5:2));
 const cena=new T.Scene(),cam=new T.PerspectiveCamera(40,1,.1,100);cam.position.z=7;
 const N=innerWidth<700?Math.round(MARCA.pontos*.6):MARCA.pontos;
 const a0=new Float32Array(N*3),a1=new Float32Array(N*3),a2=new Float32Array(N*3),ar=new Float32Array(N);

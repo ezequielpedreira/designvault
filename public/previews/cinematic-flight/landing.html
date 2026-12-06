@@ -117,8 +117,8 @@ addEventListener('scroll',prog,{passive:true});prog();
 if(!window.THREE){document.body.classList.add('sem3d');caps.forEach(c=>c.classList.add('on'));}
 else{
 const T=THREE, cv=$('#cena');
-const ren=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
-ren.setPixelRatio(Math.min(devicePixelRatio,2));
+const ren=new T.WebGLRenderer({canvas:cv,antialias:!matchMedia("(pointer:coarse)").matches,alpha:true,powerPreference:"low-power"});
+ren.setPixelRatio(Math.min(devicePixelRatio,matchMedia("(pointer:coarse)").matches?1.5:2));
 const cena=new T.Scene(), cam=new T.PerspectiveCamera(55,1,.1,600);
 const cor=(a,b,t)=>new T.Color(a).lerp(new T.Color(b),t);
 cena.fog=new T.Fog(MARCA.ceuManha[1],60,230);
